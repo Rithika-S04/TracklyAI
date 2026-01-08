@@ -1,0 +1,11 @@
+webapp/Publish
+webapp/Admin/obj
+webapp/Admin/bin
+webapp/Client/obj
+webapp/Client/bin
+webapp/TracklyAi.DAL/bin/
+webapp/TracklyAi.Models/bin/
+webapp/TracklyAi.DAL/obj/
+webapp/TracklyAi.Models/obj/
+webapp/TracklyAiWebApi/bin/
+webapp/TracklyAiWebApi/obj/

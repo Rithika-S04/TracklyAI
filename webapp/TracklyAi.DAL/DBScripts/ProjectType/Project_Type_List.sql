@@ -1,0 +1,35 @@
+
+			  CREATE OR REPLACE FUNCTION  "Project_Type_List"
+              ()
+			  RETURNS TABLE(ProjectTypeid uuid
+,projecttype Varchar,projecttypedescription Varchar,createduser uuid
+,createddate Timestamp(5)
+,modifieduser uuid
+,modifieddate Timestamp(5)
+)
+			  AS $BODY$
+              
+              
+			  BEGIN
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:47:15*/
+			  		
+              
+                RETURN QUERY
+				SELECT  
+				ProjectType.ProjectTypeid
+,ProjectType.projecttype
+,ProjectType.projecttypedescription
+
+				
+				,ProjectType.createduser,ProjectType.createddate,ProjectType.modifieduser,ProjectType.modifieddate
+				FROM  ProjectType 
+
+				WHERE ProjectType.isdeleted=false 
+
+				 ORDER BY ProjectType.createddate DESC;
+			  
+					 	
+			  END
+              $BODY$
+              LANGUAGE plpgsql;
+

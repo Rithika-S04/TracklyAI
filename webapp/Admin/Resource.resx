@@ -1,0 +1,1569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader><data name="accountmanagement" xml:space="preserve">
+    <value>Account Management</value>
+  </data><data name="action" xml:space="preserve">
+    <value>Action</value>
+  </data><data name="addclientinfo" xml:space="preserve">
+    <value>Add Client Info</value>
+  </data><data name="addcountry" xml:space="preserve">
+    <value>Add Country</value>
+  </data><data name="addcurrency" xml:space="preserve">
+    <value>Add Currency</value>
+  </data><data name="adddatabasedetails" xml:space="preserve">
+    <value>Add Database Details</value>
+  </data><data name="addedtaskbreakdown" xml:space="preserve">
+    <value>Added Task Breakdown</value>
+  </data><data name="addenvironmentlist" xml:space="preserve">
+    <value>Add Environment List</value>
+  </data><data name="addepic" xml:space="preserve">
+    <value>Add Epic</value>
+  </data><data name="addforum" xml:space="preserve">
+    <value>Add Forum</value>
+  </data><data name="addforumtype" xml:space="preserve">
+    <value>Add Forum Type</value>
+  </data><data name="addgit" xml:space="preserve">
+    <value>Add Git</value>
+  </data><data name="addissues" xml:space="preserve">
+    <value>Add Issues</value>
+  </data><data name="addmedium" xml:space="preserve">
+    <value>Add Medium</value>
+  </data><data name="addmeeting" xml:space="preserve">
+    <value>Add Meeting</value>
+  </data><data name="addmeetingplatform" xml:space="preserve">
+    <value>Add Meeting Platform</value>
+  </data><data name="addmeetingtype" xml:space="preserve">
+    <value>Add Meeting Type</value>
+  </data><data name="addmilestone" xml:space="preserve">
+    <value>Add Milestone</value>
+  </data><data name="addmodules" xml:space="preserve">
+    <value>Add Modules</value>
+  </data><data name="addphase" xml:space="preserve">
+    <value>Add Phase</value>
+  </data><data name="addpr" xml:space="preserve">
+    <value>Add PR</value>
+  </data><data name="addproject" xml:space="preserve">
+    <value>Add Project</value>
+  </data><data name="addprojectcategory" xml:space="preserve">
+    <value>Add Project Category</value>
+  </data><data name="addprojecttype" xml:space="preserve">
+    <value>Add Project Type</value>
+  </data><data name="addquerytool" xml:space="preserve">
+    <value>Add Query Tool</value>
+  </data><data name="addrca" xml:space="preserve">
+    <value>Add RCA</value>
+  </data><data name="addrequirement" xml:space="preserve">
+    <value>Add Requirement</value>
+  </data><data name="addrequirementsourcetype" xml:space="preserve">
+    <value>Add Requirement Source Type</value>
+  </data><data name="addrequirementtype" xml:space="preserve">
+    <value>Add Requirement Type</value>
+  </data><data name="address" xml:space="preserve">
+    <value>Address</value>
+  </data><data name="addsprint" xml:space="preserve">
+    <value>Add Sprint</value>
+  </data><data name="addstateinfo" xml:space="preserve">
+    <value>Add State Info</value>
+  </data><data name="addsupportrequest" xml:space="preserve">
+    <value>Add SupportRequest</value>
+  </data><data name="addtask" xml:space="preserve">
+    <value>Add Task</value>
+  </data><data name="addtaskbreakdown" xml:space="preserve">
+    <value>Add Task Breakdown</value>
+  </data><data name="addtaskcategory" xml:space="preserve">
+    <value>Add TaskCategory</value>
+  </data><data name="addtasktype" xml:space="preserve">
+    <value>Add Task Type</value>
+  </data><data name="adduom" xml:space="preserve">
+    <value>Add UOM</value>
+  </data><data name="alerttemplates" xml:space="preserve">
+    <value>Alert Templates</value>
+  </data><data name="alerttemplates" xml:space="preserve">
+    <value>AlertTemplates</value>
+  </data><data name="alerttemplates_alertcarboncopyto" xml:space="preserve">
+    <value>Alert Carbon Copy To </value>
+  </data><data name="alerttemplates_alertcontent" xml:space="preserve">
+    <value>Alert Content</value>
+  </data><data name="alerttemplates_alertcopyto" xml:space="preserve">
+    <value>Alert Copy To</value>
+  </data><data name="alerttemplates_alertsubject" xml:space="preserve">
+    <value>Alert Subject</value>
+  </data><data name="alerttemplates_alerttype" xml:space="preserve">
+    <value>Alert Type</value>
+  </data><data name="alerttemplates_entityaction" xml:space="preserve">
+    <value>Entity Action</value>
+  </data><data name="alerttemplates_entityname" xml:space="preserve">
+    <value>Entity Name</value>
+  </data><data name="alerttemplates_sendasbatch" xml:space="preserve">
+    <value>Send as Batch?</value>
+  </data><data name="alerttemplateslist" xml:space="preserve">
+    <value>Alert Templates List</value>
+  </data><data name="appadmin" xml:space="preserve">
+    <value>App Admin</value>
+  </data><data name="applicationdetails" xml:space="preserve">
+    <value>Application Details</value>
+  </data><data name="apply" xml:space="preserve">
+    <value>Apply</value>
+  </data><data name="approveddetailtaskbreakdown" xml:space="preserve">
+    <value>ApprovedDetail Task Breakdown</value>
+  </data><data name="attachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data><data name="authenticate" xml:space="preserve">
+    <value>Authenticate</value>
+  </data><data name="back" xml:space="preserve">
+    <value>Back</value>
+  </data><data name="basicinfo" xml:space="preserve">
+    <value>Basic Info</value>
+  </data><data name="breakdownandestimation" xml:space="preserve">
+    <value>Breakdown and Estimation</value>
+  </data><data name="bug" xml:space="preserve">
+    <value>Bug</value>
+  </data><data name="bug_applicationdetails_applicationusername" xml:space="preserve">
+    <value>Application Username</value>
+  </data><data name="bug_applicationdetails_password" xml:space="preserve">
+    <value>Password</value>
+  </data><data name="bug_applicationdetails_url" xml:space="preserve">
+    <value>Url</value>
+  </data><data name="bug_issuedescription" xml:space="preserve">
+    <value>Issue Description</value>
+  </data><data name="bug_issueno" xml:space="preserve">
+    <value>Issue No</value>
+  </data><data name="bug_issuescreenshort" xml:space="preserve">
+    <value>Issue Screenshort</value>
+  </data><data name="bug_issuetitle" xml:space="preserve">
+    <value>Issue Title</value>
+  </data><data name="bug_issuetype" xml:space="preserve">
+    <value>Issue Type</value>
+  </data><data name="bug_istriagged" xml:space="preserve">
+    <value>Is Triagged</value>
+  </data><data name="bug_modulename" xml:space="preserve">
+    <value>Module Name</value>
+  </data><data name="bug_modules" xml:space="preserve">
+    <value>Module</value>
+  </data><data name="bug_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="bug_reportedby" xml:space="preserve">
+    <value>Reported By</value>
+  </data><data name="bug_reporteddate" xml:space="preserve">
+    <value>Reported Date</value>
+  </data><data name="bug_results" xml:space="preserve">
+    <value>Result</value>
+  </data><data name="bug_revieweddate" xml:space="preserve">
+    <value>Reviewed Date</value>
+  </data><data name="bug_reviewstatus" xml:space="preserve">
+    <value>Review Status</value>
+  </data><data name="bug_testercomment" xml:space="preserve">
+    <value>Tester Comments</value>
+  </data><data name="bug_testerstatus" xml:space="preserve">
+    <value>Tester Status</value>
+  </data><data name="bug_testingcloseddate" xml:space="preserve">
+    <value>Testing Closed Date</value>
+  </data><data name="bugdetails" xml:space="preserve">
+    <value>Bug Details</value>
+  </data><data name="bugfixes" xml:space="preserve">
+    <value>Bug Fixes</value>
+  </data><data name="buildpreparation" xml:space="preserve">
+    <value>Build Preparation</value>
+  </data><data name="businessanalyst" xml:space="preserve">
+    <value>Business Analyst</value>
+  </data><data name="cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data><data name="careteam" xml:space="preserve">
+    <value>Care Team</value>
+  </data><data name="changepassword" xml:space="preserve">
+    <value>ChangePassword</value>
+  </data><data name="checkerdetailtaskbreakdown" xml:space="preserve">
+    <value>CheckerDetail Task Breakdown</value>
+  </data><data name="checklist" xml:space="preserve">
+    <value>Check List</value>
+  </data><data name="client" xml:space="preserve">
+    <value>Client</value>
+  </data><data name="clientdetails" xml:space="preserve">
+    <value>Client Details</value>
+  </data><data name="clientengagement" xml:space="preserve">
+    <value>Client Engagement</value>
+  </data><data name="clientinfo" xml:space="preserve">
+    <value>ClientInfo</value>
+  </data><data name="clientinfo_billingtier" xml:space="preserve">
+    <value>Billing Tier</value>
+  </data><data name="clientinfo_clientid" xml:space="preserve">
+    <value>Client ID</value>
+  </data><data name="clientinfo_clientname" xml:space="preserve">
+    <value>Client Name</value>
+  </data><data name="clientinfo_companysize" xml:space="preserve">
+    <value>Company Size</value>
+  </data><data name="clientinfo_contractenddate" xml:space="preserve">
+    <value>Contract End Date</value>
+  </data><data name="clientinfo_contractstartdate" xml:space="preserve">
+    <value>Contract Start Date</value>
+  </data><data name="clientinfo_email" xml:space="preserve">
+    <value>Email</value>
+  </data><data name="clientinfo_industry" xml:space="preserve">
+    <value>Industry</value>
+  </data><data name="clientinfo_paymentterm" xml:space="preserve">
+    <value>Payment Terms</value>
+  </data><data name="clientinfo_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="clientinfolist" xml:space="preserve">
+    <value>Client Info List</value>
+  </data><data name="clientmanagement" xml:space="preserve">
+    <value>Client Management</value>
+  </data><data name="clientonboarding" xml:space="preserve">
+    <value>Client Onboarding</value>
+  </data><data name="clone" xml:space="preserve">
+    <value>Clone</value>
+  </data><data name="closure" xml:space="preserve">
+    <value>Closure</value>
+  </data><data name="coding" xml:space="preserve">
+    <value>Coding</value>
+  </data><data name="complexityinfo" xml:space="preserve">
+    <value>complexity Info</value>
+  </data><data name="configuration" xml:space="preserve">
+    <value>Configuration</value>
+  </data><data name="contractmanagement" xml:space="preserve">
+    <value>Contract Management</value>
+  </data><data name="contractnegotiation" xml:space="preserve">
+    <value>Contract Negotiation</value>
+  </data><data name="correctiveandpreventiveaction" xml:space="preserve">
+    <value>Corrective and Preventive Action</value>
+  </data><data name="country" xml:space="preserve">
+    <value>Country</value>
+  </data><data name="country_countrycode" xml:space="preserve">
+    <value>Country Code</value>
+  </data><data name="country_countryname" xml:space="preserve">
+    <value>Country Name</value>
+  </data><data name="countrylist" xml:space="preserve">
+    <value>Country List</value>
+  </data><data name="createalerttemplates" xml:space="preserve">
+    <value>Create Alert Templates</value>
+  </data><data name="createmaillog" xml:space="preserve">
+    <value>Create MailLog</value>
+  </data><data name="createorganization" xml:space="preserve">
+    <value>Create Organization</value>
+  </data><data name="createpr" xml:space="preserve">
+    <value>Create PR</value>
+  </data><data name="currency" xml:space="preserve">
+    <value>Currency</value>
+  </data><data name="currency_country" xml:space="preserve">
+    <value>Country</value>
+  </data><data name="currency_currencycode" xml:space="preserve">
+    <value>Currency Code</value>
+  </data><data name="currency_currencyname" xml:space="preserve">
+    <value>Currency Name</value>
+  </data><data name="currencylist" xml:space="preserve">
+    <value>Currency List</value>
+  </data><data name="customerfeedback" xml:space="preserve">
+    <value>Customer Feedback</value>
+  </data><data name="customtasklist" xml:space="preserve">
+    <value>Custom Task List</value>
+  </data><data name="databasedetails" xml:space="preserve">
+    <value>Database Details</value>
+  </data><data name="databasedetails" xml:space="preserve">
+    <value>DatabaseDetails</value>
+  </data><data name="databasedetails_connectionstring" xml:space="preserve">
+    <value>Connection String</value>
+  </data><data name="databasedetails_databaseip" xml:space="preserve">
+    <value>Database Ip</value>
+  </data><data name="databasedetails_databasetype" xml:space="preserve">
+    <value>Database Type</value>
+  </data><data name="databasedetails_environment" xml:space="preserve">
+    <value>Environment</value>
+  </data><data name="databasedetails_isactive" xml:space="preserve">
+    <value>Is Active</value>
+  </data><data name="databasedetails_password" xml:space="preserve">
+    <value>Password</value>
+  </data><data name="databasedetails_portnumber" xml:space="preserve">
+    <value>Port Number</value>
+  </data><data name="databasedetails_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="databasedetails_projectdescription" xml:space="preserve">
+    <value>Project Description</value>
+  </data><data name="databasedetails_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="databasedetails_verifiedstatus" xml:space="preserve">
+    <value>Verified Status</value>
+  </data><data name="databasedetailslist" xml:space="preserve">
+    <value>Database Details List</value>
+  </data><data name="defectorigin" xml:space="preserve">
+    <value>Defect Origin</value>
+  </data><data name="defectreporting" xml:space="preserve">
+    <value>Defect Reporting</value>
+  </data><data name="defecttracking" xml:space="preserve">
+    <value>Defect Tracking</value>
+  </data><data name="deploymentautomation" xml:space="preserve">
+    <value>Deployment Automation</value>
+  </data><data name="design" xml:space="preserve">
+    <value>Design</value>
+  </data><data name="detail" xml:space="preserve">
+    <value>Detail</value>
+  </data><data name="detailalerttemplates" xml:space="preserve">
+    <value>Detail Alert Templates</value>
+  </data><data name="detailclientinfo" xml:space="preserve">
+    <value>Detail Client Info</value>
+  </data><data name="detailcountry" xml:space="preserve">
+    <value>Detail Country</value>
+  </data><data name="detailcurrency" xml:space="preserve">
+    <value>Detail Currency</value>
+  </data><data name="detaildatabasedetails" xml:space="preserve">
+    <value>Detail Database Details</value>
+  </data><data name="detailenvironmentlist" xml:space="preserve">
+    <value>Detail Environment List</value>
+  </data><data name="detailepic" xml:space="preserve">
+    <value>Detail Epic</value>
+  </data><data name="detailforum" xml:space="preserve">
+    <value>Detail Forum</value>
+  </data><data name="detailforumtype" xml:space="preserve">
+    <value>Detail Forum Type</value>
+  </data><data name="detailgit" xml:space="preserve">
+    <value>Detail Git</value>
+  </data><data name="detailissues" xml:space="preserve">
+    <value>Detail Issues</value>
+  </data><data name="detailmaillog" xml:space="preserve">
+    <value>Detail MailLog</value>
+  </data><data name="detailmedium" xml:space="preserve">
+    <value>Detail Medium</value>
+  </data><data name="detailmeeting" xml:space="preserve">
+    <value>Detail Meeting</value>
+  </data><data name="detailmeetingplatform" xml:space="preserve">
+    <value>Detail Meeting Platform</value>
+  </data><data name="detailmeetingtype" xml:space="preserve">
+    <value>Detail Meeting Type</value>
+  </data><data name="detailmilestone" xml:space="preserve">
+    <value>Detail Milestone</value>
+  </data><data name="detailmodules" xml:space="preserve">
+    <value>Detail Modules</value>
+  </data><data name="detailphase" xml:space="preserve">
+    <value>Detail Phase</value>
+  </data><data name="detailpr" xml:space="preserve">
+    <value>Detail PR</value>
+  </data><data name="detailproject" xml:space="preserve">
+    <value>Detail Project</value>
+  </data><data name="detailprojectcategory" xml:space="preserve">
+    <value>Detail Project Category</value>
+  </data><data name="detailprojecttype" xml:space="preserve">
+    <value>Detail Project Type</value>
+  </data><data name="detailquerytool" xml:space="preserve">
+    <value>Detail Query Tool</value>
+  </data><data name="detailrca" xml:space="preserve">
+    <value>Detail RCA</value>
+  </data><data name="detailrequirement" xml:space="preserve">
+    <value>Detail Requirement</value>
+  </data><data name="detailrequirementsourcetype" xml:space="preserve">
+    <value>Detail Requirement Source Type</value>
+  </data><data name="detailrequirementtype" xml:space="preserve">
+    <value>Detail Requirement Type</value>
+  </data><data name="details" xml:space="preserve">
+    <value>Details</value>
+  </data><data name="detailsprint" xml:space="preserve">
+    <value>Detail Sprint</value>
+  </data><data name="detailstateinfo" xml:space="preserve">
+    <value>Detail State Info</value>
+  </data><data name="detailsupportrequest" xml:space="preserve">
+    <value>Detail SupportRequest</value>
+  </data><data name="detailtask" xml:space="preserve">
+    <value>Detail Task</value>
+  </data><data name="detailtaskcategory" xml:space="preserve">
+    <value>Detail TaskCategory</value>
+  </data><data name="detailtasktype" xml:space="preserve">
+    <value>Detail Task Type</value>
+  </data><data name="detailuom" xml:space="preserve">
+    <value>Detail UOM</value>
+  </data><data name="developer" xml:space="preserve">
+    <value>Developer</value>
+  </data><data name="development" xml:space="preserve">
+    <value>Development</value>
+  </data><data name="developmentplanning" xml:space="preserve">
+    <value>DevelopmentPlanning</value>
+  </data><data name="devopsengineer" xml:space="preserve">
+    <value>DevOps Engineer</value>
+  </data><data name="download" xml:space="preserve">
+    <value>Download</value>
+  </data><data name="environment" xml:space="preserve">
+    <value>Environment</value>
+  </data><data name="environmentconfiguration" xml:space="preserve">
+    <value>Environment Configuration</value>
+  </data><data name="environmentinfo" xml:space="preserve">
+    <value>Environment Info</value>
+  </data><data name="environmentlist" xml:space="preserve">
+    <value>Environment List</value>
+  </data><data name="environmentlist" xml:space="preserve">
+    <value>EnvironmentList</value>
+  </data><data name="environmentlist_environment" xml:space="preserve">
+    <value>Environment</value>
+  </data><data name="environmentlist_environmentdescription" xml:space="preserve">
+    <value>Environment Description</value>
+  </data><data name="environmentlistlist" xml:space="preserve">
+    <value>Environment List List</value>
+  </data><data name="environmentsetup" xml:space="preserve">
+    <value>Environment Setup</value>
+  </data><data name="epic" xml:space="preserve">
+    <value>Epic</value>
+  </data><data name="epic_epicdescription" xml:space="preserve">
+    <value>Epic Description</value>
+  </data><data name="epic_epicduedate" xml:space="preserve">
+    <value>Epic Due Date</value>
+  </data><data name="epic_epicname" xml:space="preserve">
+    <value>Epic Name</value>
+  </data><data name="epic_epicowner" xml:space="preserve">
+    <value>Epic Owner</value>
+  </data><data name="epic_epicpriority" xml:space="preserve">
+    <value>Epic Priority</value>
+  </data><data name="epic_epicstartdate" xml:space="preserve">
+    <value>Epic Start Date</value>
+  </data><data name="epic_epicstatus" xml:space="preserve">
+    <value>Epic Status</value>
+  </data><data name="epic_linkedrequirement" xml:space="preserve">
+    <value>Linked Requirement </value>
+  </data><data name="epic_milestone" xml:space="preserve">
+    <value>Milestone </value>
+  </data><data name="epic_phase" xml:space="preserve">
+    <value>Phase</value>
+  </data><data name="epic_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="epic_requirement" xml:space="preserve">
+    <value>Requirement</value>
+  </data><data name="epic_requirementdescription" xml:space="preserve">
+    <value>Requirement Description</value>
+  </data><data name="epicdetails" xml:space="preserve">
+    <value>Epic Details</value>
+  </data><data name="epiclist" xml:space="preserve">
+    <value>Epic List</value>
+  </data><data name="execution" xml:space="preserve">
+    <value>Execution</value>
+  </data><data name="featureenhancements" xml:space="preserve">
+    <value>Feature Enhancements</value>
+  </data><data name="forgotpasswordcommon" xml:space="preserve">
+    <value>Forgotten Password</value>
+  </data><data name="forum" xml:space="preserve">
+    <value>Forum</value>
+  </data><data name="forum_description" xml:space="preserve">
+    <value>Description</value>
+  </data><data name="forum_messagecount" xml:space="preserve">
+    <value>Message Count</value>
+  </data><data name="forum_name" xml:space="preserve">
+    <value>Name</value>
+  </data><data name="forum_orderindex" xml:space="preserve">
+    <value>Order Index</value>
+  </data><data name="forum_threadcount" xml:space="preserve">
+    <value>Thread Count</value>
+  </data><data name="forum_type" xml:space="preserve">
+    <value>Type</value>
+  </data><data name="forumlist" xml:space="preserve">
+    <value>Forum List</value>
+  </data><data name="forumtype" xml:space="preserve">
+    <value>Forum Type</value>
+  </data><data name="forumtype" xml:space="preserve">
+    <value>ForumType</value>
+  </data><data name="forumtype_forumdescription" xml:space="preserve">
+    <value>Forum Description</value>
+  </data><data name="forumtype_forumtype" xml:space="preserve">
+    <value>Forum Type</value>
+  </data><data name="forumtypelist" xml:space="preserve">
+    <value>Forum Type List</value>
+  </data><data name="from" xml:space="preserve">
+    <value>From</value>
+  </data><data name="from" xml:space="preserve">
+    <value>From</value>
+  </data><data name="git" xml:space="preserve">
+    <value>Git</value>
+  </data><data name="git_defaultbranchname" xml:space="preserve">
+    <value>Default Branch Name</value>
+  </data><data name="git_env" xml:space="preserve">
+    <value>Env</value>
+  </data><data name="git_gitauthtoken" xml:space="preserve">
+    <value>Git AuthToken</value>
+  </data><data name="git_gitlabip" xml:space="preserve">
+    <value>Gitlab Ip </value>
+  </data><data name="git_gitlabserverpassword" xml:space="preserve">
+    <value>Gitlab Server Password</value>
+  </data><data name="git_gitlabserverportnumber" xml:space="preserve">
+    <value>Gitlab Server Port Number</value>
+  </data><data name="git_giturl" xml:space="preserve">
+    <value>Git Url</value>
+  </data><data name="git_gitusername" xml:space="preserve">
+    <value>Git Username</value>
+  </data><data name="git_isactive" xml:space="preserve">
+    <value>Is Active</value>
+  </data><data name="git_isprivate" xml:space="preserve">
+    <value>Is Private</value>
+  </data><data name="git_isselfhosted" xml:space="preserve">
+    <value>Is Self Hosted </value>
+  </data><data name="git_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="git_projectdescription" xml:space="preserve">
+    <value>Project Description</value>
+  </data><data name="git_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="git_versioncontrolplatform" xml:space="preserve">
+    <value>Version Control Platforms</value>
+  </data><data name="git_webhookurl" xml:space="preserve">
+    <value>Web hook Url</value>
+  </data><data name="gitdetails" xml:space="preserve">
+    <value>Git Details</value>
+  </data><data name="gitlist" xml:space="preserve">
+    <value>Git List</value>
+  </data><data name="implementation" xml:space="preserve">
+    <value>Implementation</value>
+  </data><data name="index" xml:space="preserve">
+    <value>Index</value>
+  </data><data name="installation" xml:space="preserve">
+    <value>Installation</value>
+  </data><data name="issueresolution" xml:space="preserve">
+    <value>Issue Resolution</value>
+  </data><data name="issues" xml:space="preserve">
+    <value>Issues</value>
+  </data><data name="issueslist" xml:space="preserve">
+    <value>Issues List</value>
+  </data><data name="leadgeneration" xml:space="preserve">
+    <value>Lead Generation</value>
+  </data><data name="listofuserprofiles" xml:space="preserve">
+    <value>List of User Profiles</value>
+  </data><data name="locationandformat" xml:space="preserve">
+    <value>Location And Format</value>
+  </data><data name="login" xml:space="preserve">
+    <value>Login</value>
+  </data><data name="logininformation" xml:space="preserve">
+    <value>Login Information</value>
+  </data><data name="logout" xml:space="preserve">
+    <value>Logout</value>
+  </data><data name="lookups" xml:space="preserve">
+    <value>lookups</value>
+  </data><data name="maillogs" xml:space="preserve">
+    <value>Maillogs</value>
+  </data><data name="maillogs_entityid" xml:space="preserve">
+    <value>Entity ID</value>
+  </data><data name="maillogs_entityname" xml:space="preserve">
+    <value>Entity Name</value>
+  </data><data name="maillogs_issent" xml:space="preserve">
+    <value>Is Sent ?</value>
+  </data><data name="maillogs_mailbody" xml:space="preserve">
+    <value>Mail Body</value>
+  </data><data name="maillogs_mailfor" xml:space="preserve">
+    <value>Mail For</value>
+  </data><data name="maillogs_mailsubject" xml:space="preserve">
+    <value>Mail Subject</value>
+  </data><data name="maillogs_mailto" xml:space="preserve">
+    <value>Mail To</value>
+  </data><data name="maillogslist" xml:space="preserve">
+    <value>MailLogs List</value>
+  </data><data name="makerdetailtaskbreakdown" xml:space="preserve">
+    <value>MakerDetail Task Breakdown</value>
+  </data><data name="manageorganization" xml:space="preserve">
+    <value>Manage Organization</value>
+  </data><data name="manageroleauthorization" xml:space="preserve">
+    <value>Manage RoleAuthorization</value>
+  </data><data name="manageusers" xml:space="preserve">
+    <value>Manage Users</value>
+  </data><data name="marketingspecialist" xml:space="preserve">
+    <value>Marketing Specialist</value>
+  </data><data name="marketresearch" xml:space="preserve">
+    <value>Market Research</value>
+  </data><data name="medium" xml:space="preserve">
+    <value>Medium</value>
+  </data><data name="medium_mediumcode" xml:space="preserve">
+    <value>Medium Code</value>
+  </data><data name="medium_mediumdescription" xml:space="preserve">
+    <value>Medium Description</value>
+  </data><data name="medium_mediumname" xml:space="preserve">
+    <value>Medium Name </value>
+  </data><data name="mediumlist" xml:space="preserve">
+    <value>Medium List</value>
+  </data><data name="meeting" xml:space="preserve">
+    <value>Meeting</value>
+  </data><data name="meeting_actualend" xml:space="preserve">
+    <value>Actual End</value>
+  </data><data name="meeting_actualstart" xml:space="preserve">
+    <value>Actual Start</value>
+  </data><data name="meeting_client" xml:space="preserve">
+    <value>client</value>
+  </data><data name="meeting_durationminutes" xml:space="preserve">
+    <value>Duration Minutes</value>
+  </data><data name="meeting_locationtype" xml:space="preserve">
+    <value>Location Type</value>
+  </data><data name="meeting_meetingdescription" xml:space="preserve">
+    <value>Meeting Description</value>
+  </data><data name="meeting_meetingno" xml:space="preserve">
+    <value>Meeting No</value>
+  </data><data name="meeting_meetingtitle" xml:space="preserve">
+    <value>Meeting Title</value>
+  </data><data name="meeting_meetingtype" xml:space="preserve">
+    <value>Meeting Type</value>
+  </data><data name="meeting_meetingurl" xml:space="preserve">
+    <value>Meeting Url</value>
+  </data><data name="meeting_milestone" xml:space="preserve">
+    <value>Milestone</value>
+  </data><data name="meeting_physicallocation" xml:space="preserve">
+    <value>Physical Location</value>
+  </data><data name="meeting_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="meeting_scheduledend" xml:space="preserve">
+    <value>Scheduled End</value>
+  </data><data name="meeting_scheduledstart" xml:space="preserve">
+    <value>Scheduled Start</value>
+  </data><data name="meeting_virtualplatform" xml:space="preserve">
+    <value>Virtual Platform</value>
+  </data><data name="meetingdetails" xml:space="preserve">
+    <value>Meeting Details</value>
+  </data><data name="meetinglist" xml:space="preserve">
+    <value>Meeting List</value>
+  </data><data name="meetingplatform" xml:space="preserve">
+    <value>Meeting Platform</value>
+  </data><data name="meetingplatform" xml:space="preserve">
+    <value>MeetingPlatform</value>
+  </data><data name="meetingplatform_platformcode" xml:space="preserve">
+    <value>Platform Code</value>
+  </data><data name="meetingplatform_platformdescription" xml:space="preserve">
+    <value>Platform Description</value>
+  </data><data name="meetingplatform_platformname" xml:space="preserve">
+    <value>Platform Name</value>
+  </data><data name="meetingplatformlist" xml:space="preserve">
+    <value>Meeting Platform List</value>
+  </data><data name="meetingtype" xml:space="preserve">
+    <value>Meeting Type</value>
+  </data><data name="meetingtype" xml:space="preserve">
+    <value>MeetingType</value>
+  </data><data name="meetingtype_meetingtype" xml:space="preserve">
+    <value>Meeting Type</value>
+  </data><data name="meetingtype_meetingtypedescription" xml:space="preserve">
+    <value>Meeting Type Description</value>
+  </data><data name="meetingtypelist" xml:space="preserve">
+    <value>Meeting Type List</value>
+  </data><data name="milestone" xml:space="preserve">
+    <value>Milestone</value>
+  </data><data name="milestone_assignedto" xml:space="preserve">
+    <value>Assigned To</value>
+  </data><data name="milestone_milestoneattachment" xml:space="preserve">
+    <value>Milestone Attachments</value>
+  </data><data name="milestone_milestonedescription" xml:space="preserve">
+    <value>Milestone Description</value>
+  </data><data name="milestone_milestoneduedate" xml:space="preserve">
+    <value>Milestone Due Date</value>
+  </data><data name="milestone_milestonename" xml:space="preserve">
+    <value>Milestone Name</value>
+  </data><data name="milestone_milestoneno" xml:space="preserve">
+    <value>Milestone No</value>
+  </data><data name="milestone_milestonestartdate" xml:space="preserve">
+    <value>Milestone Start Date</value>
+  </data><data name="milestone_milestonestatus" xml:space="preserve">
+    <value>Milestone Status</value>
+  </data><data name="milestone_priority" xml:space="preserve">
+    <value>Priority</value>
+  </data><data name="milestone_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="milestonelist" xml:space="preserve">
+    <value>Milestone List</value>
+  </data><data name="modules" xml:space="preserve">
+    <value>Modules</value>
+  </data><data name="modules_moduledescription" xml:space="preserve">
+    <value>Module Description</value>
+  </data><data name="modules_modulename" xml:space="preserve">
+    <value>Module Name</value>
+  </data><data name="modules_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="moduleslist" xml:space="preserve">
+    <value>Modules List</value>
+  </data><data name="monitoring" xml:space="preserve">
+    <value>Monitoring</value>
+  </data><data name="notesstatus" xml:space="preserve">
+    <value>Notes Status</value>
+  </data><data name="organizationadmin" xml:space="preserve">
+    <value>Organization Admin</value>
+  </data><data name="parentrequirementid" xml:space="preserve">
+    <value>Parent Requirementid</value>
+  </data><data name="performancetracking" xml:space="preserve">
+    <value>Performance Tracking</value>
+  </data><data name="phase" xml:space="preserve">
+    <value>Phase</value>
+  </data><data name="phase_phasedescription" xml:space="preserve">
+    <value>Phase Description</value>
+  </data><data name="phase_phaseenddate" xml:space="preserve">
+    <value>Phase End Date</value>
+  </data><data name="phase_phasename" xml:space="preserve">
+    <value>Phase Name</value>
+  </data><data name="phase_phaseowner" xml:space="preserve">
+    <value>Phase Owner</value>
+  </data><data name="phase_phasestartdate" xml:space="preserve">
+    <value>Phase Start Date</value>
+  </data><data name="phase_priority" xml:space="preserve">
+    <value>Priority</value>
+  </data><data name="phase_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="phase_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="phasedetails" xml:space="preserve">
+    <value>Phase Details</value>
+  </data><data name="phaselist" xml:space="preserve">
+    <value>Phase List</value>
+  </data><data name="planning" xml:space="preserve">
+    <value>Planning</value>
+  </data><data name="platformadmin" xml:space="preserve">
+    <value>Platform Admin</value>
+  </data><data name="postdeploymentmonitoring" xml:space="preserve">
+    <value>Post-Deployment Monitoring</value>
+  </data><data name="pr" xml:space="preserve">
+    <value>PR</value>
+  </data><data name="pr_assignee" xml:space="preserve">
+    <value>Assignee</value>
+  </data><data name="pr_changes" xml:space="preserve">
+    <value>Changes</value>
+  </data><data name="pr_commits" xml:space="preserve">
+    <value>Commits</value>
+  </data><data name="pr_description" xml:space="preserve">
+    <value>Description</value>
+  </data><data name="pr_label" xml:space="preserve">
+    <value>Labels</value>
+  </data><data name="pr_mergecanstart" xml:space="preserve">
+    <value>Merge can start</value>
+  </data><data name="pr_mergedby" xml:space="preserve">
+    <value>Merged By</value>
+  </data><data name="pr_reviewcomment" xml:space="preserve">
+    <value>Review Comments</value>
+  </data><data name="pr_reviewer" xml:space="preserve">
+    <value>Reviewers</value>
+  </data><data name="pr_scheduleddate" xml:space="preserve">
+    <value>Scheduled Date</value>
+  </data><data name="pr_sourcebranch" xml:space="preserve">
+    <value>Source Branch</value>
+  </data><data name="pr_targetbranch" xml:space="preserve">
+    <value>Target Branch</value>
+  </data><data name="pr_title" xml:space="preserve">
+    <value>Title</value>
+  </data><data name="print" xml:space="preserve">
+    <value>Print</value>
+  </data><data name="priorityandbusinessvalue" xml:space="preserve">
+    <value>Priority And Business Value</value>
+  </data><data name="prlist" xml:space="preserve">
+    <value>PR List</value>
+  </data><data name="productowner" xml:space="preserve">
+    <value>Product Owner</value>
+  </data><data name="project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="project_actualenddate" xml:space="preserve">
+    <value>Actual End Date</value>
+  </data><data name="project_deadline" xml:space="preserve">
+    <value>Deadline</value>
+  </data><data name="project_estimatedenddate" xml:space="preserve">
+    <value>Estimated End Date</value>
+  </data><data name="project_healthstatus" xml:space="preserve">
+    <value>Health Status</value>
+  </data><data name="project_projectcategory" xml:space="preserve">
+    <value>Project Category</value>
+  </data><data name="project_projectdescription" xml:space="preserve">
+    <value>Project Description</value>
+  </data><data name="project_projectname" xml:space="preserve">
+    <value>Project Name</value>
+  </data><data name="project_projectowner" xml:space="preserve">
+    <value>Project Owner</value>
+  </data><data name="project_projectstatus" xml:space="preserve">
+    <value>Project Status</value>
+  </data><data name="project_projecttype" xml:space="preserve">
+    <value>Project Type</value>
+  </data><data name="project_startdate" xml:space="preserve">
+    <value>Start Date</value>
+  </data><data name="projectandclientcontext" xml:space="preserve">
+    <value>Project And Client Context</value>
+  </data><data name="projectcategory" xml:space="preserve">
+    <value>Project Category</value>
+  </data><data name="projectcategory" xml:space="preserve">
+    <value>ProjectCategory</value>
+  </data><data name="projectcategory_projectcategory" xml:space="preserve">
+    <value>Project Category</value>
+  </data><data name="projectcategory_projectcategorydescription" xml:space="preserve">
+    <value>Project Category Description</value>
+  </data><data name="projectcategorylist" xml:space="preserve">
+    <value>Project Category List</value>
+  </data><data name="projectdetails" xml:space="preserve">
+    <value>Project Details </value>
+  </data><data name="projectlist" xml:space="preserve">
+    <value>Project List</value>
+  </data><data name="projectmanager" xml:space="preserve">
+    <value>Project Manager</value>
+  </data><data name="projectmeeting" xml:space="preserve">
+    <value>ProjectMeeting</value>
+  </data><data name="projectplanning" xml:space="preserve">
+    <value>Project Planning</value>
+  </data><data name="projectplanning" xml:space="preserve">
+    <value>ProjectPlanning</value>
+  </data><data name="projecttype" xml:space="preserve">
+    <value>Project Type</value>
+  </data><data name="projecttype" xml:space="preserve">
+    <value>ProjectType</value>
+  </data><data name="projecttype_projecttype" xml:space="preserve">
+    <value>Project Type </value>
+  </data><data name="projecttype_projecttypedescription" xml:space="preserve">
+    <value>Project Type Description</value>
+  </data><data name="projecttypelist" xml:space="preserve">
+    <value>Project Type List</value>
+  </data><data name="proposalcreation" xml:space="preserve">
+    <value>Proposal Creation</value>
+  </data><data name="providertenantdisplayname" xml:space="preserve">
+    <value>Organization</value>
+  </data><data name="qatester" xml:space="preserve">
+    <value>QA Tester</value>
+  </data><data name="qualityplanning" xml:space="preserve">
+    <value>Quality Planning</value>
+  </data><data name="querytool" xml:space="preserve">
+    <value>Query Tool</value>
+  </data><data name="querytool" xml:space="preserve">
+    <value>QueryTool</value>
+  </data><data name="querytool_connectionstring" xml:space="preserve">
+    <value>Connection String</value>
+  </data><data name="querytool_databaseip" xml:space="preserve">
+    <value>Database Ip</value>
+  </data><data name="querytool_databasetype" xml:space="preserve">
+    <value>Database Type</value>
+  </data><data name="querytool_db" xml:space="preserve">
+    <value>DB</value>
+  </data><data name="querytool_isactive" xml:space="preserve">
+    <value>Is Active</value>
+  </data><data name="querytool_password" xml:space="preserve">
+    <value>Password</value>
+  </data><data name="querytool_portnumber" xml:space="preserve">
+    <value>Port Number</value>
+  </data><data name="querytool_project" xml:space="preserve">
+    <value>Project </value>
+  </data><data name="querytool_projectdescription" xml:space="preserve">
+    <value>Project Description</value>
+  </data><data name="querytool_projectowner" xml:space="preserve">
+    <value>Project Owner</value>
+  </data><data name="querytool_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="querytool_task" xml:space="preserve">
+    <value>Task </value>
+  </data><data name="querytool_taskdescription" xml:space="preserve">
+    <value>Task Description</value>
+  </data><data name="querytoollist" xml:space="preserve">
+    <value>Query Tool List</value>
+  </data><data name="rca" xml:space="preserve">
+    <value>RCA</value>
+  </data><data name="rca_contributingfactors" xml:space="preserve">
+    <value>Contributing Factors</value>
+  </data><data name="rca_correctiveaction" xml:space="preserve">
+    <value>Corrective Action</value>
+  </data><data name="rca_defectdescription" xml:space="preserve">
+    <value>Defect Description</value>
+  </data><data name="rca_estimatedhrs" xml:space="preserve">
+    <value>Estimated Hrs</value>
+  </data><data name="rca_nextstep" xml:space="preserve">
+    <value>Next Step</value>
+  </data><data name="rca_origintype" xml:space="preserve">
+    <value>Origin Type</value>
+  </data><data name="rca_phasedetected" xml:space="preserve">
+    <value>Phase Detected</value>
+  </data><data name="rca_phaseintroduced" xml:space="preserve">
+    <value>Phase Introduced</value>
+  </data><data name="rca_preparedby" xml:space="preserve">
+    <value>Prepared By</value>
+  </data><data name="rca_preventiveaction" xml:space="preserve">
+    <value>Preventive Action</value>
+  </data><data name="rca_rcano" xml:space="preserve">
+    <value>RCA No</value>
+  </data><data name="rca_reviewedby" xml:space="preserve">
+    <value>Reviewed By</value>
+  </data><data name="rca_reviewercomments" xml:space="preserve">
+    <value>Reviewer Comments</value>
+  </data><data name="rca_rootcausesummary" xml:space="preserve">
+    <value>Root Cause Summary</value>
+  </data><data name="rca_rootcausetype" xml:space="preserve">
+    <value>Root Cause Type</value>
+  </data><data name="rca_task" xml:space="preserve">
+    <value>Task</value>
+  </data><data name="rca_whyanalysis" xml:space="preserve">
+    <value>Why Analysis</value>
+  </data><data name="rcalist" xml:space="preserve">
+    <value>RCA List</value>
+  </data><data name="referenceslink" xml:space="preserve">
+    <value>References Link</value>
+  </data><data name="registerprofile" xml:space="preserve">
+    <value>Register Profile</value>
+  </data><data name="relationship" xml:space="preserve">
+    <value>Relationship</value>
+  </data><data name="releasemanagement" xml:space="preserve">
+    <value>Release Management</value>
+  </data><data name="releaseplanning" xml:space="preserve">
+    <value>Release Planning</value>
+  </data><data name="reminder" xml:space="preserve">
+    <value>Reminder</value>
+  </data><data name="removealerttemplates" xml:space="preserve">
+    <value>Remove Alert Templates</value>
+  </data><data name="removeclientinfo" xml:space="preserve">
+    <value>Remove Client Info</value>
+  </data><data name="removecountry" xml:space="preserve">
+    <value>Remove Country</value>
+  </data><data name="removecurrency" xml:space="preserve">
+    <value>Remove Currency</value>
+  </data><data name="removedatabasedetails" xml:space="preserve">
+    <value>Remove Database Details</value>
+  </data><data name="removeenvironmentlist" xml:space="preserve">
+    <value>Remove Environment List</value>
+  </data><data name="removeepic" xml:space="preserve">
+    <value>Remove Epic</value>
+  </data><data name="removeforum" xml:space="preserve">
+    <value>Remove Forum</value>
+  </data><data name="removeforumtype" xml:space="preserve">
+    <value>Remove Forum Type</value>
+  </data><data name="removegit" xml:space="preserve">
+    <value>Remove Git</value>
+  </data><data name="removeissues" xml:space="preserve">
+    <value>Remove Issues</value>
+  </data><data name="removemaillog" xml:space="preserve">
+    <value>Remove MailLog</value>
+  </data><data name="removemedium" xml:space="preserve">
+    <value>Remove Medium</value>
+  </data><data name="removemeeting" xml:space="preserve">
+    <value>Remove Meeting</value>
+  </data><data name="removemeetingplatform" xml:space="preserve">
+    <value>Remove Meeting Platform</value>
+  </data><data name="removemeetingtype" xml:space="preserve">
+    <value>Remove Meeting Type</value>
+  </data><data name="removemilestone" xml:space="preserve">
+    <value>Remove Milestone</value>
+  </data><data name="removemodules" xml:space="preserve">
+    <value>Remove Modules</value>
+  </data><data name="removeorganization" xml:space="preserve">
+    <value>Remove Organization</value>
+  </data><data name="removephase" xml:space="preserve">
+    <value>Remove Phase</value>
+  </data><data name="removepr" xml:space="preserve">
+    <value>Remove PR</value>
+  </data><data name="removeproject" xml:space="preserve">
+    <value>Remove Project</value>
+  </data><data name="removeprojectcategory" xml:space="preserve">
+    <value>Remove Project Category</value>
+  </data><data name="removeprojecttype" xml:space="preserve">
+    <value>Remove Project Type</value>
+  </data><data name="removequerytool" xml:space="preserve">
+    <value>Remove Query Tool</value>
+  </data><data name="removerca" xml:space="preserve">
+    <value>Remove RCA</value>
+  </data><data name="removerequirement" xml:space="preserve">
+    <value>Remove Requirement</value>
+  </data><data name="removerequirementsourcetype" xml:space="preserve">
+    <value>Remove Requirement Source Type</value>
+  </data><data name="removerequirementtype" xml:space="preserve">
+    <value>Remove Requirement Type</value>
+  </data><data name="removesprint" xml:space="preserve">
+    <value>Remove Sprint</value>
+  </data><data name="removestateinfo" xml:space="preserve">
+    <value>Remove State Info</value>
+  </data><data name="removesupportrequest" xml:space="preserve">
+    <value>Remove SupportRequest</value>
+  </data><data name="removetask" xml:space="preserve">
+    <value>Remove Task</value>
+  </data><data name="removetaskbreakdown" xml:space="preserve">
+    <value>Remove Task Breakdown</value>
+  </data><data name="removetaskcategory" xml:space="preserve">
+    <value>Remove TaskCategory</value>
+  </data><data name="removetasktype" xml:space="preserve">
+    <value>Remove Task Type</value>
+  </data><data name="removeuom" xml:space="preserve">
+    <value>Remove UOM</value>
+  </data><data name="requirement" xml:space="preserve">
+    <value>Requirement</value>
+  </data><data name="requirement_assumptions" xml:space="preserve">
+    <value>Assumptions</value>
+  </data><data name="requirement_attachment" xml:space="preserve">
+    <value>Attachment</value>
+  </data><data name="requirement_businessimpact" xml:space="preserve">
+    <value>Business Impact</value>
+  </data><data name="requirement_businessowner" xml:space="preserve">
+    <value>Business Owner</value>
+  </data><data name="requirement_businessvalue" xml:space="preserve">
+    <value>Business Value</value>
+  </data><data name="requirement_complexity" xml:space="preserve">
+    <value>Complexity</value>
+  </data><data name="requirement_constraintsin" xml:space="preserve">
+    <value>Constraints In</value>
+  </data><data name="requirement_detailedspecification" xml:space="preserve">
+    <value>Detailed Specification</value>
+  </data><data name="requirement_estimatedefforthour" xml:space="preserve">
+    <value>Estimated Effort Hours</value>
+  </data><data name="requirement_parent" xml:space="preserve">
+    <value>Parent</value>
+  </data><data name="requirement_primarystakeholder" xml:space="preserve">
+    <value>Primary Stakeholder</value>
+  </data><data name="requirement_prioritylevel" xml:space="preserve">
+    <value>Priority Level</value>
+  </data><data name="requirement_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="requirement_referenceslink_referencename" xml:space="preserve">
+    <value>Reference Name</value>
+  </data><data name="requirement_referenceslink_url" xml:space="preserve">
+    <value>URL</value>
+  </data><data name="requirement_requirementdescription" xml:space="preserve">
+    <value>Requirement Description</value>
+  </data><data name="requirement_requirementno" xml:space="preserve">
+    <value>Requirement No</value>
+  </data><data name="requirement_requirementtitle" xml:space="preserve">
+    <value>Requirement Title</value>
+  </data><data name="requirement_requirementtype" xml:space="preserve">
+    <value>Requirement Type</value>
+  </data><data name="requirement_rishlevel" xml:space="preserve">
+    <value>Rish Level</value>
+  </data><data name="requirement_riskdescription" xml:space="preserve">
+    <value>Risk Description</value>
+  </data><data name="requirement_scopein" xml:space="preserve">
+    <value>Scope In</value>
+  </data><data name="requirement_sourcedetail" xml:space="preserve">
+    <value>Source Details</value>
+  </data><data name="requirement_sourcetype" xml:space="preserve">
+    <value>Source Type</value>
+  </data><data name="requirement_stakeholder" xml:space="preserve">
+    <value>Stakeholders</value>
+  </data><data name="requirement_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="requirement_submittedby" xml:space="preserve">
+    <value>Submitted By</value>
+  </data><data name="requirement_submitteddate" xml:space="preserve">
+    <value>Submitted Date</value>
+  </data><data name="requirement_technicalowner" xml:space="preserve">
+    <value>Technical Owner</value>
+  </data><data name="requirementclassification" xml:space="preserve">
+    <value>Requirement Classification</value>
+  </data><data name="requirementinfo" xml:space="preserve">
+    <value>Requirement Info</value>
+  </data><data name="requirementlist" xml:space="preserve">
+    <value>Requirement List</value>
+  </data><data name="requirementsanalysis" xml:space="preserve">
+    <value>Requirements Analysis</value>
+  </data><data name="requirementsgathering" xml:space="preserve">
+    <value>Requirements Gathering</value>
+  </data><data name="requirementsourcetype" xml:space="preserve">
+    <value>Requirement Source Type</value>
+  </data><data name="requirementsourcetype" xml:space="preserve">
+    <value>RequirementSourceType</value>
+  </data><data name="requirementsourcetype_sourcetype" xml:space="preserve">
+    <value>Source Type</value>
+  </data><data name="requirementsourcetype_sourcetypedescription" xml:space="preserve">
+    <value>Source Type Description</value>
+  </data><data name="requirementsourcetypelist" xml:space="preserve">
+    <value>Requirement Source Type List</value>
+  </data><data name="requirementtype" xml:space="preserve">
+    <value>Requirement Type</value>
+  </data><data name="requirementtype" xml:space="preserve">
+    <value>RequirementType</value>
+  </data><data name="requirementtype_requirementtype" xml:space="preserve">
+    <value>Requirement Type</value>
+  </data><data name="requirementtype_requirementtypedescription" xml:space="preserve">
+    <value>Requirement Type Description</value>
+  </data><data name="requirementtypelist" xml:space="preserve">
+    <value>Requirement Type List</value>
+  </data><data name="resourceallocation" xml:space="preserve">
+    <value>Resource Allocation</value>
+  </data><data name="review" xml:space="preserve">
+    <value>Review</value>
+  </data><data name="reviewsection" xml:space="preserve">
+    <value>Review Section</value>
+  </data><data name="riskandconstraints" xml:space="preserve">
+    <value>Risk And Constraints</value>
+  </data><data name="roles" xml:space="preserve">
+    <value>roles</value>
+  </data><data name="roles_parentname" xml:space="preserve">
+    <value>Parent Name</value>
+  </data><data name="roles_rolegroupname" xml:space="preserve">
+    <value>Role Group Name</value>
+  </data><data name="roles_rolehierarchynumber" xml:space="preserve">
+    <value>Role Hierarchy Number</value>
+  </data><data name="roles_rolename" xml:space="preserve">
+    <value>Role Name</value>
+  </data><data name="rootcauseanalysis" xml:space="preserve">
+    <value>Root Cause Analysis</value>
+  </data><data name="salesforecasting" xml:space="preserve">
+    <value>Sales Forecasting</value>
+  </data><data name="salestraining" xml:space="preserve">
+    <value>Sales Training</value>
+  </data><data name="save" xml:space="preserve">
+    <value>Save</value>
+  </data><data name="savedraft" xml:space="preserve">
+    <value>Save Draft</value>
+  </data><data name="scheduling" xml:space="preserve">
+    <value>Scheduling</value>
+  </data><data name="scopeinfo" xml:space="preserve">
+    <value>Scope Info</value>
+  </data><data name="securityanalyst" xml:space="preserve">
+    <value>Security Analyst</value>
+  </data><data name="settings" xml:space="preserve">
+    <value>Settings</value>
+  </data><data name="setuporganization" xml:space="preserve">
+    <value>Setup Organization</value>
+  </data><data name="setuporganizationusers" xml:space="preserve">
+    <value>Setup Organization Users</value>
+  </data><data name="softwareupdates" xml:space="preserve">
+    <value>Software Updates</value>
+  </data><data name="sourceandownership" xml:space="preserve">
+    <value>Source And Ownership</value>
+  </data><data name="sprint" xml:space="preserve">
+    <value>Sprint</value>
+  </data><data name="sprint_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="sprint_retrospectivenote" xml:space="preserve">
+    <value>Retrospective Notes</value>
+  </data><data name="sprint_sprintenddate" xml:space="preserve">
+    <value>Sprint End Date</value>
+  </data><data name="sprint_sprintgoal" xml:space="preserve">
+    <value>Sprint Goal</value>
+  </data><data name="sprint_sprintname" xml:space="preserve">
+    <value>Sprint Name</value>
+  </data><data name="sprint_sprintreviewdate" xml:space="preserve">
+    <value>Sprint Review Date</value>
+  </data><data name="sprint_sprintstartdate" xml:space="preserve">
+    <value>Sprint Start Date</value>
+  </data><data name="sprint_sprintstatus" xml:space="preserve">
+    <value>Sprint Status</value>
+  </data><data name="sprint_sprintvelocity" xml:space="preserve">
+    <value>Sprint Velocity</value>
+  </data><data name="sprint_teammember" xml:space="preserve">
+    <value>Team Members</value>
+  </data><data name="sprintdetails" xml:space="preserve">
+    <value>Sprint Details</value>
+  </data><data name="sprintlist" xml:space="preserve">
+    <value>Sprint List</value>
+  </data><data name="sprintplanning" xml:space="preserve">
+    <value>Sprint Planning</value>
+  </data><data name="stakeholders" xml:space="preserve">
+    <value>Stakeholders</value>
+  </data><data name="stateinfo" xml:space="preserve">
+    <value>State Info</value>
+  </data><data name="stateinfo" xml:space="preserve">
+    <value>StateInfo</value>
+  </data><data name="stateinfo_country" xml:space="preserve">
+    <value>Country</value>
+  </data><data name="stateinfo_statecode" xml:space="preserve">
+    <value>State Code</value>
+  </data><data name="stateinfo_statename" xml:space="preserve">
+    <value>State Name</value>
+  </data><data name="stateinfolist" xml:space="preserve">
+    <value>State Info List</value>
+  </data><data name="status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="submit" xml:space="preserve">
+    <value>Submit</value>
+  </data><data name="support" xml:space="preserve">
+    <value>Support</value>
+  </data><data name="supportdetails" xml:space="preserve">
+    <value>Support Details</value>
+  </data><data name="supportrequest" xml:space="preserve">
+    <value>Support Request</value>
+  </data><data name="supportrequest" xml:space="preserve">
+    <value>SupportRequest</value>
+  </data><data name="supportrequest_attachement" xml:space="preserve">
+    <value>Attachements</value>
+  </data><data name="supportrequest_description" xml:space="preserve">
+    <value>Description</value>
+  </data><data name="supportrequest_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="supportrequest_projectdescription" xml:space="preserve">
+    <value>Project Description</value>
+  </data><data name="supportrequest_projectmodule" xml:space="preserve">
+    <value>Project Module</value>
+  </data><data name="supportrequest_raiseddate" xml:space="preserve">
+    <value>Raised Date</value>
+  </data><data name="supportrequest_severity" xml:space="preserve">
+    <value>Severity </value>
+  </data><data name="supportrequest_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="supportrequest_supportdescription" xml:space="preserve">
+    <value>Support Description</value>
+  </data><data name="supportrequest_supportno" xml:space="preserve">
+    <value>Support No</value>
+  </data><data name="supportrequest_supporttitle" xml:space="preserve">
+    <value>Support Title</value>
+  </data><data name="supportrequestlist" xml:space="preserve">
+    <value>SupportRequest List</value>
+  </data><data name="suspendprofile" xml:space="preserve">
+    <value>Suspend Profile</value>
+  </data><data name="systemdesign" xml:space="preserve">
+    <value>System Design</value>
+  </data><data name="task" xml:space="preserve">
+    <value>Task</value>
+  </data><data name="task_attachment" xml:space="preserve">
+    <value>Attachments</value>
+  </data><data name="task_bugdetails_bug" xml:space="preserve">
+    <value>Bug</value>
+  </data><data name="task_bugdetails_issuedescription" xml:space="preserve">
+    <value>Issue Description</value>
+  </data><data name="task_bugdetails_issuescreenshort" xml:space="preserve">
+    <value>Issue Screenshort</value>
+  </data><data name="task_bugdetails_issuetitle" xml:space="preserve">
+    <value>Issue Title</value>
+  </data><data name="task_bugdetails_issuetype" xml:space="preserve">
+    <value>Issue Type</value>
+  </data><data name="task_bugdetails_istriagged" xml:space="preserve">
+    <value>Is Triagged</value>
+  </data><data name="task_bugdetails_modules" xml:space="preserve">
+    <value>Module</value>
+  </data><data name="task_bugdetails_reportedby" xml:space="preserve">
+    <value>Reported By</value>
+  </data><data name="task_bugdetails_reviewstatus" xml:space="preserve">
+    <value>Review Status</value>
+  </data><data name="task_checklist_assignedto" xml:space="preserve">
+    <value>Assigned To</value>
+  </data><data name="task_checklist_checklistitem" xml:space="preserve">
+    <value>Check List Item</value>
+  </data><data name="task_checklist_checkliststatus" xml:space="preserve">
+    <value>Check List Status</value>
+  </data><data name="task_checklistcount" xml:space="preserve">
+    <value>Check List Count</value>
+  </data><data name="task_choosetime" xml:space="preserve">
+    <value>Choose Time</value>
+  </data><data name="task_dependencytype" xml:space="preserve">
+    <value>Dependency Type</value>
+  </data><data name="task_dependenttask" xml:space="preserve">
+    <value>Dependent Task</value>
+  </data><data name="task_duedate" xml:space="preserve">
+    <value>Due Date</value>
+  </data><data name="task_linkedtask" xml:space="preserve">
+    <value>Linked Task</value>
+  </data><data name="task_moduledescription" xml:space="preserve">
+    <value>Module Description</value>
+  </data><data name="task_notifyuser" xml:space="preserve">
+    <value>Notify users</value>
+  </data><data name="task_owner" xml:space="preserve">
+    <value>Owner</value>
+  </data><data name="task_priority" xml:space="preserve">
+    <value>Priority</value>
+  </data><data name="task_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="task_projectdescription" xml:space="preserve">
+    <value>Project Description</value>
+  </data><data name="task_projectmodule" xml:space="preserve">
+    <value>Project Module</value>
+  </data><data name="task_reminderdate" xml:space="preserve">
+    <value>Reminder Date</value>
+  </data><data name="task_remindertype" xml:space="preserve">
+    <value>Reminder Type</value>
+  </data><data name="task_reminderwhen" xml:space="preserve">
+    <value>Reminder When</value>
+  </data><data name="task_startdate" xml:space="preserve">
+    <value>Start Date</value>
+  </data><data name="task_supportdetails_attachement" xml:space="preserve">
+    <value>Attachements</value>
+  </data><data name="task_supportdetails_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="task_supportdetails_raiseddate" xml:space="preserve">
+    <value>Raised Date</value>
+  </data><data name="task_supportdetails_severity" xml:space="preserve">
+    <value>Severity </value>
+  </data><data name="task_supportdetails_support" xml:space="preserve">
+    <value>Support</value>
+  </data><data name="task_supportdetails_supportdescription" xml:space="preserve">
+    <value>Support Description</value>
+  </data><data name="task_supportdetails_supporttitle" xml:space="preserve">
+    <value>Support Title</value>
+  </data><data name="task_taskdescription" xml:space="preserve">
+    <value>Task Description</value>
+  </data><data name="task_taskname" xml:space="preserve">
+    <value>Task Name</value>
+  </data><data name="task_tasknumber" xml:space="preserve">
+    <value>Task Number</value>
+  </data><data name="task_taskstatus" xml:space="preserve">
+    <value>Task Status</value>
+  </data><data name="task_tasktype" xml:space="preserve">
+    <value>Task Type</value>
+  </data><data name="taskbreakdown" xml:space="preserve">
+    <value>Task Breakdown</value>
+  </data><data name="taskbreakdown" xml:space="preserve">
+    <value>TaskBreakdown</value>
+  </data><data name="taskbreakdown_attachment" xml:space="preserve">
+    <value>Attachments</value>
+  </data><data name="taskbreakdown_breakdownandestimation_breakdown" xml:space="preserve">
+    <value>Breakdown</value>
+  </data><data name="taskbreakdown_breakdownandestimation_estimatedhour" xml:space="preserve">
+    <value>Estimated Hours</value>
+  </data><data name="taskbreakdown_breakdownandestimation_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="taskbreakdown_breakdownno" xml:space="preserve">
+    <value>Breakdown No</value>
+  </data><data name="taskbreakdown_description" xml:space="preserve">
+    <value>Description</value>
+  </data><data name="taskbreakdown_owner" xml:space="preserve">
+    <value>Owner</value>
+  </data><data name="taskbreakdown_status" xml:space="preserve">
+    <value>Status</value>
+  </data><data name="taskbreakdown_task_estimatedhoursforthetask" xml:space="preserve">
+    <value>Estimated hours for the task</value>
+  </data><data name="taskbreakdown_taskdetails" xml:space="preserve">
+    <value>Task Details</value>
+  </data><data name="taskbreakdown_totalestimatedhour" xml:space="preserve">
+    <value>Total estimated hours</value>
+  </data><data name="taskbreakdown_verifiedstatus" xml:space="preserve">
+    <value>Verified Status</value>
+  </data><data name="taskbreakdownforreview" xml:space="preserve">
+    <value>Task Breakdown for Review</value>
+  </data><data name="taskbreakdownlist" xml:space="preserve">
+    <value>Task Breakdown List</value>
+  </data><data name="taskcategory" xml:space="preserve">
+    <value>TaskCategory</value>
+  </data><data name="taskcategory_taskcategorydescription" xml:space="preserve">
+    <value>Task Category Description</value>
+  </data><data name="taskcategory_taskcategoryname" xml:space="preserve">
+    <value>Task Category Name</value>
+  </data><data name="taskcategorylist" xml:space="preserve">
+    <value>TaskCategory List</value>
+  </data><data name="taskdependency" xml:space="preserve">
+    <value>Task Dependency</value>
+  </data><data name="taskdetails" xml:space="preserve">
+    <value>Task Details</value>
+  </data><data name="taskdetatils" xml:space="preserve">
+    <value>Task Detatils</value>
+  </data><data name="taskinformation" xml:space="preserve">
+    <value> Task Information</value>
+  </data><data name="tasklist" xml:space="preserve">
+    <value>Task List</value>
+  </data><data name="taskstatusdetails" xml:space="preserve">
+    <value>Task Status Details</value>
+  </data><data name="tasktype" xml:space="preserve">
+    <value>Task Type</value>
+  </data><data name="tasktype" xml:space="preserve">
+    <value>TaskType</value>
+  </data><data name="tasktype_tasktypedescription" xml:space="preserve">
+    <value>Task Type Description</value>
+  </data><data name="tasktype_tasktypename" xml:space="preserve">
+    <value>Task Type Name</value>
+  </data><data name="tasktypelist" xml:space="preserve">
+    <value>Task Type List</value>
+  </data><data name="teamlead" xml:space="preserve">
+    <value>Team Lead</value>
+  </data><data name="technicalsupport" xml:space="preserve">
+    <value>Technical Support</value>
+  </data><data name="tenant" xml:space="preserve">
+    <value>tenant</value>
+  </data><data name="tenant_addressline1" xml:space="preserve">
+    <value>Address Line1</value>
+  </data><data name="tenant_addressline2" xml:space="preserve">
+    <value>Address Line2</value>
+  </data><data name="tenant_businessemail" xml:space="preserve">
+    <value>Organisation  Email</value>
+  </data><data name="tenant_businessname" xml:space="preserve">
+    <value>Organisation  Name</value>
+  </data><data name="tenant_businessphone" xml:space="preserve">
+    <value>Organisation  Phone</value>
+  </data><data name="tenant_businesswebsite" xml:space="preserve">
+    <value>Organisation  Website</value>
+  </data><data name="tenant_city" xml:space="preserve">
+    <value>City</value>
+  </data><data name="tenant_country" xml:space="preserve">
+    <value>Country</value>
+  </data><data name="tenant_natureofbusiness" xml:space="preserve">
+    <value>Nature of Work</value>
+  </data><data name="tenant_numberofemployees" xml:space="preserve">
+    <value>Number of  Employees</value>
+  </data><data name="tenant_organizationlogo" xml:space="preserve">
+    <value>Organization  Logo</value>
+  </data><data name="tenant_parentid" xml:space="preserve">
+    <value>Associated with </value>
+  </data><data name="tenant_password" xml:space="preserve">
+    <value>Password</value>
+  </data><data name="tenant_statename" xml:space="preserve">
+    <value>State</value>
+  </data><data name="tenant_username" xml:space="preserve">
+    <value>Username</value>
+  </data><data name="tenant_userrole" xml:space="preserve">
+    <value>User Role</value>
+  </data><data name="tenant_zip" xml:space="preserve">
+    <value>Zip</value>
+  </data><data name="tenantdisplayname" xml:space="preserve">
+    <value>Organization</value>
+  </data><data name="tester" xml:space="preserve">
+    <value>Tester</value>
+  </data><data name="testexecution" xml:space="preserve">
+    <value>Test Execution</value>
+  </data><data name="testing" xml:space="preserve">
+    <value>Testing</value>
+  </data><data name="testplanning" xml:space="preserve">
+    <value>Test Planning</value>
+  </data><data name="timeline" xml:space="preserve">
+    <value>Timeline</value>
+  </data><data name="timelineestimation" xml:space="preserve">
+    <value>Timeline Estimation</value>
+  </data><data name="timemanagement" xml:space="preserve">
+    <value>Time Management</value>
+  </data><data name="to" xml:space="preserve">
+    <value>To</value>
+  </data><data name="tracker" xml:space="preserve">
+    <value>Tracker</value>
+  </data><data name="tracking" xml:space="preserve">
+    <value>Tracking</value>
+  </data><data name="uom" xml:space="preserve">
+    <value>UOM</value>
+  </data><data name="uom_uomcode" xml:space="preserve">
+    <value>Uom Code</value>
+  </data><data name="uom_uomname" xml:space="preserve">
+    <value>Uom Name </value>
+  </data><data name="uomlist" xml:space="preserve">
+    <value>UOM List</value>
+  </data><data name="updatealerttemplates" xml:space="preserve">
+    <value>Update Alert Templates</value>
+  </data><data name="updateclientinfo" xml:space="preserve">
+    <value>Update Client Info</value>
+  </data><data name="updatecountry" xml:space="preserve">
+    <value>Update Country</value>
+  </data><data name="updatecurrency" xml:space="preserve">
+    <value>Update Currency</value>
+  </data><data name="updatedatabasedetails" xml:space="preserve">
+    <value>Update Database Details</value>
+  </data><data name="updateenvironmentlist" xml:space="preserve">
+    <value>Update Environment List</value>
+  </data><data name="updateepic" xml:space="preserve">
+    <value>Update Epic</value>
+  </data><data name="updateforum" xml:space="preserve">
+    <value>Update Forum</value>
+  </data><data name="updateforumtype" xml:space="preserve">
+    <value>Update Forum Type</value>
+  </data><data name="updategit" xml:space="preserve">
+    <value>Update Git</value>
+  </data><data name="updateissues" xml:space="preserve">
+    <value>Update Issues</value>
+  </data><data name="updatemaillog" xml:space="preserve">
+    <value>Update MailLog</value>
+  </data><data name="updatemedium" xml:space="preserve">
+    <value>Update Medium</value>
+  </data><data name="updatemeeting" xml:space="preserve">
+    <value>Update Meeting</value>
+  </data><data name="updatemeetingplatform" xml:space="preserve">
+    <value>Update Meeting Platform</value>
+  </data><data name="updatemeetingtype" xml:space="preserve">
+    <value>Update Meeting Type</value>
+  </data><data name="updatemilestone" xml:space="preserve">
+    <value>Update Milestone</value>
+  </data><data name="updatemodules" xml:space="preserve">
+    <value>Update Modules</value>
+  </data><data name="updateorganization" xml:space="preserve">
+    <value>Update Organization</value>
+  </data><data name="updatephase" xml:space="preserve">
+    <value>Update Phase</value>
+  </data><data name="updatepr" xml:space="preserve">
+    <value>Update PR</value>
+  </data><data name="updateprofile" xml:space="preserve">
+    <value>Update Profile</value>
+  </data><data name="updateproject" xml:space="preserve">
+    <value>Update Project</value>
+  </data><data name="updateprojectcategory" xml:space="preserve">
+    <value>Update Project Category</value>
+  </data><data name="updateprojecttype" xml:space="preserve">
+    <value>Update Project Type</value>
+  </data><data name="updatequerytool" xml:space="preserve">
+    <value>Update Query Tool</value>
+  </data><data name="updaterca" xml:space="preserve">
+    <value>Update RCA</value>
+  </data><data name="updaterequirement" xml:space="preserve">
+    <value>Update Requirement</value>
+  </data><data name="updaterequirementsourcetype" xml:space="preserve">
+    <value>Update Requirement Source Type</value>
+  </data><data name="updaterequirementtype" xml:space="preserve">
+    <value>Update Requirement Type</value>
+  </data><data name="updates" xml:space="preserve">
+    <value>Updates</value>
+  </data><data name="updatesprint" xml:space="preserve">
+    <value>Update Sprint</value>
+  </data><data name="updatestateinfo" xml:space="preserve">
+    <value>Update State Info</value>
+  </data><data name="updatesupportrequest" xml:space="preserve">
+    <value>Update SupportRequest</value>
+  </data><data name="updatetask" xml:space="preserve">
+    <value>Update Task</value>
+  </data><data name="updatetaskbreakdown" xml:space="preserve">
+    <value>Update Task Breakdown</value>
+  </data><data name="updatetaskcategory" xml:space="preserve">
+    <value>Update TaskCategory</value>
+  </data><data name="updatetasktype" xml:space="preserve">
+    <value>Update Task Type</value>
+  </data><data name="updateuom" xml:space="preserve">
+    <value>Update UOM</value>
+  </data><data name="user" xml:space="preserve">
+    <value>User</value>
+  </data><data name="useracceptancetesting" xml:space="preserve">
+    <value>User Acceptance Testing</value>
+  </data><data name="users" xml:space="preserve">
+    <value>users</value>
+  </data><data name="users_emailid" xml:space="preserve">
+    <value>Email ID</value>
+  </data><data name="users_firstname" xml:space="preserve">
+    <value>First Name</value>
+  </data><data name="users_lastname" xml:space="preserve">
+    <value>Last Name</value>
+  </data><data name="users_mobilenumber" xml:space="preserve">
+    <value>Mobile Number</value>
+  </data><data name="users_passwordkey" xml:space="preserve">
+    <value>Password Key</value>
+  </data><data name="users_profilepicture" xml:space="preserve">
+    <value>Profile Picture</value>
+  </data><data name="users_username" xml:space="preserve">
+    <value>UserName</value>
+  </data><data name="users_userpassword" xml:space="preserve">
+    <value>User Password</value>
+  </data><data name="users_userrole" xml:space="preserve">
+    <value>User Role</value>
+  </data><data name="usersupport" xml:space="preserve">
+    <value>User Support</value>
+  </data><data name="usertraining" xml:space="preserve">
+    <value>User Training</value>
+  </data><data name="uxuidesigner" xml:space="preserve">
+    <value>UX/UI Designer</value>
+  </data><data name="versioncontrol" xml:space="preserve">
+    <value>Version Control</value>
+  </data><data name="viewdetailsorganization" xml:space="preserve">
+    <value>ViewDetails Organization</value>
+  </data><data name="viewdraft" xml:space="preserve">
+    <value>ViewDraft</value>
+  </data><data name="viewdraftlist" xml:space="preserve">
+    <value>ViewDraftList</value>
+  </data><data name="viewlistoforganization" xml:space="preserve">
+    <value>View List of Organization</value>
+  </data></root>

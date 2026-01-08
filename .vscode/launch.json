@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Admin",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-admin",
+      "program": "${workspaceFolder}/webapp/Admin/bin/Debug/netcoreapp3.1/Admin.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/webapp/Admin",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "CodeServer"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/Views"
+      }
+    },
+    {
+      "name": "TracklyAiWebApi",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-tracklyaiwebapi",
+      "program": "${workspaceFolder}/webapp/TracklyAiWebApi/bin/Debug/netcoreapp3.1/TracklyAiWebApi.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/webapp/TracklyAiWebApi",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "CodeServer"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/Views"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1917 @@
+
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:15 -->
+			@using Microsoft.AspNetCore.Http
+			@inject IHttpContextAccessor HttpContextAccessor
+			@using Microsoft.Extensions.Configuration
+			@inject IConfiguration Configuration
+			@using Admin;
+			@model TracklyAi.Models.EpicModel
+			@{
+			ViewData["Title"] = @Resource.addepic;
+
+			Layout = "~/Views/Shared/_Layout.cshtml";
+			
+			}
+
+			@using(Html.BeginForm("Add_Epic", "Epic", FormMethod.Post, new { enctype="multipart/form-data", @id = "formId"}))
+			{
+
+			<div class="card card-block contCard"><!--Form_Main_Card-->
+				<div class="mobileHeader"><!--form_card_header-->
+					<div class="row">
+						<div class="col-sm-12 col-xs-12">
+							<h4 class="formHdr">@Resource.addepic</h4>
+						</div>
+					</div>
+				</div><!--form_card_header-->
+				<!--form_error_display-->
+				@if(ViewData["message"] != null)
+				{
+				<div class="row">
+				<div class="col-sm-12 col-xs-12">
+				<div class="alert alert-danger alert-dismissible ">
+				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+				<span aria-hidden="true">x</span>
+				</button>
+				Info :  @ViewData["message"]
+				</div>
+				</div>
+				</div>
+				}
+				
+				
+				 
+				
+				<!--form_error_display-->
+				<div class=""><!--form_inner_card-->
+					<div class="card-block"><!--form_inner_card_block-->
+						@Html.HiddenFor(m => m.Epicid)
+						    
+						 
+
+						
+						<div class="row"><!--field_container_row-->
+							<!--fieldsStartsHere-->
+							   <div class="col-sm-3 col-xs-12 p-2 tenantSection">
+						<div>
+						<div class="form-group form-group--float-above my-3" > 
+						<label for="tenantid" class="tenant_display tenant_label">@Resource.tenantdisplayname</label>
+						<select name="tenantid" id="tenantid" class="form-control tenant_display">
+						</select>
+						<i class="form-group__bar"></i>
+						</div>
+						
+						<div id="tenantid-error" class="help-block" style="display: none" role="alert"></div>
+						</div>
+						</div>		
+								 
+				<div class="col-sm-12 col-xs-12 mt-3 BasicInfo_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.basicinfo</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 project_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="project">@Resource.epic_project</label>
+										<select name="project" id="project" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.project)
+									<div id="project-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 phase_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="phase">@Resource.epic_phase</label>
+										<select name="phase" id="phase" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.phase)
+									<div id="phase-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 milestone_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="milestone">@Resource.epic_milestone</label>
+										<select name="milestone" id="milestone" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.milestone)
+									<div id="milestone-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 requirement_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="requirement">@Resource.epic_requirement</label>
+										<select name="requirement" id="requirement" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.requirement)
+									<div id="requirement-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-12 col-xs-12 p-2 requirementdescription_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="requirementdescription">@Resource.epic_requirementdescription</label>
+															@Html.TextAreaFor(m => m.requirementdescription, new {@class = "form-control mahat_transliterate wysiwyg-editor " })
+
+										<i class="form-group__bar" ></i>
+									</div>
+									@Html.ValidationMessageFor(model => model.requirementdescription)
+									<div id="requirementdescription-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 linkedrequirement_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="linkedrequirement">@Resource.epic_linkedrequirement</label>
+										<select name="linkedrequirement" id="linkedrequirement" multiple class="automaton_sumo_select "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.linkedrequirement)
+									<div id="linkedrequirement-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 EpicDetails_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.epicdetails</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 epicname_craftmyapp_container">
+						<div>
+							<div class="form-group" > 
+								<label for="epicname">@Resource.epic_epicname <b class="iconRed">*</b></label>
+								@Html.TextBoxFor(m => m.epicname, new {@type="text",@maxlength="128", @class = "form-control form-control-lg mahat_transliterate required" })
+
+								 @Html.ValidationMessageFor(model => model.epicname)
+							</div>
+						</div>
+					</div>
+<div class="col-sm-12 col-xs-12 p-2 epicdescription_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="epicdescription">@Resource.epic_epicdescription</label>
+															@Html.TextAreaFor(m => m.epicdescription, new {@class = "form-control mahat_transliterate wysiwyg-editor " })
+
+										<i class="form-group__bar" ></i>
+									</div>
+									@Html.ValidationMessageFor(model => model.epicdescription)
+									<div id="epicdescription-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 epicpriority_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="epicpriority">@Resource.epic_epicpriority <b class="iconRed">*</b></label>
+										<select name="epicpriority" id="epicpriority" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.epicpriority)
+									<div id="epicpriority-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 epicstatus_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="epicstatus">@Resource.epic_epicstatus <b class="iconRed">*</b></label>
+										<select name="epicstatus" id="epicstatus" class="form-control  required"></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.epicstatus)
+									<div id="epicstatus-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 epicowner_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="epicowner">@Resource.epic_epicowner</label>
+										<select name="epicowner" id="epicowner" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.epicowner)
+									<div id="epicowner-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 epicstartdate_craftmyapp_container">
+									<div>
+										<div class="form-group form-group--float-above my-2" > 
+											<label for="epicstartdate">@Resource.epic_epicstartdate</label>
+											@Html.TextBoxFor(m => m.epicstartdate, "{0:dd/MM/yyyy}", new {@placeholder="dd/mm/yyyy" ,@type="text", @autocomplete="off", @class = "form-control form-control-lg " })
+
+											<i class="form-group__bar" ></i>
+										</div>
+										@Html.ValidationMessageFor(model => model.epicstartdate)
+										<div id="epicstartdate-error" class="help-block" style="display: none" role="alert"></div>
+									</div>
+								</div>
+<div class="col-sm-3 col-xs-12 p-2 epicduedate_craftmyapp_container">
+									<div>
+										<div class="form-group form-group--float-above my-2" > 
+											<label for="epicduedate">@Resource.epic_epicduedate</label>
+											@Html.TextBoxFor(m => m.epicduedate, "{0:dd/MM/yyyy}", new {@placeholder="dd/mm/yyyy" ,@type="text", @autocomplete="off", @class = "form-control form-control-lg " })
+
+											<i class="form-group__bar" ></i>
+										</div>
+										@Html.ValidationMessageFor(model => model.epicduedate)
+										<div id="epicduedate-error" class="help-block" style="display: none" role="alert"></div>
+									</div>
+								</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+
+
+							<!--fieldsEndsHere-->	
+						</div><!--field_container_row-->
+
+
+						<div class="card-block"><!--form_button_card_block-->
+							<button type="button" onclick="window.location.href = document.referrer"  class="btn btn-secondary cma_cancel_button waves-effect">@Resource.back</button>
+							<button type="button" id="btnSubmit" class="btn cma_primary_button  cma_save_button waves-effect pull-right">@Resource.addepic</button>
+						</div><!--form_button_card_block-->
+
+
+					</div><!--form_inner_card_block-->
+				</div><!--form_inner_card-->
+			</div><!--Form_Main_Card-->
+
+			}<!--EndFORM-->
+
+
+			
+			 <!--from_cma_script-->
+			 <script type="text/javascript">
+				$(document).ready(function () {
+
+
+				var Actions=getAutho("Epic","create")
+				if(Actions == undefined){
+				window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+				}
+
+
+				});
+				</script>
+			
+			<link href="~/components/trumbowyg/dist/ui/trumbowyg.css" rel="stylesheet" />
+<script src="~/components/trumbowyg/dist/trumbowyg.js"></script>
+<script>$('#requirementdescription').trumbowyg();</script>
+<link href="~/components/sumoselect/sumoselect.css" rel="stylesheet" />
+<script src="~/components/sumoselect/jquery.sumoselect.js"></script>
+<script>$('#epicdescription').trumbowyg();</script>
+<script>
+var strepicpriority;
+</script>
+@if (Model != null)
+{
+if (Model.epicpriority != null && Model.epicpriority.ToString() != "")
+{
+<script>
+strepicpriority = "@Model.epicpriority";
+</script>
+}
+}
+<script>
+var strepicstatus;
+</script>
+@if (Model != null)
+{
+if (Model.epicstatus != null && Model.epicstatus.ToString() != "")
+{
+<script>
+strepicstatus = "@Model.epicstatus";
+</script>
+}
+}
+<link href="~/components/xdsoft_datetimepicker/jquery.datetimepicker.css" rel="stylesheet" />
+<script src="~/components/xdsoft_datetimepicker/php-date-formatter.min.js"></script>
+<script src="~/components/xdsoft_datetimepicker/jquery.datetimepicker.js"></script>
+<script>
+$(document).ready(function () {
+	$('#epicstartdate').datetimepicker({
+		 timepicker: false,
+		 scrollInput: false,
+		 format: "d/m/Y",
+		 formatDate: "d/m/Y"
+});
+
+})
+</script>
+
+<script>
+$(document).ready(function () {
+	$('#epicduedate').datetimepicker({
+		 timepicker: false,
+		 scrollInput: false,
+		 format: "d/m/Y",
+		 formatDate: "d/m/Y"
+});
+
+})
+</script>
+
+
+			<script>
+$(document).ready(function () {
+$.ajax({
+url: '@Url.Action("get_lookups_by_entity","lookups")',
+dataType: 'json',
+data:{id: 'Epic' },
+success: function(data) {
+
+
+
+		$.each(data, function(index, optionDataInner) {
+
+				
+											if(optionDataInner.fieldname=="epicpriority"){
+												var ddltarget_epicpriority = "#epicpriority"
+												$(ddltarget_epicpriority).empty();
+												$(ddltarget_epicpriority).append("<option value=''>Choose</option>")
+												var options_epicpriority = optionDataInner.fielddesc.split(',');
+												options_epicpriority.sort(function (a, b) {
+																		return a.localeCompare(b);
+													});
+												options_epicpriority.forEach(function(option_epicpriority){
+													if(strepicpriority== option_epicpriority){
+													$(ddltarget_epicpriority).append('<option selected value="' + option_epicpriority + '">' + option_epicpriority+ '</option>')
+													 
+													}
+													else
+													$(ddltarget_epicpriority).append('<option  value="' + option_epicpriority + '">' + option_epicpriority+ '</option>')
+													  
+												})  
+ 
+											}
+
+											if(optionDataInner.fieldname=="epicstatus"){
+												var ddltarget_epicstatus = "#epicstatus"
+												$(ddltarget_epicstatus).empty();
+												$(ddltarget_epicstatus).append("<option value=''>Choose</option>")
+												var options_epicstatus = optionDataInner.fielddesc.split(',');
+												options_epicstatus.sort(function (a, b) {
+																		return a.localeCompare(b);
+													});
+												options_epicstatus.forEach(function(option_epicstatus){
+													if(strepicstatus== option_epicstatus){
+													$(ddltarget_epicstatus).append('<option selected value="' + option_epicstatus + '">' + option_epicstatus+ '</option>')
+													 
+													}
+													else
+													$(ddltarget_epicstatus).append('<option  value="' + option_epicstatus + '">' + option_epicstatus+ '</option>')
+													  
+												})  
+ 
+											}
+
+
+
+		});
+
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+})
+		
+</script>
+			
+
+
+<script>
+var strlinkedrequirement;
+</script>
+	@if (Model != null)
+	{
+		if(Model.linkedrequirement != null && Model.linkedrequirement.ToString() != "")
+		{
+		<script>
+			 strlinkedrequirement="@Model.linkedrequirement"
+		   
+			
+		</script>
+		}
+	}
+<script>
+function fill_linkedrequirement() {
+
+$.ajax({
+url: '@Url.Action("get_all_Requirement")',
+dataType: 'json',
+data:{"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid)},
+success: function(data) {
+		if (data.length > 0) {
+			data = data.filter(item => item.requirementtitle !== null);
+			data.sort((a, b) =>
+			String(a.requirementtitle).toLowerCase().localeCompare(String(b.requirementtitle).toLowerCase()) 
+			);        
+		}    
+	
+	   var ddltarget_linkedrequirement="#linkedrequirement"
+		$(ddltarget_linkedrequirement).empty();
+		$(ddltarget_linkedrequirement).append("<option value=''>Choose</option>")
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				
+
+								   if(strlinkedrequirement== optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno)
+									 $(ddltarget_linkedrequirement).append('<option selected value="' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno + '">' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno+ '</option>')
+									else
+									  $(ddltarget_linkedrequirement).append('<option value="' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno + '">' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno+ '</option>')
+									   
+										
+							  
+$(ddltarget_linkedrequirement).trigger("change")
+
+
+
+		});
+
+		$("#linkedrequirement").select2()
+
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+ allowEnterKey: false
+}) 
+}
+}
+})
+
+}
+</script>
+
+
+
+			 
+@if (Model != null)
+{
+<script>
+str_tenantid = "@Model.tenantid"
+</script>
+}
+<script>
+
+
+// Function to create the option elements
+function createOptionElement(value, label, className) {
+	var option = document.createElement("option");
+	option.value = value;
+	option.textContent = label;
+	option.className = className;
+	return option;
+}
+
+// Function to populate the dropdown
+function populateDropdown(data) {
+	var dropdown = document.getElementById("tenantid");
+	dropdown.innerHTML = '<option value=""> Choose </option>';
+
+	// Create a dictionary to store child options grouped by parentid
+	var groupedOptions = { };
+
+				// Filter out duplicate entries with the same businessname
+				var filteredData = [];
+				var uniqueNames = new Set();
+
+				data.forEach(function(item) {
+					if (!uniqueNames.has(item.businessname))
+					{
+						filteredData.push(item);
+						uniqueNames.add(item.businessname);
+					}
+				});
+
+				// Group child options under corresponding parent options
+				filteredData.forEach(function(item) {
+					if (!item.parentid)
+					{
+						dropdown.appendChild(createOptionElement(item.tenantid, item.businessname, "optionGroup"));
+					}
+					else
+					{
+						if (!groupedOptions[item.parentid])
+						{
+							groupedOptions[item.parentid] = [];
+						}
+						groupedOptions[item.parentid].push(item);
+					}
+				});
+
+				// Add child options to their corresponding parent options
+				Object.keys(groupedOptions).forEach(function(parentid) {
+					var parentOption = dropdown.querySelector('[value="' + parentid + '"]');
+					groupedOptions[parentid].forEach(function(childOption) {
+						parentOption.insertAdjacentElement('afterend', createOptionElement(childOption.tenantid, childOption.businessname, "optionChild"));
+					});
+				});
+				
+				filteredData.forEach(function (item) {
+					if (!item.parentid && !groupedOptions[item.tenantid]) {
+						var parentOption = dropdown.querySelector('[value="' + item.tenantid + '"]');
+						if(item.natureofbusiness?.indexOf("Lead") !== -1)
+						parentOption.classList.add("optionNoChildLead");
+						else
+						parentOption.classList.add("optionNoChild");
+					}
+				});
+
+				$("#tenantid").val(str_tenantid);
+				$("#tenantid").select2()
+				var space = '&nbsp;&nbsp;&nbsp;'
+				$("#tenantid").find('.optionChild').prepend(space);
+				
+
+			}
+$(document).ready(function () {
+ if ("@Context.Session.GetString("TracklyAishowtenant")" =="Y")
+ {
+$.ajax({
+url: '@Url.Action("get_project_tenant","tenant")',
+dataType: 'json',
+data:{"businesstype": "Organization","tenantid": "@Context.Session.GetString("TracklyAichoosedtenantid")"},
+success: function(data) {
+
+    populateDropdown(data);
+		
+	
+ 
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+}else
+{
+
+	$(".tenant_display").hide()
+}
+});
+</script>
+			
+			<script>
+			
+			
+			$("#requirementdescription").prop('disabled', true)
+
+			</script>
+			
+  
+ 
+							<script>
+							var posturl='';
+							</script>
+
+							 @if (Model == null)
+							 {
+								 <script>
+								posturl = '@Url.Action("Add_Epic")';
+								$('.error-file').hide()
+								</script>
+							}else{
+	   
+									<script>
+												   posturl = '@Url.Action("Update_Epic")';
+			 
+														  </script>    			              
+							  
+	 
+														ViewData["Title"] = @Resource.updateepic;
+														 <script>
+				   
+													 $("#btnSubmit").html("@Resource.updateepic")
+														  </script>    
+ 
+ 
+							}
+
+<script>
+$(document).ready(function () {
+	
+	
+		   
+				$.validator.addMethod("invalidphone", function (value, element) {
+				if (value == 'invalid') {
+				return false;
+				}
+				return true;
+				}, "Please enter valid value");
+
+										$('#formId').validate({
+										ignore: ":hidden:not(.invalidphone)",
+										highlight: function(element) {
+										$(element).closest('.form-group').addClass('has-error');
+										$(element).closest('.form-group').removeClass('has-success');
+										$(element).addClass('form-control-error');
+										$(element).removeClass('form-control-success');
+										},
+										unhighlight: function(element) {
+										$(element).closest('.form-group').removeClass('has-error');
+										$(element).closest('.form-group').addClass('has-success');
+										$(element).addClass('form-control-success');
+										$(element).removeClass('form-control-error');
+										},
+										errorElement: 'span',
+										errorClass: 'help-block',
+										errorPlacement: function (error, element) {
+													if (element.hasClass("invalidphone")) {
+															error.addClass("invalidphoneerror");
+															error.insertAfter(element);
+														} else {
+															error.insertAfter(element);
+														}
+												}
+										});
+	 
+var validator = $("#formId").validate({ /* settings */ });
+ 
+$("#btnSubmit").click(function(){
+ 
+ 
+ 
+
+ 
+ 
+
+ $("#requirementdescription").prop('disabled', false)
+if ($("#formId").valid()){
+ $(".page-loader").show()
+ 
+ var form = $('#formId')[0];
+ var formdata = new FormData(form);
+
+ 
+
+ 
+ 
+ if (!validateFormDataFiles(formdata)) {
+				$(".page-loader").hide();
+				return false;
+			}
+ 
+
+ 
+$.ajax({
+url: posturl,
+type:'POST',
+enctype: 'multipart/form-data',
+processData: false,   
+contentType: false,
+cache: false,
+data: formdata,
+success: function(data) {
+  
+  $(".page-loader").hide();
+ if(data=="Success"){
+ $(".page-loader").hide();
+
+	var Actions_=getAutho("Epic","list")
+	if(Actions_ !=  undefined)
+	{
+		var list_URL = "@Url.Action("entry.viewname", "Epic")"
+																		list_URL = list_URL.replace("entry.viewname", Actions_.actionmethodname);
+																		window.location=list_URL;
+	 
+	}
+   
+ }
+	
+else if(data=="Session Expired"){
+
+			  swal({
+										title: "Error !!",
+										text: data,
+										type: "error",
+										showCancelButton: false,
+										confirmButtonText: "OK",
+										allowOutsideClick: false,
+										allowEscapeKey: false,
+										allowEnterKey: false
+										}).then(function() {
+										 window.location = "@Url.Action("Logout", "users")"		})
+					 
+		 }
+	else {
+								$(".page-loader").hide();
+								swal({
+									title: "Error !!",
+									text: data,
+
+									type: "error",
+									showCancelButton: false,
+									confirmButtonText: "OK",
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+								})
+
+
+							}
+
+ 
+},
+	error: function(jqXHR, textStatus, errorThrown) {
+	if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+	{
+	swal({
+	title: 'Failed!',
+	text: jqXHR.responseText,
+	type: 'error',
+	buttonsStyling: false,
+	confirmButtonClass: 'btn btn-primary',
+	allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+	}).then(function() {
+	window.location = "@Url.Action("AuthorizationFailed", "users")"
+	}) 
+	}
+	else
+	{
+	swal({
+	title: 'Contact Administrator !',
+	text: jqXHR.responseText,
+	type: 'error',
+	buttonsStyling: false,
+	confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+	}) 
+	}
+	}
+})
+
+
+
+
+}else{
+validator.focusInvalid();
+swal({
+title: 'Validation Failed !',
+text: "Please check your entry",
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+ })
+}
+})
+})
+
+function formatFileSize(bytes) {
+		if (bytes === 0) return '0 Bytes';
+		const k = 1024;
+		const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+		const i = Math.floor(Math.log(bytes) / Math.log(k));
+		return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+	}
+
+			function validateFormDataFiles(formdata) {
+		const MAX_FILE_SIZE =@Configuration.GetSection("FileUploadSettings")["MultipartBodyFileLimit"]; 
+			const MAX_TOTAL_SIZE = @Configuration.GetSection("FileUploadSettings")["MultipartBodyTotalLimit"]; 
+
+		let totalSize = 0;
+		let fileCount = 0;
+		let largeFiles = [];
+
+		// Iterate through all entries in FormData
+		for (let [key, value] of formdata.entries()) {
+			if (value instanceof File) {
+				fileCount++;
+				totalSize += value.size;
+
+				if (value.size > MAX_FILE_SIZE) {
+					largeFiles.push({
+						name: value.name,
+						size: value.size,
+						field: key
+					});
+				}
+			}
+		}
+
+		// No files uploaded
+		if (fileCount === 0) {
+			return true;
+		}
+
+		// Check for oversized individual files
+		if (largeFiles.length > 0) {
+			let fileList = largeFiles.map(file =>
+				`<li style="text-align: left; margin-bottom: 8px; font-family: inherit;">
+					<span style="font-weight: bold; font-family: inherit;">${file.name}</span><br>
+					<span style="color: #e74c3c; font-size: 0.9em; font-family: inherit;">Size: ${formatFileSize(file.size)}</span>
+				</li>`
+			).join('');
+
+			swal({
+				icon: 'error',
+				title: 'File Too Large',
+				html: `
+					<div style="text-align: left; font-family: inherit;">
+						<p style="margin-bottom: 15px; font-family: inherit;">The following files exceed the maximum allowed size of <strong style="font-family: inherit;">${formatFileSize(MAX_FILE_SIZE)}</strong>:</p>
+						<ul style="padding-left: 20px; margin-bottom: 20px; font-family: inherit;">
+							${fileList}
+						</ul>
+						<p style="color: #7f8c8d; font-size: 0.9em; font-family: inherit;">Please reduce the file sizes and try again.</p>
+					</div>
+				`,
+				confirmButtonText: 'Cancel',
+				confirmButtonColor: '#e74c3c',
+				width: '600px'
+				
+			});
+			return false;
+		}
+
+		// Check total size
+		if (totalSize > MAX_TOTAL_SIZE) {
+			const oversizeAmount = totalSize - MAX_TOTAL_SIZE;
+
+			swal({
+				icon: 'warning',
+				title: 'Total Upload Size Exceeded',
+				html: `
+					<div style="text-align: center; font-family: inherit;">
+						<div style="font-size: 3rem; color: #f39c12; margin-bottom: 15px;">📦</div>
+						<p style="margin-bottom: 10px; font-family: inherit;">You are trying to upload <strong style="font-family: inherit;">${fileCount} files</strong> with total size of:</p>
+						<h3 style="color: #e74c3c; margin: 15px 0; font-family: inherit;">${formatFileSize(totalSize)}</h3>
+						<p style="margin-bottom: 15px; font-family: inherit;">Maximum allowed total size is:</p>
+						<h3 style="color: #27ae60; margin: 15px 0; font-family: inherit;">${formatFileSize(MAX_TOTAL_SIZE)}</h3>
+						<p style="color: #e74c3c; font-weight: bold; margin-top: 20px; font-family: inherit;">
+							You need to reduce by: ${formatFileSize(oversizeAmount)}
+						</p>
+					</div>
+				`,
+				confirmButtonText: 'Reduce File Sizes',
+				confirmButtonColor: '#f39c12',
+				width: '500px',
+				
+			});
+			return false;
+		}
+
+		return true;
+	}
+
+
+</script>
+
+
+			<script>
+			$(document).ready(function () {
+				fill_linkedrequirement()
+
+				$("#tenantid").change(function(){
+						
+						fill_linkedrequirement()
+
+				})
+			
+
+			});
+			</script>
+			
+			
+			
+
+			 
+			 
+			    
+
+
+
+			 <!--to_cma_script-->
+			
+					<script>
+					var strproject;
+					</script>
+						@if (Model != null)
+						{
+							if(Model.project != null && Model.project.ToString() != "")
+							{
+							<script>
+								 strproject="@Model.project"
+							</script>
+							}
+						}
+					<script>
+					
+
+					function lookup_Epic_project(tenantid) {
+
+					var ddltarget_project = $('#project');
+					ddltarget_project.empty();;
+					ddltarget_project.select2({
+						ajax: {
+							url: '@Url.Action("lookup_Epic_project")',
+							dataType: 'json',
+							data: function (params) {
+
+								return {
+									"tenantid":tenantid,
+
+									'searchterm': params.term || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': params.page || 1
+
+								};
+							},
+							delay: 500,
+							processResults: function (data, params) {
+								
+								if (data.length > 0) {
+									data = data.filter(item => item.projectname !== null);
+									data.sort((a, b) =>
+										String(a.projectname).toLowerCase().localeCompare(String(b.projectname).toLowerCase()) 
+									);
+								}
+								for (i = 0; i < data.length; i++) {
+									data[i].id =  data[i].Projectid;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus;
+								}
+								return {
+									results: data,
+									pagination: {
+										more: data != null && data.length == typeaheadpagesize
+									}
+								};
+							}
+						},
+						placeholder: 'Choose',
+						minimumResultsForSearch: typeaheadpagesize,
+						templateResult: formatSelectOption_lookup_Epic_project,
+						 templateSelection: formatSelectSelected_lookup_Epic_project
+
+					});
+
+							  var sendFilterData = {
+									"tenantid":tenantid,
+
+									'searchterm': strproject || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': 1
+
+								};
+								$.ajax({
+								url: '@Url.Action("lookup_Epic_project")',
+								dataType: 'json',
+								data: sendFilterData,
+								success: function (data) {
+									 for (i = 0; i < data.length; i++) {
+										if (data[i].Projectid == strproject) {
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus,data[i].Projectid, true, true);
+											ddltarget_project.append(option).trigger('update');
+
+											ddltarget_project.trigger({
+												type: 'select2:select',
+												params: {
+													data: data
+												}
+											});
+										}
+									}
+								}
+							});
+
+
+				}
+
+				function formatSelectSelected_lookup_Epic_project(item) {
+					 
+					if (!item) {
+						return 'Choose';
+					}
+					if (item.text != "") {
+						var textValue = item.text;
+					}
+					else if (item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus) {
+						var textValue = item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus
+					} 
+					
+					return textValue;
+				}
+				function formatSelectOption_lookup_Epic_project(item) {
+					if (item.loading) {
+						return item.text;
+					}
+
+					var textValue = item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus;
+					return textValue;
+
+				 }
+
+
+ 
+</script>
+<script>
+						$(document).ready(function(){
+						setTimeout(function () {
+									lookup_Epic_project(str_tenantid)
+								}, 3000)
+							
+							
+
+
+						})
+						
+						</script>
+
+					<script>
+					var strphase;
+					</script>
+						@if (Model != null)
+						{
+							if(Model.phase != null && Model.phase.ToString() != "")
+							{
+							<script>
+								 strphase="@Model.phase"
+							</script>
+							}
+						}
+					<script>
+					
+
+					function lookup_Epic_phase(tenantid,project) {
+
+					var ddltarget_phase = $('#phase');
+					ddltarget_phase.empty();;
+					ddltarget_phase.select2({
+						ajax: {
+							url: '@Url.Action("lookup_Epic_phase")',
+							dataType: 'json',
+							data: function (params) {
+
+								return {
+									"tenantid":tenantid,
+"project":project,
+
+									'searchterm': params.term || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': params.page || 1
+
+								};
+							},
+							delay: 500,
+							processResults: function (data, params) {
+								
+								if (data.length > 0) {
+									data = data.filter(item => item.phasename !== null);
+									data.sort((a, b) =>
+										String(a.phasename).toLowerCase().localeCompare(String(b.phasename).toLowerCase()) 
+									);
+								}
+								for (i = 0; i < data.length; i++) {
+									data[i].id =  data[i].Phaseid;
+									data[i].name = data[i].phasename+ ' ' + data[i].status;
+								}
+								return {
+									results: data,
+									pagination: {
+										more: data != null && data.length == typeaheadpagesize
+									}
+								};
+							}
+						},
+						placeholder: 'Choose',
+						minimumResultsForSearch: typeaheadpagesize,
+						templateResult: formatSelectOption_lookup_Epic_phase,
+						 templateSelection: formatSelectSelected_lookup_Epic_phase
+
+					});
+
+							  var sendFilterData = {
+									"tenantid":tenantid,
+"project":project,
+
+									'searchterm': strphase || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': 1
+
+								};
+								$.ajax({
+								url: '@Url.Action("lookup_Epic_phase")',
+								dataType: 'json',
+								data: sendFilterData,
+								success: function (data) {
+									 for (i = 0; i < data.length; i++) {
+										if (data[i].Phaseid == strphase) {
+											var option = new Option(data[i].phasename+ ' ' + data[i].status,data[i].Phaseid, true, true);
+											ddltarget_phase.append(option).trigger('update');
+
+											ddltarget_phase.trigger({
+												type: 'select2:select',
+												params: {
+													data: data
+												}
+											});
+										}
+									}
+								}
+							});
+
+
+				}
+
+				function formatSelectSelected_lookup_Epic_phase(item) {
+					 
+					if (!item) {
+						return 'Choose';
+					}
+					if (item.text != "") {
+						var textValue = item.text;
+					}
+					else if (item.phasename+ ' ' + item.status) {
+						var textValue = item.phasename+ ' ' + item.status
+					} 
+					
+					return textValue;
+				}
+				function formatSelectOption_lookup_Epic_phase(item) {
+					if (item.loading) {
+						return item.text;
+					}
+
+					var textValue = item.phasename+ ' ' + item.status;
+					return textValue;
+
+				 }
+
+
+ 
+</script>
+<script>
+						$(document).ready(function(){
+						setTimeout(function () {
+									lookup_Epic_phase(str_tenantid,strproject)
+								}, 3000)
+							
+							$("#project").change(function(){
+									 
+										 
+									  
+									 
+										lookup_Epic_phase($("#tenantid").val(),$("#project").val()) 
+									   
+								   
+
+
+									})
+
+
+						})
+						
+						</script>
+
+					<script>
+					var strmilestone;
+					</script>
+						@if (Model != null)
+						{
+							if(Model.milestone != null && Model.milestone.ToString() != "")
+							{
+							<script>
+								 strmilestone="@Model.milestone"
+							</script>
+							}
+						}
+					<script>
+					
+
+					function lookup_Epic_milestone(tenantid,project) {
+
+					var ddltarget_milestone = $('#milestone');
+					ddltarget_milestone.empty();;
+					ddltarget_milestone.select2({
+						ajax: {
+							url: '@Url.Action("lookup_Epic_milestone")',
+							dataType: 'json',
+							data: function (params) {
+
+								return {
+									"tenantid":tenantid,
+"project":project,
+
+									'searchterm': params.term || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': params.page || 1
+
+								};
+							},
+							delay: 500,
+							processResults: function (data, params) {
+								
+								if (data.length > 0) {
+									data = data.filter(item => item.milestonename !== null);
+									data.sort((a, b) =>
+										String(a.milestonename).toLowerCase().localeCompare(String(b.milestonename).toLowerCase()) 
+									);
+								}
+								for (i = 0; i < data.length; i++) {
+									data[i].id =  data[i].Milestoneid;
+									data[i].name = data[i].milestonename+ ' ' + data[i].milestonestatus;
+								}
+								return {
+									results: data,
+									pagination: {
+										more: data != null && data.length == typeaheadpagesize
+									}
+								};
+							}
+						},
+						placeholder: 'Choose',
+						minimumResultsForSearch: typeaheadpagesize,
+						templateResult: formatSelectOption_lookup_Epic_milestone,
+						 templateSelection: formatSelectSelected_lookup_Epic_milestone
+
+					});
+
+							  var sendFilterData = {
+									"tenantid":tenantid,
+"project":project,
+
+									'searchterm': strmilestone || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': 1
+
+								};
+								$.ajax({
+								url: '@Url.Action("lookup_Epic_milestone")',
+								dataType: 'json',
+								data: sendFilterData,
+								success: function (data) {
+									 for (i = 0; i < data.length; i++) {
+										if (data[i].Milestoneid == strmilestone) {
+											var option = new Option(data[i].milestonename+ ' ' + data[i].milestonestatus,data[i].Milestoneid, true, true);
+											ddltarget_milestone.append(option).trigger('update');
+
+											ddltarget_milestone.trigger({
+												type: 'select2:select',
+												params: {
+													data: data
+												}
+											});
+										}
+									}
+								}
+							});
+
+
+				}
+
+				function formatSelectSelected_lookup_Epic_milestone(item) {
+					 
+					if (!item) {
+						return 'Choose';
+					}
+					if (item.text != "") {
+						var textValue = item.text;
+					}
+					else if (item.milestonename+ ' ' + item.milestonestatus) {
+						var textValue = item.milestonename+ ' ' + item.milestonestatus
+					} 
+					
+					return textValue;
+				}
+				function formatSelectOption_lookup_Epic_milestone(item) {
+					if (item.loading) {
+						return item.text;
+					}
+
+					var textValue = item.milestonename+ ' ' + item.milestonestatus;
+					return textValue;
+
+				 }
+
+
+ 
+</script>
+<script>
+						$(document).ready(function(){
+						setTimeout(function () {
+									lookup_Epic_milestone(str_tenantid,strproject)
+								}, 3000)
+							
+							$("#project").change(function(){
+									 
+										 
+									  
+									 
+										lookup_Epic_milestone($("#tenantid").val(),$("#project").val()) 
+									   
+								   
+
+
+									})
+
+
+						})
+						
+						</script>
+
+					<script>
+					var strrequirement;
+					</script>
+						@if (Model != null)
+						{
+							if(Model.requirement != null && Model.requirement.ToString() != "")
+							{
+							<script>
+								 strrequirement="@Model.requirement"
+							</script>
+							}
+						}
+					<script>
+					
+
+					function lookup_Epic_requirement(tenantid,project) {
+
+					var ddltarget_requirement = $('#requirement');
+					ddltarget_requirement.empty();;
+					ddltarget_requirement.select2({
+						ajax: {
+							url: '@Url.Action("lookup_Epic_requirement")',
+							dataType: 'json',
+							data: function (params) {
+
+								return {
+									"tenantid":tenantid,
+"project":project,
+
+									'searchterm': params.term || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': params.page || 1
+
+								};
+							},
+							delay: 500,
+							processResults: function (data, params) {
+								
+								if (data.length > 0) {
+									data = data.filter(item => item.requirementtitle !== null);
+									data.sort((a, b) =>
+										String(a.requirementtitle).toLowerCase().localeCompare(String(b.requirementtitle).toLowerCase()) 
+									);
+								}
+								for (i = 0; i < data.length; i++) {
+									data[i].id =  data[i].Requirementid;
+									data[i].name = data[i].requirementtitle+ ' ' + data[i].requirementno;
+								}
+								return {
+									results: data,
+									pagination: {
+										more: data != null && data.length == typeaheadpagesize
+									}
+								};
+							}
+						},
+						placeholder: 'Choose',
+						minimumResultsForSearch: typeaheadpagesize,
+						templateResult: formatSelectOption_lookup_Epic_requirement,
+						 templateSelection: formatSelectSelected_lookup_Epic_requirement
+
+					});
+
+							  var sendFilterData = {
+									"tenantid":tenantid,
+"project":project,
+
+									'searchterm': strrequirement || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': 1
+
+								};
+								$.ajax({
+								url: '@Url.Action("lookup_Epic_requirement")',
+								dataType: 'json',
+								data: sendFilterData,
+								success: function (data) {
+									 for (i = 0; i < data.length; i++) {
+										if (data[i].Requirementid == strrequirement) {
+											var option = new Option(data[i].requirementtitle+ ' ' + data[i].requirementno,data[i].Requirementid, true, true);
+											ddltarget_requirement.append(option).trigger('update');
+
+											ddltarget_requirement.trigger({
+												type: 'select2:select',
+												params: {
+													data: data
+												}
+											});
+										}
+									}
+								}
+							});
+
+
+				}
+
+				function formatSelectSelected_lookup_Epic_requirement(item) {
+					 
+					if (!item) {
+						return 'Choose';
+					}
+					if (item.text != "") {
+						var textValue = item.text;
+					}
+					else if (item.requirementtitle+ ' ' + item.requirementno) {
+						var textValue = item.requirementtitle+ ' ' + item.requirementno
+					} 
+					
+					return textValue;
+				}
+				function formatSelectOption_lookup_Epic_requirement(item) {
+					if (item.loading) {
+						return item.text;
+					}
+
+					var textValue = item.requirementtitle+ ' ' + item.requirementno;
+					return textValue;
+
+				 }
+
+
+ 
+</script>
+<script>
+						$(document).ready(function(){
+						setTimeout(function () {
+									lookup_Epic_requirement(str_tenantid,strproject)
+								}, 3000)
+							
+							$("#project").change(function(){
+									 
+										 
+									  
+									 
+										lookup_Epic_requirement($("#tenantid").val(),$("#project").val()) 
+									   
+								   
+
+
+									})
+
+
+						})
+						
+						</script>
+
+					<script>
+					var strlinkedrequirement;
+					</script>
+						@if (Model != null)
+						{
+							if(Model.linkedrequirement != null && Model.linkedrequirement.ToString() != "")
+							{
+							<script>
+								 strlinkedrequirement="@Model.linkedrequirement"
+							</script>
+							}
+						}
+					<script>
+					
+
+					function lookup_Epic_linkedrequirement(tenantid,project,requirement) {
+
+					var ddltarget_linkedrequirement = $('#linkedrequirement');
+					ddltarget_linkedrequirement.empty();;
+					ddltarget_linkedrequirement.select2({
+						ajax: {
+							url: '@Url.Action("lookup_Epic_linkedrequirement")',
+							dataType: 'json',
+							data: function (params) {
+
+								return {
+									"tenantid":tenantid,
+"project":project,
+"requirement":requirement,
+
+									'searchterm': params.term || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': params.page || 1
+
+								};
+							},
+							delay: 500,
+							processResults: function (data, params) {
+								
+								if (data.length > 0) {
+									data = data.filter(item => item.requirementtitle !== null);
+									data.sort((a, b) =>
+										String(a.requirementtitle).toLowerCase().localeCompare(String(b.requirementtitle).toLowerCase()) 
+									);
+								}
+								for (i = 0; i < data.length; i++) {
+									data[i].id =  data[i].requirementtitle+ ' ' + data[i].requirementno;
+									data[i].name = data[i].requirementtitle+ ' ' + data[i].requirementno;
+								}
+								return {
+									results: data,
+									pagination: {
+										more: data != null && data.length == typeaheadpagesize
+									}
+								};
+							}
+						},
+						placeholder: 'Choose',
+						minimumResultsForSearch: typeaheadpagesize,
+						templateResult: formatSelectOption_lookup_Epic_linkedrequirement,
+						 templateSelection: formatSelectSelected_lookup_Epic_linkedrequirement
+
+					});
+
+							  var sendFilterData = {
+									"tenantid":tenantid,
+"project":project,
+"requirement":requirement,
+
+									'searchterm': ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': 1
+
+								};
+								$.ajax({
+								url: '@Url.Action("lookup_Epic_linkedrequirement")',
+								dataType: 'json',
+								data: sendFilterData,
+								success: function (data) {
+									  // Clear existing options
+								ddltarget_linkedrequirement.empty();
+								ddltarget_linkedrequirement.append('<option></option>'); // Append an empty option as placeholder
+
+								// Populate the dropdown with data
+								$.each(data, function (index, optionData) {
+									var option = new Option(optionData.requirementtitle+ ' ' + optionData.requirementno, optionData.requirementtitle+ ' ' + optionData.requirementno);
+									ddltarget_linkedrequirement.append(option);
+								});
+
+								// Check if strlinkedrequirement contains a comma
+								if (strlinkedrequirement) {
+									// Split the strlinkedrequirement into an array of values
+									var columnValues = strlinkedrequirement.split(',');
+
+									// Iterate through the array of column values and select them
+									for (var j = 0; j < columnValues.length; j++) {
+										var trimmedValue = columnValues[j].trim();
+										ddltarget_linkedrequirement.find("option[value='" + trimmedValue + "']").prop('selected', true);
+									}
+
+									// Trigger the change event to update select2
+									ddltarget_linkedrequirement.trigger('change');
+								}
+								}
+							});
+
+
+				}
+
+				function formatSelectSelected_lookup_Epic_linkedrequirement(item) {
+					 
+					if (!item) {
+						return 'Choose';
+					}
+					if (item.text != "") {
+						var textValue = item.text;
+					}
+					else if (item.requirementtitle+ ' ' + item.requirementno) {
+						var textValue = item.requirementtitle+ ' ' + item.requirementno
+					} 
+					
+					return textValue;
+				}
+				function formatSelectOption_lookup_Epic_linkedrequirement(item) {
+					if (item.loading) {
+						return item.text;
+					}
+
+					var textValue = item.requirementtitle+ ' ' + item.requirementno;
+					return textValue;
+
+				 }
+
+
+ 
+</script>
+<script>
+						$(document).ready(function(){
+						setTimeout(function () {
+									lookup_Epic_linkedrequirement(str_tenantid,strproject,strrequirement)
+								}, 3000)
+							
+							$("#project,#requirement").change(function(){
+									 
+										 
+									  
+									 
+										lookup_Epic_linkedrequirement($("#tenantid").val(),$("#project").val(),$("#requirement").val()) 
+									   
+								   
+
+
+									})
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strepicowner;
+</script>
+	@if (Model != null)
+	{
+		if(Model.epicowner != null && Model.epicowner.ToString() != "")
+		{
+		<script>
+			 strepicowner="@Model.epicowner"
+		</script>
+		}
+	}
+<script>
+function lookup_Epic_epicowner(tenantid) {
+
+var sendFilterData = {
+	"tenantid":tenantid
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Epic_epicowner")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+		if (data.length > 0) {
+			data = data.filter(item => item.username !== null);
+			data.sort((a, b) =>
+				String(a.username).toLowerCase().localeCompare(String(b.username).toLowerCase()) 
+			);
+		}
+	   var ddltarget_epicowner="#epicowner"
+		$(ddltarget_epicowner).empty();
+		
+		$(ddltarget_epicowner).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+					if(strepicowner== optionDataInner.usersid)
+					$(ddltarget_epicowner).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					else
+					$(ddltarget_epicowner).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Epic_epicowner(str_tenantid)
+							
+
+
+						})
+						
+						</script>
+
+<script>
+					$(document).ready(function () {
+						 
+						$("#tenantid").change(function(){
+								 lookup_Epic_project($("#tenantid").val())
+lookup_Epic_phase($("#tenantid").val(),$("#project").val())
+lookup_Epic_milestone($("#tenantid").val(),$("#project").val())
+lookup_Epic_requirement($("#tenantid").val(),$("#project").val())
+lookup_Epic_linkedrequirement($("#tenantid").val(),$("#project").val(),$("#requirement").val())
+lookup_Epic_epicowner($("#tenantid").val())
+
+						})
+					
+
+					});
+					</script>
+
+
+<script>
+
+function lookup_change_Epic_requirement(Requirementid)
+{
+$.ajax({
+url: '@Url.Action("lookup_change_Epic_requirement")',
+dataType: 'json',
+data:{'Requirementid':Requirementid },
+success: function(data) {
+ 
+		 if(data.length >0)
+		 {
+				$('#requirementdescription').trumbowyg('html', data[0].requirementdescription);
+
+				
+
+		 }else{
+
+			 $("#requirementdescription").val('')
+$("#requirementdescription").removeClass('form-control--active')
+
+			
+		 }
+ 
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+
+			  }
+
+
+$(document).ready(function () {
+
+	$("#requirement").change(function(){
+
+			lookup_change_Epic_requirement($(this).val())
+			$("#requirementdescription").prop('disabled', true)
+
+
+	})
+
+
+})
+</script>
+
+

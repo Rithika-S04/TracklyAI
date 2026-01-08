@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+                          <ItemGroup>
+                            <ProjectReference Include="..\TracklyAi.Models\TracklyAi.Models.csproj" />
+                          </ItemGroup>
+
+                          <ItemGroup>
+		                        <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="9.0.8" />
+		                        <PackageReference Include="Npgsql" Version="9.0.3" />
+		                        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.14.0" />
+                          </ItemGroup>
+
+                          <PropertyGroup>
+                            <TargetFramework>net9.0</TargetFramework>
+                          </PropertyGroup>
+
+                        </Project>
+
+                        

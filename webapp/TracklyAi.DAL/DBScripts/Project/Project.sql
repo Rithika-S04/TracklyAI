@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS Project
+(
+Projectid uuid  PRIMARY KEY
+,tenantid uuid NULL
+,viewertenantids Jsonb  NULL
+,projectname Varchar(128) NULL
+,projectdescription text NULL
+,projectowner uuid REFERENCES users(usersid) NULL
+,projecttype uuid REFERENCES ProjectType(ProjectTypeid) NULL
+,projectcategory uuid REFERENCES ProjectCategory(ProjectCategoryid) NULL
+,startdate date NULL
+,estimatedenddate date NULL
+,actualenddate date NULL
+,deadline date NULL
+,healthstatus Varchar(1080) NULL
+,projectstatus Varchar(1080) NULL
+
+,createduser uuid NOT NULL
+,createddate  Timestamp(3) NOT NULL DEFAULT NOW()
+,modifieduser uuid
+,modifieddate Timestamp(3)
+,isdeleted Boolean DEFAULT false
+)
+
+

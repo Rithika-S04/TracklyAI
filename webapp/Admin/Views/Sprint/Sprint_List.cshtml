@@ -1,0 +1,780 @@
+
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:22 -->
+			@using Microsoft.AspNetCore.Http
+			@inject IHttpContextAccessor HttpContextAccessor
+			@using Microsoft.Extensions.Configuration
+			@inject IConfiguration Configuration
+			 @using Admin;   
+			@model TracklyAi.Models.SprintModel
+@{
+ViewData["Title"] = @Resource.sprintlist;
+Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="mobileHeader"><!--form_card_header-->
+					<div class="row">
+						<div class="col-sm-12 col-xs-12">
+							<h3 class="formHdr">@Resource.sprintlist</h3>
+						</div>
+					</div>
+				</div><!--form_card_header-->
+ 
+@if(TempData["message"] != null)
+{
+<div class="row">
+<div class="col-sm-12 col-xs-12">
+<div class="alert alert-success alert-dismissible ">
+<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+<span aria-hidden="true">x</span>
+</button>
+Info :  @TempData["message"]
+</div>
+</div>
+</div>
+}
+	<div class="row">
+						<div class="col-sm-2 col-xs-12 p-2">
+							<div>
+								<div class="form-group form-group--float-above my-3" > 
+									<label for="tenantid" class="tenant_display">@Resource.tenantdisplayname</label>
+									<select name="tenantid" id="tenantid" class="form-control">
+									</select>
+									<i class="form-group__bar"></i>
+								</div>
+								
+								<div id="tenantid-error" class="help-block" style="display: none" role="alert"></div>
+							</div>
+						</div>
+						
+
+						
+						
+						</div>
+						 
+	
+	  <div class="card tab-card">
+		  <div class="card-head">
+			<ul class="nav nav-tabs" data-toggle="tabs">
+			  <li class="active cma_fill_tab"><a href="#cma_card_tab"><i class="fa fa-address-card"></i></a></li>
+			  <li class="cma_fill_tab"><a href="#cma_table_tab"><i class="fa fa-table"></i></a></li>
+		   </ul>
+		  </div>
+		  <!--end .card-head -->
+		  <div class="card-body tab-content pt-0">
+			
+			<div class="tab-pane active" id="cma_card_tab">
+				  <div  class="dataTables_wrapper dicover-engae-wrap" style="min-height:0px">
+		   
+					<div class="dataTables__top" id="cma_card_tab_action_container">
+
+						<div class="dataTables_buttons actions" id="cma_card_tab_action_container_action_btn">
+					 
+						</div>
+					</div>
+				</div> 
+				<div class="row automaton_card" id="SprintContainer"> 
+	 
+
+				</div>
+			</div>
+			<!--end #cma_card_tab -->
+			
+		   <div class="tab-pane" id="cma_table_tab">
+			   
+				<div class="row automaton_table hidden-sm-down"><div class="col-sm-12 col-xs-12">
+					<div class="table-responsive" style="margin:0px;">
+							<table id="tblSprint" class="table order-column hover responsive nowrap mahatTableWidthSetter" style="margin:0px; ">
+							<thead class="thead-default">
+							<tr>
+							 
+							<th>@Resource.sprint_project</th>
+<th>@Resource.sprint_sprintname</th>
+<th>@Resource.sprint_sprintstartdate</th>
+<th>@Resource.sprint_sprintenddate</th>
+<th>@Resource.sprint_sprintgoal</th>
+<th>@Resource.sprint_sprintvelocity</th>
+<th>@Resource.sprint_sprintstatus</th>
+<th>@Resource.sprint_teammember</th>
+<th>@Resource.sprint_retrospectivenote</th>
+<th>@Resource.sprint_sprintreviewdate</th>
+
+							<th class="all">Action</th>
+
+							</tr>
+							</thead>
+							<tbody></tbody>
+							
+							</table>
+					</div>
+				  </div>
+			</div>
+				<!--end #cma_table_tab -->
+		   
+		  </div>
+		  <!--end .card-body -->
+</div>
+<!--end .tab-card -->
+	 
+
+<link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
+<script src="~/components/jquery-colorbox/jquery.colorbox.js"></script>
+ 
+  <link href="~/components/starrr/starrr.css" rel="stylesheet" />
+
+  
+<script type="text/javascript">
+	var arr_selected_for_verification = [];
+ function fill_Sprint()
+ {
+	 
+	 var sendFilterData = {
+															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
+															
+														}
+var Sprintdata;
+	 $.ajax({
+type: "GET",
+url: "@Url.Action("get_Sprint_List", "Sprint")",
+	data: sendFilterData,
+	contentType: "application/json; charset=utf-8",
+	 dataType: "Json",
+	 async: false,
+	success: function(data) {
+	var resultSet = data;
+	Sprintdata = data;
+if (Sprintdata.length > 0)
+{
+$("#SprintContainer").empty()
+}
+else
+{
+$("#SprintContainer").empty()
+$("#SprintContainer").append('<div class="col-md-3 col-sm-6 col-xs-12">No Data</div>'); return;
+}
+	 $.each(resultSet, function(key, obj) {
+$('body').on('click', 'a.img' + obj.sprintid + '', function(e) {
+e.preventDefault();
+$('.img' + obj.sprintid + '').colorbox({rel: '.img' + obj.sprintid, width: "90%", height: "80%" });
+$.colorbox({open: true });
+});
+var SprintContainer = '<div class="col-md-3 col-sm-6 col-xs-12">' + 
+'<div class="card image-card image-top without-image-card">';
+SprintContainer = SprintContainer +'<div class="card-head">';
+SprintContainer = SprintContainer +'<header id="header' + obj.sprintid + '">' + (obj.sprintname? obj.sprintname:"")+'</header>';
+var Actions=getAuthoController("Sprint")
+											
+											if(Actions !=undefined)
+											{
+var hasValidActions = false;
+var SprintContainerTemp='';
+											
+												for (var index = 0; index < Actions.length; ++index) {
+														var entry = Actions[index];
+														
+														if(entry.viewname !="bulkdelete" &&  entry.viewname !="compare" && entry.viewname !="bulkaction" && entry.viewname !="upload" && entry.viewname !="versionhistory" && entry.viewname !="list" && entry.viewname !="list_verify_approved" && entry.viewname !="list_verify" && entry.viewname !="post" && entry.viewname !="getall" && entry.viewname !="get" && entry.viewname !="create" && entry.viewname !="check_user" && entry.viewname !="change_password"){
+															var URL = "@Url.Action("entry.viewname", "Sprint")?Sprintid=" + obj.sprintid
+															URL = URL.replace("entry.viewname", entry.actionmethodname);
+															
+																if(entry.viewname=="delete")
+																{
+																	SprintContainerTemp+='<li><a href="' + URL + '" class="dropdown-item deleteRecordFromTable">'+entry.actiondisplayname+'</a></li>' 	
+																
+																
+																}
+																else
+																{
+																	SprintContainerTemp+='<li><a href="' + URL + '" class="dropdown-item">'+entry.actiondisplayname+'</a></li>' 
+																}
+														
+														}	
+
+												}
+if (hasValidActions) {
+SprintContainer+='<div class="tools cma_card_action_tools"><div class="btn-group">'+
+														'<a href="#" class="btn btn-icon-toggle dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="md md-more-vert"></i></a>';
+														 
+												SprintContainer+='<ul class="dropdown-menu animation-dock pull-right menu-card-styling" role="menu" style="text-align: left;">'+
+								SprintContainerTmp +
+	 '</ul></div></div>';
+													}
+										
+else {
+				SprintContainer += '-';
+			}
+															
+											}
+											else
+											{
+
+												SprintContainer = SprintContainer + '-';
+											}
+											
+SprintContainer = SprintContainer +'</div>';
+SprintContainer = SprintContainer +'<div class="card-body"><div class="scroll">' +
+'<b>Project : </b>' + (obj.project_master? obj.project_master:"-")  +'</br>' +
+'<b>Sprint Name : </b>' + (obj.sprintname? obj.sprintname:"-")  +'</br>' +
+'<b>Sprint Start Date : </b>' + (obj.sprintstartdate? obj.sprintstartdate:"-")  +'</br>' +
+'<b>Sprint End Date : </b>' + (obj.sprintenddate? obj.sprintenddate:"-")  +'</br>' +
+'<b>Sprint Goal : </b>' + (obj.sprintgoal? obj.sprintgoal:"-")  +'</br>' +
+'<b>Sprint Velocity : </b>' + (obj.sprintvelocity? obj.sprintvelocity:"-")  +'</br>' +
+'<b>Sprint Status : </b>' + (obj.sprintstatus? obj.sprintstatus:"-")  +'</br>' +
+'<b>Team Members : </b>' + (obj.teammember? obj.teammember:"-")  +'</br>' +
+'<b>Retrospective Notes : </b>' + (obj.retrospectivenote? obj.retrospectivenote:"-")  +'</br>' +
+'<b>Sprint Review Date : </b>' + (obj.sprintreviewdate? obj.sprintreviewdate:"-")  +'</br>' +
+'</div>' +
+'</div>' +
+'</div>' +
+ '</div>'
+$("#SprintContainer").append(SprintContainer)
+$("#header"+ obj.sprintid).html((obj.project_master? obj.project_master:"-"));
+
+	});
+	},
+	error: function () {
+$("#SprintContainer").empty()
+	$("#SprintContainer").append('No Data');
+	}
+	});
+
+
+
+	var table=$("#tblSprint").DataTable({
+columnDefs: [{ 
+	 targets: -1,
+	 title: '<i class="fa fa-pencil fa-lg"></i>'
+  }], 
+		destroy:true,
+	"orderMulti": false,
+"order": [],
+"aaSorting": [],
+	autoWidth: !1,responsive:!0,
+	lengthMenu: [
+	[15, 30, 45, -1],
+	["15 Rows", "30 Rows", "45 Rows", "Everything"]
+	],
+	language: {
+	searchPlaceholder: "Search for records..."
+	},
+	 language: { search: '<i class="fa fa-search"></i>', searchPlaceholder: "Search for records..." },
+	dom: "Bfrtip",
+	   sDom: '<"dataTables__top"lfB>rt<"dataTables__bottom"ip><"clear">',
+	buttons: [{
+	extend: "excelHtml5",
+	title: "List Of Sprint Data"
+	}, {
+	extend: "csvHtml5",
+	title: "List Of Sprint Data"
+	}, {
+	extend: "print",
+	title: "List Of Sprint Data"
+	}],
+ initComplete: function(a, b) {
+	   
+		 $(this).closest(".dataTables_wrapper").find(".dt-buttons").hide();
+	  
+		if ($('#btnFilter').length && !$(this).closest(".dataTables_wrapper").find(".automatonShowFilter").length) {
+	 $(this).closest(".dataTables_wrapper").find(".dataTables_length").prepend(`
+		<i class="automatonShowFilter actions__item mdi material-icons">filter_alt</i>
+	  `);
+
+		 if ($("#cma_card_tab_action_container i.automatonShowFilter").length === 0) {
+			$("#cma_card_tab_action_container").prepend(`
+				<i class="automatonShowFilter actions__item mdi material-icons">filter_alt</i>
+			`);
+		}
+ }
+
+var Actions=getAutho("Sprint","create")
+		if(Actions != undefined){
+			var create_URL = "@Url.Action("entry.viewname", "Sprint")"
+			create_URL = create_URL.replace("entry.viewname", Actions.actionmethodname);
+
+if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
+			  $(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(`   
+	   
+		
+		<div class="dataTables_buttons actions">
+		<div class="input-group prefix">
+							<span class="input-group-addon">
+							<i class="material-icons">search</i>
+							</span>
+							<input type="text" class="form-control dt-global-search" placeholder="Search..." />
+						</div>
+		  <div class="dropdown actions__item cma_top_icon">
+			<i data-toggle="dropdown" class="material-icons">share</i>
+			<ul class="dropdown-menu dropdown-menu-right">
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
+			 
+			</ul>
+		  </div>
+		  <div class="dropdown actions__item cma_top_icon">
+									<i data-toggle="dropdown" class="material-icons">settings</i>
+									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
+									<li>
+																<label> @Resource.sprint_project
+ <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintname
+ <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintstartdate
+ <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintenddate
+ <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintgoal
+ <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintvelocity
+ <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintstatus
+ <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_teammember
+ <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_retrospectivenote
+ <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintreviewdate
+ <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
+															  </li>
+   
+									</ul>
+									</div>
+		 <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>
+		</div>
+	  `.replace("create_URL", create_URL))
+}
+
+		$("#cma_card_tab_action_container .card-lst").remove();
+		$("#cma_card_tab_action_container_action_btn").empty()
+		$("#cma_card_tab_action_container_action_btn").append(' <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>'.replace("create_URL", create_URL))
+	   
+
+
+			if ($(this).hasClass('make-active')) {
+		$('tbody', $(this)).children('tr').first().addClass('active-row');
+		setTimeout(() => {
+		  $('.active-row td:visible:last').addClass('last-active-td');
+		}, 200);
+	  }
+	  $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
+		table.search(this.value).draw();
+	  });
+		}else{
+if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
+			$(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(` 
+		
+		<div class="dataTables_buttons actions">
+<div class="input-group prefix">
+							<span class="input-group-addon">
+							<i class="material-icons">search</i>
+							</span>
+							<input type="text" class="form-control dt-global-search" placeholder="Search..." />
+						</div>
+		  <div class="dropdown actions__item cma_top_icon">
+			<i data-toggle="dropdown" class="material-icons">share</i>
+			<ul class="dropdown-menu dropdown-menu-right">
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
+			 
+			</ul>
+		  </div>
+		 <div class="dropdown actions__item cma_top_icon">
+									<i data-toggle="dropdown" class="material-icons">settings</i>
+									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
+									<li>
+																<label> @Resource.sprint_project
+ <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintname
+ <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintstartdate
+ <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintenddate
+ <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintgoal
+ <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintvelocity
+ <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintstatus
+ <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_teammember
+ <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_retrospectivenote
+ <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintreviewdate
+ <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
+															  </li>
+   
+									</ul>
+									</div>
+		</div>
+	  `)
+}
+if ($(this).hasClass('make-active')) {
+		$('tbody', $(this)).children('tr').first().addClass('active-row');
+		setTimeout(() => {
+		  $('.active-row td:visible:last').addClass('last-active-td');
+		}, 200);
+	  }
+	  $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
+		table.search(this.value).draw();
+	  });
+
+		}
+
+  
+ 
+		 
+
+	}
+	  ,columns: [
+		 
+		{data: 'project_master',
+mRender: function (data, type, row) {
+var Actions_=getAutho('Project','detail')
+ if(row["project_master"]==null) {
+ return '-' 
+}else {
+ 
+if(Actions_ !=  undefined)
+{
+var DETAIL_URL = "@Url.Action("Actions_.actionmethodname", "Project")?Projectid=" + row['project']
+DETAIL_URL = DETAIL_URL.replace("Actions_.actionmethodname",Actions_.actionmethodname);
+return '<a  href="' + DETAIL_URL  + '">'+ row["project_master"]+ '</a>' 
+}else {
+ 
+return row['project_master'] 
+}
+}
+}},
+{data: 'sprintname'},
+{data: 'sprintstartdate'},
+{data: 'sprintenddate'},
+{data: 'sprintgoal'},
+{data: 'sprintvelocity'},
+{data: 'sprintstatus'},
+{data: 'teammember'},
+{data: 'retrospectivenote'},
+{data: 'sprintreviewdate'},
+
+		{
+					"sName": "sprintid",
+					"bSearchable": false,
+					"bSortable": false,
+					data: 'sprintid', "className": "dt-center",
+					mRender: function(data, type, row) {
+					var Actions=getAuthoController("Sprint")
+					var appendMessage='';
+					if(Actions !=undefined)
+					{
+					for (var index = 0; index < Actions.length; ++index) {
+					var entry = Actions[index];
+			 
+					if(entry.viewname !="bulkdelete" &&  entry.viewname !="compare" && entry.viewname !="bulkaction" && entry.viewname !="upload" && entry.viewname !="versionhistory" && entry.viewname !="list" && entry.viewname !="list_verify_approved" && entry.viewname !="list_verify" && entry.viewname !="create" && entry.viewname !="post" && entry.viewname !="getall" && entry.viewname !="get" && entry.viewname !="check_user" && entry.viewname !="change_password"){
+					var URL = "@Url.Action("entry.viewname", "Sprint")?Sprintid=" + row["sprintid"]
+					URL = URL.replace("entry.viewname", entry.actionmethodname);
+			 
+					if(entry.viewname=="delete")
+					{
+						
+						appendMessage+='<a href="' + URL + '" class="dropdown-item deleteRecordFromTable">'+entry.actiondisplayname+'</a>' 	
+				   
+				
+					}
+					
+					else if(entry.viewname=="detail")
+					{
+						var DETAIL_URL = "@Url.Action("entry.actionmethodname", "Sprint")?Sprintid=" + row["sprintid"]
+						DETAIL_URL = DETAIL_URL.replace("entry.actionmethodname", entry.actionmethodname);
+						appendMessage+='<a href="' + DETAIL_URL + '" class="dropdown-item">View</a>' 			
+ }
+					else
+					{
+					 
+						appendMessage+='<a href="' + URL + '" class="dropdown-item">'+entry.actiondisplayname+'</a>' 
+					}
+			 
+					}					 
+						 
+					}
+								
+					if(appendMessage =="")
+					{
+					return '-'
+
+					}
+					else
+					{
+					return '<div class="dropdown actions__item">' +
+					'<i data-toggle="dropdown" class="fa fa-ellipsis-h"></i>' +
+					'<div class="dropdown-menu dropdown-menu-right">' + appendMessage +
+		 
+
+					'</div>' +
+					'</div>'
+					}
+
+
+
+					}
+					else
+					{
+					return '-'
+
+					}
+
+
+					}
+					}
+
+	 ],
+	data:Sprintdata
+	})
+		  
+ $('body').on('click', '.ColVis_collection li', function(a) {
+	event.stopPropagation();
+  });
+ 
+ $('body').on('change', '.colvis_switch', function(a) {
+	var column = table.column($(this).attr('data-column'));
+	column.visible(!column.visible());
+  });
+
+
+ 
+
+  $(".dataTables_filter input[type=search]").focus(function() {
+	$(this).closest(".dataTables_filter").addClass("dataTables_filter--toggled")
+  }), $(".dataTables_filter input[type=search]").blur(function() {
+	$(this).closest(".dataTables_filter").removeClass("dataTables_filter--toggled")
+  })
+
+
+
+  
+	 
+
+}
+
+
+$(document).ready(function () {
+
+ 
+		 
+ fill_Sprint()
+		 $(".cma_fill_tab").click(function(){
+				fill_Sprint()
+		})
+		var Actions=getAutho("Sprint","list")
+		if(Actions == undefined){
+			window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+		}
+	
+ 
+});
+
+  $("body").on("click", "[data-table-action]", function(a) {
+	a.preventDefault();
+	var b = $(this).data("table-action");
+   // console.log('dataTables_wrapper', $(this).closest(".dataTables_wrapper").find(".buttons-print"));
+	if ("excel" === b && $(this).closest(".dataTables_wrapper").find(".buttons-excel").trigger("click"), "csv" === b && $(this).closest(".dataTables_wrapper").find(".buttons-csv").trigger("click"), "print" === b && $(this).closest(".dataTables_wrapper").find(".buttons-print").trigger("click"), "fullscreen" === b) {
+	  var c = $(this).closest(".card");
+	  c.hasClass("card--fullscreen") ? (c.removeClass("card--fullscreen"), $("body").removeClass("data-table-toggled")) : (c.addClass("card--fullscreen"), $("body").addClass("data-table-toggled"))
+	}
+  });
+</script>
+
+
+
+
+						<script>
+						$(document).ready(function () {
+
+							$("#tenantid").change(function(){
+																
+								fill_Sprint();
+								
+							})
+
+
+							$("#btnFilter").click(function(){
+
+								$("#SprintContainer").empty()
+									
+								fill_Sprint();
+							})
+
+								var Actions_=getAutho("Sprint","create")
+								if(Actions_ !=  undefined)
+								{
+									var create_URL = "@Url.Action("entry.viewname", "Sprint")"
+									create_URL = create_URL.replace("entry.viewname", Actions_.actionmethodname);
+									$(".btnCreate").attr('href',create_URL)
+									$(".btnCreate").show()
+								}
+
+
+						});
+						</script> 
+
+<script>
+
+
+// Function to create the option elements
+function createOptionElement(value, label, className) {
+	var option = document.createElement("option");
+	option.value = value;
+	option.textContent = label;
+	option.className = className;
+	return option;
+}
+
+// Function to populate the dropdown
+function populateDropdown(data) {
+	var dropdown = document.getElementById("tenantid");
+	dropdown.innerHTML = '<option value=""> Choose </option>';
+
+	// Create a dictionary to store child options grouped by parentid
+	var groupedOptions = { };
+
+				// Filter out duplicate entries with the same businessname
+				var filteredData = [];
+				var uniqueNames = new Set();
+
+				data.forEach(function(item) {
+					if (!uniqueNames.has(item.businessname))
+					{
+						filteredData.push(item);
+						uniqueNames.add(item.businessname);
+					}
+				});
+
+				// Group child options under corresponding parent options
+				filteredData.forEach(function(item) {
+					if (!item.parentid)
+					{
+						dropdown.appendChild(createOptionElement(item.tenantid, item.businessname, "optionGroup"));
+					}
+					else
+					{
+						if (!groupedOptions[item.parentid])
+						{
+							groupedOptions[item.parentid] = [];
+						}
+						groupedOptions[item.parentid].push(item);
+					}
+				});
+
+				// Add child options to their corresponding parent options
+				Object.keys(groupedOptions).forEach(function(parentid) {
+					var parentOption = dropdown.querySelector('[value="' + parentid + '"]');
+					groupedOptions[parentid].forEach(function(childOption) {
+						parentOption.insertAdjacentElement('afterend', createOptionElement(childOption.tenantid, childOption.businessname, "optionChild"));
+					});
+				});
+				
+				filteredData.forEach(function (item) {
+					if (!item.parentid && !groupedOptions[item.tenantid]) {
+						var parentOption = dropdown.querySelector('[value="' + item.tenantid + '"]');
+						if(item.natureofbusiness?.indexOf("Lead") !== -1)
+						parentOption.classList.add("optionNoChildLead");
+						else
+						parentOption.classList.add("optionNoChild");
+					}
+				});
+
+				$("#tenantid").val(str_tenantid);
+				$("#tenantid").select2()
+				var space = '&nbsp;&nbsp;&nbsp;'
+				$("#tenantid").find('.optionChild').prepend(space);
+				
+
+			}
+$(document).ready(function () {
+ if ("@Context.Session.GetString("TracklyAishowtenant")" =="Y")
+ {
+$.ajax({
+url: '@Url.Action("get_project_tenant","tenant")',
+dataType: 'json',
+data:{"businesstype": "Organization","tenantid": "@Context.Session.GetString("TracklyAichoosedtenantid")"},
+success: function(data) {
+
+    populateDropdown(data);
+		
+	
+ 
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+}else
+{
+
+	$(".tenant_display").hide()
+}
+});
+</script>
+
+
+

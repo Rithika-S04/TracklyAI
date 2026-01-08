@@ -1,0 +1,364 @@
+namespace Admin.Controllers
+			{
+				using System;
+				using System.Data;
+				using System.Linq;
+				using Microsoft.AspNetCore.Mvc;
+				using Newtonsoft.Json;
+				using System.Net.Http;
+				using System.Net.Http.Formatting;
+				using System.Threading.Tasks;
+				using System.Net.Http.Headers;
+				using Microsoft.Extensions.Options;
+				using Microsoft.AspNetCore.Http;
+				using System.Collections.Generic;
+				using System.IO;
+				using Microsoft.AspNetCore.Hosting;
+				using System.Net;
+				using FluentValidation.Results;
+				using TracklyAi.Models;
+				using Microsoft.AspNetCore.Mvc.Infrastructure;
+				using Microsoft.AspNetCore.HttpOverrides;
+                using Microsoft.Extensions.Configuration;
+                using Microsoft.Extensions.Logging;
+                using System.Threading;
+	            using System.Globalization;
+                using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
+                
+                
+                
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:59
+				
+                
+                
+                
+                
+				public class PRController : BaseController
+				{	 
+					private IWebHostEnvironment hostingEnv;
+					private IOptions<ApiSettings> _balSettings;
+                    private IOptions<MailSettings> _mailSettings;
+					private string  url = "";
+					private string  baseUrl = "";
+                    private string  adminUrl = "";
+                    private string  clientUrl = "";
+                    private string  accesskey = "";
+					private IHttpContextAccessor _accessor;
+                    public IConfiguration Configuration { get; }
+                    private readonly ILogger<PRController> _logger;
+                    private static string authProvider = "";
+                    
+                    StorageUtil util;
+					public PRController(IConfiguration configuration,IHttpContextAccessor accessor,IOptions<ApiSettings> ApiSettings, IOptions<MailSettings> MailSettings, IWebHostEnvironment env, ILogger<PRController> logger):base( configuration)
+					{
+                        _logger = logger;
+						this.hostingEnv = env;
+						_balSettings = ApiSettings;
+                        _mailSettings = MailSettings;
+						url = _balSettings.Value.apiURL;
+						baseUrl = _balSettings.Value.baseURL;
+                        adminUrl = _balSettings.Value.adminURL;
+                        clientUrl = _balSettings.Value.clientURL;
+                        accesskey = _balSettings.Value.accesskey;
+ 
+						_accessor = accessor;
+                        Configuration = configuration;
+                        util = new StorageUtil(configuration);
+					}
+						 
+ 
+                     public virtual IActionResult audit()
+			         {
+					        return View();
+			         }
+	              
+
+					
+			  public virtual IActionResult Add_PR()
+			  {
+					return View();
+			  }	
+			  [HttpPost()]
+			public virtual async Task<string> Add_PR(PRModel model, IFormCollection collection)
+			{
+				string strReturnMessage = "";
+				
+				try
+				{
+					ModelState.Remove("PRid");
+					ModelState.Remove("createduser");
+                    ModelState.Remove("craftmyapp_actionmethodname");
+                    model.craftmyapp_actionmethodname="Add_PR";
+					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
+								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
+								else
+								return "Session Expired";
+					
+					model.label = collection["label"];
+
+			 	    
+					 if (ModelState.IsValid)
+					 {
+							 PRModelValidator validator = new PRModelValidator();
+							 ValidationResult results = validator.Validate(model);
+							 if (!results.IsValid)
+							 {
+								 var errorCollection = string.Join(" | ", results.Errors.Select(e => e.ErrorMessage.Replace("{propertyName}",e.PropertyName)));
+								 strReturnMessage = errorCollection.ToString();
+								 foreach (var failure in results.Errors)
+								 {
+									ModelState.AddModelError(failure.PropertyName, failure.ErrorMessage);
+								 }
+							 }
+							 else
+							 {
+								 model.PRid =Guid.NewGuid(); 
+                                 
+								 
+                                 strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/PR/Add_PR", model);
+                                    
+								 
+							 }
+					 }
+					 else
+					 {
+							   var errorMessages = ModelState.Where(entry => entry.Value.Errors.Any()).SelectMany(entry => entry.Value.Errors.Select(error => $"{entry.Key}: {error.ErrorMessage}"));
+                               var errorCollection = string.Join(" | ", errorMessages);
+                               strReturnMessage = errorCollection;
+					 }
+			 }
+			 catch (Exception ex)
+			 {
+                 
+                 _logger.LogError(ex,"An exception occurred in - PR / Add_PR, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+               
+				 strReturnMessage = ex.Message;
+			 }
+		     ViewData["message"] = strReturnMessage;
+			 if(strReturnMessage.Replace("\"", "").Contains("201.1")){
+				 TempData["message"] = "Success";
+				 
+                
+				return "Success";
+			 }
+              else if (strReturnMessage.StartsWith("BadRequest", StringComparison.OrdinalIgnoreCase))
+			{
+				strReturnMessage= strReturnMessage.Replace("\"", "").Replace("BadRequest :","");
+				TempData["message"] = strReturnMessage;
+
+				return strReturnMessage;
+			}
+             else{
+				  if(strReturnMessage=="401.1")
+				  	 	 strReturnMessage = "Authorization Failed";
+
+				  return strReturnMessage;
+			 }
+ 
+		   }
+
+				
+			  public virtual async Task<IActionResult> Update_PR(string PRid)
+			  {
+
+                    string redirectTo="";
+                    if(HttpContext.Session.GetString("TracklyAirole_JSON") != null){
+                            DataTable TracklyAirole_JSON =HttpContext.Session.GetSession<DataTable>("TracklyAiroles");
+                            DataView dv = new DataView(TracklyAirole_JSON);
+                            dv.RowFilter = "controllername='PR' AND viewname='list'";
+
+                            if(dv.Count  >0){
+                                redirectTo = dv[0]["actionmethodname"] as string;
+							 
+                            }
+
+                            try{
+                                     var jsonObjPR = await ApiClient.Get_ApiValues(getHttpClient(), "api/PR/getById_PR?PRid="+PRid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+                                if(jsonObjPR.Length > 2)
+                                {
+                                  
+                                    var model = JsonConvert.DeserializeObject<PRModel>(jsonObjPR);
+
+
+                
+                                     
+                                    return View("Add_PR", model);
+                                }
+                                else
+                                {
+                    
+                                    TempData["message"] = "Data Not Found - Contact Administrator";
+                                    return RedirectToAction(redirectTo);
+						 
+                                }
+
+                            }catch(Exception ex){
+                               _logger.LogError(ex,"An exception occurred in - PR / Update_PR, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+              
+                                TempData["errMessage"] = "Error while fetching data - Contact Administrator";
+                                return RedirectToAction(redirectTo);
+                            }
+
+                    }
+                    TempData["errMessage"] = "Session Expired";
+                    return RedirectToAction("Logout", "users");
+                }	
+			  [HttpPost()]
+				public virtual async Task<string> Update_PR(PRModel model, IFormCollection collection)
+				{
+					string strReturnMessage = "";
+					try
+					{
+							ModelState.Remove("PRid");
+                            ModelState.Remove("craftmyapp_actionmethodname");
+                             model.craftmyapp_actionmethodname="Update_PR";
+							
+							
+							if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
+					model.modifieduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
+					else
+					return "Session Expired";
+							model.label = collection["label"];
+
+                            
+                            
+							if (ModelState.IsValid)
+							{
+									PRModelValidator validator = new PRModelValidator();
+									ValidationResult results = validator.Validate(model);
+									if (!results.IsValid)
+									{
+										var errorCollection = string.Join(" | ", results.Errors.Select(e => e.ErrorMessage.Replace("{propertyName}",e.PropertyName)));
+										strReturnMessage = errorCollection.ToString();
+										foreach (var failure in results.Errors)
+										{
+											ModelState.AddModelError(failure.PropertyName, failure.ErrorMessage);
+										}
+									}
+									else
+									{
+                                        
+										
+                                        
+                                        
+                                        strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/PR/Update_PR", model);
+ 									}
+							}
+							else
+							{
+									var errorMessages = ModelState.Where(entry => entry.Value.Errors.Any()).SelectMany(entry => entry.Value.Errors.Select(error => $"{entry.Key}: {error.ErrorMessage}"));
+                               var errorCollection = string.Join(" | ", errorMessages);
+                               strReturnMessage = errorCollection;
+							}
+					}
+					catch (Exception ex)
+					{
+                      _logger.LogError(ex,"An exception occurred in - PR / Update_PR, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+              
+						strReturnMessage = ex.Message;
+					}
+					ViewData["message"] = strReturnMessage;
+					    if(strReturnMessage.Replace("\"", "")=="201.1"){
+							TempData["message"] = "Success";
+							
+							return "Success";
+						}
+                        else if (strReturnMessage.StartsWith("BadRequest", StringComparison.OrdinalIgnoreCase))
+			{
+				strReturnMessage= strReturnMessage.Replace("\"", "").Replace("BadRequest :","");
+				TempData["message"] = strReturnMessage;
+
+				return strReturnMessage;
+			}
+                         else{
+							if(strReturnMessage=="401.1")
+									strReturnMessage = "Authorization Failed";
+
+							return strReturnMessage;
+						}
+		
+				}
+public virtual async Task<IActionResult> Remove_PR(string PRid)
+			{
+				string message = "";
+				try
+				{
+						message = await ApiClient.Get_ApiValues(getHttpClient(), "api/PR/Remove_PR?PRid="+PRid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+						 if(message.Replace("\"","").Contains("201.1"))
+						{
+							TempData["message"] = "Success";
+
+						}else{
+							TempData["errMessage"] = message.Replace("\"","");
+						}
+						
+				
+				
+				}
+				catch (Exception ex)
+				{
+                     _logger.LogError(ex,"An exception occurred in - PR / Remove_PR, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+              
+                
+					 TempData["errMessage"] = ex.Message;
+					 message = ex.Message;
+				}
+
+				string redirectTo="";
+						if(HttpContext.Session.GetString("TracklyAirole_JSON") != null){
+					DataTable TracklyAirole_JSON =HttpContext.Session.GetSession<DataTable>("TracklyAiroles");
+						 DataView dv = new DataView(TracklyAirole_JSON);
+						 dv.RowFilter = "controllername='PR' AND viewname='list'";
+
+						if(dv.Count  >0){
+						    redirectTo = dv[0]["actionmethodname"] as string;
+							 
+						}
+
+					}
+				
+				return RedirectToAction(redirectTo);
+			}
+
+                                        public virtual IActionResult Detail_PR()
+                                        {
+                                            return View();
+                                        }
+
+			        public virtual IActionResult PR_List()
+			        {
+				        return View();
+			        }
+			        	
+			        [HttpGet()]
+			        public virtual async Task<string> get_PR_List(string tenantid
+, int? pagesize=100 , int? pagenumber=0,string searchterm="",string sortFieldsJson="")
+			        {
+				        
+				        return await ApiClient.Get_ApiValues(getHttpClient(), "api/PR/PR_List?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
++ "&pagesize=" + pagesize + "&pagenumber="+ pagenumber + "&searchterm="+ searchterm + "&sort_fields=" + sortFieldsJson);
+			        }
+			         
+
+				
+			  public virtual async Task<string> getById_allinfo_PR(string PRid)
+			  {
+					return await ApiClient.Get_ApiValues(getHttpClient(), "api/PR/getById_allinfo_PR?PRid="+PRid);
+					 
+			  }
+
+
+
+
+
+
+                    
+                     
+                        
+
+				}
+
+
+			}

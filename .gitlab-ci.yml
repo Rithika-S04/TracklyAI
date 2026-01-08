@@ -1,0 +1,312 @@
+# This file is a template and might need editing before it works on your project.
+# This demonstrates a CI/CD pipeline with additional stages for success and failure notifications.
+
+stages:
+  - build
+  - deploy
+  - preview-build
+  - preview-deploy
+  - success
+  - failure
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "generated"'  # Runs the normal pipeline for "generated"
+    - if: '$CI_COMMIT_REF_NAME == "preview"'    
+
+# ========================
+# Normal Build and Deploy Jobs (Runs Only for "generated" branch)
+# ========================
+
+build-job:
+  stage: build
+  script:
+    - apt-get update -y && apt-get install openssh-client zip -y
+    - "cd webapp"
+    - "mkdir Publish"
+    - "cp -r PublishRequisites Publish/"
+    - "cd TracklyAiWebApi"
+    - "dotnet publish ./TracklyAiWebApi.csproj -c release -o ../Publish/WebApi"
+    - "cd .."
+    - "cd Admin"
+    - "dotnet publish ./Admin.csproj -c release -o ../Publish/Admin"
+    - "cd .."
+    - "zip -r Publish.zip Publish"
+  artifacts:
+    paths:
+      - ./webapp/Publish.zip
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "generated"'
+
+deploy-job:
+  variables:
+    GIT_STRATEGY: none
+    GIT_CHECKOUT: "false"
+  stage: deploy
+  needs:
+    - job: build-job  
+      artifacts: true
+  script:
+    - apt-get update -y && apt-get install openssh-client -y
+    - eval $(ssh-agent -s)
+    - chmod 600 $SSH_PRIVATE_KEY
+    - ssh-add $SSH_PRIVATE_KEY
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan $DEPLOYMENT_TARGET_VM >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+    - ssh $SSH_USER@$DEPLOYMENT_TARGET_VM "rm -rf /home/ubuntu/Automaton/AutomatonClient/wwwroot/PublishedFiles/TracklyAi"
+    - ssh $SSH_USER@$DEPLOYMENT_TARGET_VM "mkdir /home/ubuntu/Automaton/AutomatonClient/wwwroot/PublishedFiles/TracklyAi"
+    - scp ./webapp/Publish.zip $SSH_USER@$DEPLOYMENT_TARGET_VM:/home/ubuntu/Automaton/AutomatonClient/wwwroot/PublishedFiles/TracklyAi/
+    - ssh $SSH_USER@$DEPLOYMENT_TARGET_VM 'bash /home/ubuntu/deployrunner/deploy.sh' TracklyAi mahatinternal
+    - |
+      curl -v --header "Connection: keep-alive" \
+           "https://live.mahat.ai/ContactUs/sentPublishedNotification?projectid=41d49d68-9c45-4bf1-8219-04154d03d1aa"
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "generated"'
+
+# ========================
+# Multiple Stages Under Preview Job (Runs Only for "preview" branch)
+# ========================
+
+preview-build:
+  stage: preview-build
+  script:
+    - apt-get update -y && apt-get install openssh-client zip -y
+    - "cd webapp"
+    - "mkdir Publish"
+    - "cp -r PublishRequisites Publish/"
+    - "cd TracklyAiWebApi"
+    - "dotnet publish ./TracklyAiWebApi.csproj -c release -o ../Publish/WebApi"
+    - "cd .."
+    - "cd Admin"
+    - "dotnet publish ./Admin.csproj -c release -o ../Publish/Admin"
+    - "cd .."
+    - "zip -r Preview-Publish.zip Publish"
+  artifacts:
+    paths:
+      - ./webapp/Preview-Publish.zip
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "preview"'
+
+preview-deploy:
+  stage: preview-deploy
+  needs:
+    - preview-build
+  script:
+    - apt-get update -y && apt-get install openssh-client -y
+    - eval $(ssh-agent -s)
+    - chmod 600 $SSH_PRIVATE_KEY_PREVIEW
+    - ssh-add $SSH_PRIVATE_KEY_PREVIEW
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan $DEPLOYMENT_TARGET_VM_PREVIEW >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+    - ssh $SSH_USER@$DEPLOYMENT_TARGET_VM_PREVIEW "rm -rf /home/ubuntu/Automaton/AutomatonClient/wwwroot/PublishedFiles/TracklyAi"
+    - ssh $SSH_USER@$DEPLOYMENT_TARGET_VM_PREVIEW "mkdir /home/ubuntu/Automaton/AutomatonClient/wwwroot/PublishedFiles/TracklyAi"
+    - scp ./webapp/Preview-Publish.zip $SSH_USER@$DEPLOYMENT_TARGET_VM_PREVIEW:/home/ubuntu/Automaton/AutomatonClient/wwwroot/PublishedFiles/TracklyAi/
+    - ssh $SSH_USER@$DEPLOYMENT_TARGET_VM_PREVIEW 'bash /home/ubuntu/deployrunner/deploy.sh' TracklyAi mahatinternal
+    - |
+      curl -v --header "Connection: keep-alive" \
+           "https://live.mahat.ai/ContactUs/sentPublishedNotification?projectid=41d49d68-9c45-4bf1-8219-04154d03d1aa"
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "preview"'
+
+# ========================
+# Success and Failure Notifications (Handles Both Generated & Preview)
+# ========================
+
+notify_on_success:
+  stage: success
+  needs:
+    - job: build-job
+      optional: true
+    - job: deploy-job
+      optional: true
+    - job: preview-build
+      optional: true
+    - job: preview-deploy
+      optional: true
+    - job: preview-test
+      optional: true
+  script:
+    - apt-get update -y && apt-get install -y curl jq mailutils ssmtp
+    - |
+      SUCCESS_FILE="pipeline_success_message.txt"
+      BUILD_LOG_FILE="build_job_logs.txt"
+      DEPLOY_LOG_FILE="deploy_job_logs.txt"
+
+      echo "Pipeline Success Details:" > $SUCCESS_FILE
+      echo "Pipeline: $CI_PROJECT_PATH" >> $SUCCESS_FILE
+      echo "Branch: $CI_COMMIT_REF_NAME" >> $SUCCESS_FILE
+      echo "Commit: $CI_COMMIT_SHA" >> $SUCCESS_FILE
+
+      COMMIT_INFO=$(curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+        "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/repository/commits/$CI_COMMIT_SHA")
+
+      COMMITTER_NAME=$(echo "$COMMIT_INFO" | jq -r '.committer_name // "null"')
+      COMMITTER_EMAIL=$(echo "$COMMIT_INFO" | jq -r '.committer_email // "null"')
+      COMMIT_TIME=$(echo "$COMMIT_INFO" | jq -r '.committed_date // "null"')
+
+      if [[ "$COMMITTER_NAME" != "null" && "$COMMIT_TIME" != "null" ]]; then
+        IST_COMMIT_TIME=$(date -d "$COMMIT_TIME + 5 hours 30 minutes" '+%Y-%m-%d %H:%M:%S IST')
+        echo "Committer: $COMMITTER_NAME" >> $SUCCESS_FILE
+        echo "Commit Time (IST): $IST_COMMIT_TIME" >> $SUCCESS_FILE
+      else
+        echo "Committer: Unable to fetch (check permissions or API response)" >> $SUCCESS_FILE
+        echo "Commit Time: Unable to fetch (check permissions or API response)" >> $SUCCESS_FILE
+      fi
+
+      BRANCH_NAME=$(echo "$CI_COMMIT_REF_NAME" | tr '[:upper:]' '[:lower:]')
+      APPSETTINGS_DIR="webapp/Admin"
+      SELECTED_FILE="$APPSETTINGS_DIR/appsettings.Production.json"
+     
+      echo "Selected appsettings file: $SELECTED_FILE"
+ 
+      if [[ -f "$SELECTED_FILE" ]]; then
+        BASEURL=$(jq -r '.ApiSettings.baseURL' "$SELECTED_FILE")
+        echo "Deployment URL: $BASEURL" >> $SUCCESS_FILE
+      else
+        echo "Deployment URL: Not found (appsettings file missing)" >> $SUCCESS_FILE
+      fi
+ 
+      BUILD_JOB_ID=$(curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+        "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs?scope[]=success" | jq -r '.[] | select(.name=="build-job") | .id')
+ 
+      if [[ -n "$BUILD_JOB_ID" ]]; then
+        curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+          "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/jobs/$BUILD_JOB_ID/trace" > $BUILD_LOG_FILE
+        echo "Build Job Logs saved to $BUILD_LOG_FILE" >> $SUCCESS_FILE
+      else
+        echo "Build Job Logs not available." > $BUILD_LOG_FILE
+        echo "Build Job Logs not available." >> $SUCCESS_FILE
+      fi
+ 
+      DEPLOY_JOB_ID=$(curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+        "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs?scope[]=success" | jq -r '.[] | select(.name=="deploy-job") | .id')
+ 
+      if [[ -n "$DEPLOY_JOB_ID" ]]; then
+        curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+          "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/jobs/$DEPLOY_JOB_ID/trace" > $DEPLOY_LOG_FILE
+        echo "Deploy Job Logs saved to $DEPLOY_LOG_FILE" >> $SUCCESS_FILE
+      else
+        echo "Deploy Job Logs not available." > $DEPLOY_LOG_FILE
+        echo "Deploy Job Logs not available." >> $SUCCESS_FILE
+      fi
+ 
+    - |
+      echo "mailhub=$SMTP_SERVER:587
+      AuthUser=$SMTP_USER
+      AuthPass=$SMTP_PASS
+      UseSTARTTLS=YES" > /etc/ssmtp/ssmtp.conf
+ 
+    - |
+      if [[ "$COMMITTER_EMAIL" != "null" ]]; then
+        echo "Sending email to: $COMMITTER_EMAIL"
+        mail -s "Pipeline Success Notification for $CI_PROJECT_PATH" \
+             -A $BUILD_LOG_FILE -A $DEPLOY_LOG_FILE \
+             "$COMMITTER_EMAIL" < $SUCCESS_FILE
+      else
+        echo "No committer email found. Skipping email."
+      fi
+  when: on_success
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "generated" || $CI_COMMIT_REF_NAME == "preview"'
+
+notify_on_failure:
+  stage: failure
+  needs:
+    - job: build-job
+      optional: true
+    - job: deploy-job
+      optional: true
+    - job: preview-build
+      optional: true
+    - job: preview-deploy
+      optional: true
+    - job: preview-test
+      optional: true
+  script:
+    - apt-get update -y && apt-get install -y curl jq mailutils ssmtp openssh-client
+    - eval $(ssh-agent -s)
+    - chmod 600 $SSH_PRIVATE_KEY
+    - ssh-add $SSH_PRIVATE_KEY
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan $DEPLOYMENT_TARGET_VM >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+    - ssh $SSH_USER@$DEPLOYMENT_TARGET_VM 'bash /home/ubuntu/deployrunner/cleanup.sh' TracklyAi mahatinternal
+    - |
+      OUTPUT_FILE="pipeline_failure_details.txt"
+      FAILED_JOB_LOG_FILE="last_failed_job_log.txt"
+      ERROR_SNIPPET_FILE="error_snippet_log.txt"
+ 
+      echo "Fetching the last failed job..."
+      FAILED_JOBS=$(curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+        "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs?scope[]=failed")
+      LAST_FAILED_JOB=$(echo "$FAILED_JOBS" | jq 'last // empty')
+ 
+      if [[ -z "$LAST_FAILED_JOB" ]]; then
+        echo "No failed jobs found."
+        exit 1
+      fi
+ 
+      JOB_ID=$(echo "$LAST_FAILED_JOB" | jq -r '.id')
+      JOB_NAME=$(echo "$LAST_FAILED_JOB" | jq -r '.name')
+      JOB_FAILURE_REASON=$(echo "$LAST_FAILED_JOB" | jq -r '.failure_reason // "Unknown failure"')
+
+      COMMIT_INFO=$(curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+        "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/repository/commits/$CI_COMMIT_SHA")
+
+      COMMITTER_NAME=$(echo "$COMMIT_INFO" | jq -r '.committer_name // "null"')
+      COMMITTER_EMAIL=$(echo "$COMMIT_INFO" | jq -r '.committer_email // "null"')
+      COMMIT_TIME=$(echo "$COMMIT_INFO" | jq -r '.committed_date // "null"')
+
+      if [[ "$COMMITTER_NAME" != "null" && "$COMMIT_TIME" != "null" ]]; then
+        IST_COMMIT_TIME=$(date -d "$COMMIT_TIME + 5 hours 30 minutes" '+%Y-%m-%d %H:%M:%S IST')
+      else
+        IST_COMMIT_TIME="Unable to fetch (check permissions or API response)"
+      fi
+
+      echo "Pipeline Failure Details:" > $OUTPUT_FILE
+      echo "Pipeline: $CI_PROJECT_PATH" >> $OUTPUT_FILE
+      echo "Branch: $CI_COMMIT_REF_NAME" >> $OUTPUT_FILE
+      echo "Commit: $CI_COMMIT_SHA" >> $OUTPUT_FILE
+      echo "Committer: $COMMITTER_NAME" >> $OUTPUT_FILE
+      echo "Commit Time (IST): $IST_COMMIT_TIME" >> $OUTPUT_FILE
+      echo "Job Name: $JOB_NAME" >> $OUTPUT_FILE
+      echo "Failure Reason: $JOB_FAILURE_REASON" >> $OUTPUT_FILE
+
+      curl --silent --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" \
+        "https://devgit.craftmyapp.in/api/v4/projects/$CI_PROJECT_ID/jobs/$JOB_ID/trace" > $FAILED_JOB_LOG_FILE
+ 
+      echo "Last Failed Job Log saved to $FAILED_JOB_LOG_FILE."
+ 
+      command_line=$(grep -nF "\$" $FAILED_JOB_LOG_FILE | tail -n 1 | cut -d: -f1)
+      error_line=$(grep -nF "ERROR" $FAILED_JOB_LOG_FILE | tail -n 1 | cut -d: -f1)
+      if [[ -n "$command_line" && -n "$error_line" ]]; then
+        sed -n "${command_line},${error_line}p" $FAILED_JOB_LOG_FILE > $ERROR_SNIPPET_FILE
+        echo "Error snippet saved to $ERROR_SNIPPET_FILE."
+      else
+        echo "Error snippet could not be extracted." > $ERROR_SNIPPET_FILE
+      fi
+
+    - |
+      echo "mailhub=$SMTP_SERVER:587
+      AuthUser=$SMTP_USER
+      AuthPass=$SMTP_PASS
+      UseSTARTTLS=YES" > /etc/ssmtp/ssmtp.conf
+
+    - |
+      if [[ "$COMMITTER_EMAIL" != "null" ]]; then
+        echo "Sending email to: $COMMITTER_EMAIL"
+        mail -s "Pipeline Failure Notification for $CI_PROJECT_PATH" \
+             -A $FAILED_JOB_LOG_FILE \
+             -A $ERROR_SNIPPET_FILE \
+             "$COMMITTER_EMAIL" < $OUTPUT_FILE
+      else
+        echo "No committer email found. Skipping email."
+      fi
+  when: on_failure
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "generated" || $CI_COMMIT_REF_NAME == "preview"'

@@ -1,0 +1,667 @@
+
+					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:51 -->
+					@using Microsoft.AspNetCore.Http
+					@inject IHttpContextAccessor HttpContextAccessor
+					@using Microsoft.Extensions.Configuration
+					@inject IConfiguration Configuration
+					@using Admin;
+					@model TracklyAi.Models.TaskModel
+					@{
+					ViewData["Title"] = "Task";
+					Layout = "~/Views/Shared/_Layout.cshtml";
+					}
+
+					<div class="">
+						 
+					<div class="">
+
+						  <div id="cma_printableArea">
+						   
+							
+							<div class="row printablerow"  style="padding:20px"> 
+							  <div class="col-sm-12 col-xs-12 p-1 entityname_craftmyapp_viewcontainer show-on-pdf" style="display:none;text-align:left">
+							<h3>
+							<img src="~/images/logo.png" style="height:60px;width:60px;">
+							<b>Task</b>
+							</h3>
+				
+							<br />
+							</div>
+							 
+				<div class="col-sm-12 col-xs-12 mt-3 TaskDetatils_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.taskdetatils</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 tasknumber_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="tasknumber">@Resource.task_tasknumber</label><br>
+										<span class="auto_cls_tasknumber"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 project_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="project">@Resource.task_project</label><br>
+										<span class="auto_cls_project"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 projectdescription_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="projectdescription">@Resource.task_projectdescription</label><br>
+										<span class="auto_cls_projectdescription"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 projectmodule_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="projectmodule">@Resource.task_projectmodule</label><br>
+										<span class="auto_cls_projectmodule"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 moduledescription_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="moduledescription">@Resource.task_moduledescription</label><br>
+										<span class="auto_cls_moduledescription"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 tasktype_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="tasktype">@Resource.task_tasktype</label><br>
+										<span class="auto_cls_tasktype"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 taskname_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="taskname">@Resource.task_taskname</label><br>
+										<span class="auto_cls_taskname"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 taskdescription_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="taskdescription">@Resource.task_taskdescription</label><br>
+										<span class="auto_cls_taskdescription"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 attachment_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="attachment">@Resource.task_attachment</label><br>
+										<span class="auto_cls_attachment"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 TaskInformation_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.taskinformation</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 owner_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="owner">@Resource.task_owner</label><br>
+										<span class="auto_cls_owner"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 startdate_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="startdate">@Resource.task_startdate</label><br>
+										<span class="auto_cls_startdate"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 duedate_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="duedate">@Resource.task_duedate</label><br>
+										<span class="auto_cls_duedate"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 priority_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="priority">@Resource.task_priority</label><br>
+										<span class="auto_cls_priority"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 Reminder_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.reminder</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 remindertype_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="remindertype">@Resource.task_remindertype</label><br>
+										<span class="auto_cls_remindertype"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 reminderwhen_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="reminderwhen">@Resource.task_reminderwhen</label><br>
+										<span class="auto_cls_reminderwhen"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 choosetime_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="choosetime">@Resource.task_choosetime</label><br>
+										<span class="auto_cls_choosetime"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 reminderdate_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="reminderdate">@Resource.task_reminderdate</label><br>
+										<span class="auto_cls_reminderdate"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 notifyuser_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="notifyuser">@Resource.task_notifyuser</label><br>
+										<span class="auto_cls_notifyuser"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+
+			 <div class="col-sm-12 col-xs-12 mt-3 dependentContainerBodyParent bugdetailsContainerBodyParent hide"><!--Dependent Bug Details Containder Block-->
+					<div class="card card card-blue cma_dependent_band">
+					<div class="card-head">
+							<header>
+								 @Resource.bugdetails
+							</header>
+							 <header class="auditheader bugdetailsauditheader" >
+								<a href="#" style="margin: 20px !important;font-size: 22px;" class="bugdetailsauditheaderlink"><i class="fa fa-history" aria-hidden="true"></i></a>
+							</header>
+						</div>
+					<div class="card-body fluent-card-body commonContainer">
+						 <div class="col-12">
+							<div class="table-responsive-lg">
+							<table id="bugdetailsContainer" class="table table-bordered mb-0 bugdetailsContainer">
+							<thead id="bugdetailsContainerHead">
+								<th>Bug</th>
+<th>Issue Title</th>
+<th>Module</th>
+<th>Issue Description</th>
+<th>Issue Screenshort</th>
+<th>Issue Type</th>
+<th>Reported By</th>
+<th>Is Triagged</th>
+<th>Review Status</th>
+
+
+							</thead>
+							
+							<tbody id="bugdetailsContainerBody"> 
+							</tbody>
+							
+							</table>
+							</div>
+								</div>
+						</div>
+					  </div>
+				  </div><!--Dependent Bug Details Containder Block-->
+			 
+			
+
+			 <div class="col-sm-12 col-xs-12 mt-3 dependentContainerBodyParent supportdetailsContainerBodyParent hide"><!--Dependent Support Details Containder Block-->
+					<div class="card card card-blue cma_dependent_band">
+					<div class="card-head">
+							<header>
+								 @Resource.supportdetails
+							</header>
+							 <header class="auditheader supportdetailsauditheader" >
+								<a href="#" style="margin: 20px !important;font-size: 22px;" class="supportdetailsauditheaderlink"><i class="fa fa-history" aria-hidden="true"></i></a>
+							</header>
+						</div>
+					<div class="card-body fluent-card-body commonContainer">
+						 <div class="col-12">
+							<div class="table-responsive-lg">
+							<table id="supportdetailsContainer" class="table table-bordered mb-0 supportdetailsContainer">
+							<thead id="supportdetailsContainerHead">
+								<th>Support</th>
+<th>Support Title</th>
+<th>Project</th>
+<th>Support Description</th>
+<th>Attachements</th>
+<th>Severity </th>
+<th>Raised Date</th>
+
+
+							</thead>
+							
+							<tbody id="supportdetailsContainerBody"> 
+							</tbody>
+							
+							</table>
+							</div>
+								</div>
+						</div>
+					  </div>
+				  </div><!--Dependent Support Details Containder Block-->
+			 
+			
+<div class="col-sm-3 col-xs-12 p-2 checklistcount_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="checklistcount">@Resource.task_checklistcount</label><br>
+										<span class="auto_cls_checklistcount"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+			 <div class="col-sm-12 col-xs-12 mt-3 dependentContainerBodyParent checklistContainerBodyParent hide"><!--Dependent Check List Containder Block-->
+					<div class="card card card-blue cma_dependent_band">
+					<div class="card-head">
+							<header>
+								 @Resource.checklist
+							</header>
+							 <header class="auditheader checklistauditheader" >
+								<a href="#" style="margin: 20px !important;font-size: 22px;" class="checklistauditheaderlink"><i class="fa fa-history" aria-hidden="true"></i></a>
+							</header>
+						</div>
+					<div class="card-body fluent-card-body commonContainer">
+						 <div class="col-12">
+							<div class="table-responsive-lg">
+							<table id="checklistContainer" class="table table-bordered mb-0 checklistContainer">
+							<thead id="checklistContainerHead">
+								<th>Check List Status</th>
+<th>Check List Item</th>
+<th>Assigned To</th>
+
+
+							</thead>
+							
+							<tbody id="checklistContainerBody"> 
+							</tbody>
+							
+							</table>
+							</div>
+								</div>
+						</div>
+					  </div>
+				  </div><!--Dependent Check List Containder Block-->
+			 
+			
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 TaskStatusDetails_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.taskstatusdetails</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 taskstatus_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="taskstatus">@Resource.task_taskstatus</label><br>
+										<span class="auto_cls_taskstatus"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 Relationship_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.relationship</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 linkedtask_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="linkedtask">@Resource.task_linkedtask</label><br>
+										<span class="auto_cls_linkedtask"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 TaskDependency_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.taskdependency</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 dependenttask_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="dependenttask">@Resource.task_dependenttask</label><br>
+										<span class="auto_cls_dependenttask"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 dependencytype_craftmyapp_viewcontainer">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="dependencytype">@Resource.task_dependencytype</label><br>
+										<span class="auto_cls_dependencytype"></span>
+										<i class="form-group__bar" ></i>
+									</div>
+								</div>
+							</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+
+											 
+											 
+							</div>
+						 </div>
+						 <div id="comparisonContainer"></div>
+						 <div class="row">
+								<div class="col-sm-12 col-xs-12">
+								 
+								 <button type="button" onclick="window.location.href = document.referrer" class="btn btn-secondary cma_cancel_button cma_back_button waves-effect">@Resource.back</button>            
+
+								</div>
+							</div>					
+  
+					</div>
+					
+					<link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
+					<script src="~/components/jquery-colorbox/jquery.colorbox.js"></script>
+					<link href="~/css/GallaryContent/style.css" rel="stylesheet" />
+					<link href="~/components/starrr/starrr.css" rel="stylesheet" />
+					 
+					 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+					<script type="text/javascript">
+					 function download() {
+							const element = document.getElementById('cma_printableArea');
+
+							const elementsToHide = document.querySelectorAll('.show-on-pdf');
+
+							// Hide the elements
+							elementsToHide.forEach(function (el) {
+							el.style.display = '';
+							});
+
+							html2pdf()
+							.from(element)
+							.save('Task.pdf')
+							.then(function () {
+							// Show the hidden elements after generating PDF
+							elementsToHide.forEach(function (el) {
+							el.style.display = 'none';
+							});
+							});
+					}
+
+					function fill_Task_view_data(){
+
+					   var  Taskid = getUrlVars()["Taskid"];
+											$("#viewDetails_Auto").show()
+											$(".auto_checker_action").hide()
+												$.ajax({
+												url: '@Url.Action("getById_allinfo_Task")',
+												dataType: 'json',
+												data:{Taskid: Taskid },
+												success: function(data) {
+
+												var obj=eval(data[0]);
+													for (var key in obj) {
+													
+															
+															$(".auto_cls_"+key).html(obj[key]|| '-');
+															
+															if(key=='attachment'){
+																			$('.auto_cls_attachment').empty()
+																			if(obj[key] !=null)  {            
+  
+																			var uploaded_attachment = obj[key].split('|');
+																			var iterate = 0;
+																			for (var i = 0; i < uploaded_attachment.length; i++) {
+
+
+																				if (uploaded_attachment[i] != "") {
+																							var filepath = "@Context.Session.GetString("TracklyAicloudpath")" + "/" + uploaded_attachment[i] + "@Context.Session.GetString("TracklyAiSAStoken")";
+																			 
+																					iterate = iterate + 1;
+																						 $('.auto_cls_attachment').append('<a href=' + filepath + ' class="attachment filedisplay"><i class="fa fa-file"></i></a>')
+																			
+																				}
+
+
+																			}
+
+ 
+																		  }
+
+
+																	}
+if(key=='automaton_Task_bugdetails'){
+																			$('#bugdetailsContainerBody').empty()
+																			if(obj[key]!=null && obj[key] !=""){
+																					var audit = '@Url.Action("audit")?id=' + Taskid +'&section=automaton_Task_bugdetails_history'
+																					 $(".bugdetailsauditheaderlink").attr('href',audit)
+
+																				var Actions=getAutho("Task","versionhistory")
+																				if(Actions == undefined){
+																				$("bugdetailsauditheaderlink").parent().hide()
+																				} 
+																   
+																			   $('.bugdetailsContainerBodyParent').removeClass('hide')      
+																			   $('#bugdetailsContainerBody').append(get_dependent_table(obj[key]))
+																			}else{
+																			   $('.bugdetailsContainerBodyParent').addClass('hide')
+																			}
+																	}
+if(key=='issuescreenshort'){
+																			$('.auto_cls_issuescreenshort').empty()
+																			if(obj[key] !=null)  {            
+  
+																			var uploaded_issuescreenshort = obj[key].split('|');
+																			var iterate = 0;
+																			for (var i = 0; i < uploaded_issuescreenshort.length; i++) {
+
+
+																				if (uploaded_issuescreenshort[i] != "") {
+																							var filepath = "@Context.Session.GetString("TracklyAicloudpath")" + "/" + uploaded_issuescreenshort[i] + "@Context.Session.GetString("TracklyAiSAStoken")";
+																			 
+																					iterate = iterate + 1;
+																						 $('.auto_cls_issuescreenshort').append('<a href=' + filepath + ' class="issuescreenshort filedisplay"><i class="fa fa-file"></i></a>')
+																			
+																				}
+
+
+																			}
+
+ 
+																		  }
+
+
+																	}
+if(key=='automaton_Task_supportdetails'){
+																			$('#supportdetailsContainerBody').empty()
+																			if(obj[key]!=null && obj[key] !=""){
+																					var audit = '@Url.Action("audit")?id=' + Taskid +'&section=automaton_Task_supportdetails_history'
+																					 $(".supportdetailsauditheaderlink").attr('href',audit)
+
+																				var Actions=getAutho("Task","versionhistory")
+																				if(Actions == undefined){
+																				$("supportdetailsauditheaderlink").parent().hide()
+																				} 
+																   
+																			   $('.supportdetailsContainerBodyParent').removeClass('hide')      
+																			   $('#supportdetailsContainerBody').append(get_dependent_table(obj[key]))
+																			}else{
+																			   $('.supportdetailsContainerBodyParent').addClass('hide')
+																			}
+																	}
+if(key=='attachement'){
+																			$('.auto_cls_attachement').empty()
+																			if(obj[key] !=null)  {            
+  
+																			var uploaded_attachement = obj[key].split('|');
+																			var iterate = 0;
+																			for (var i = 0; i < uploaded_attachement.length; i++) {
+
+
+																				if (uploaded_attachement[i] != "") {
+																							var filepath = "@Context.Session.GetString("TracklyAicloudpath")" + "/" + uploaded_attachement[i] + "@Context.Session.GetString("TracklyAiSAStoken")";
+																			 
+																					iterate = iterate + 1;
+																						 $('.auto_cls_attachement').append('<a href=' + filepath + ' class="attachement filedisplay"><i class="fa fa-file"></i></a>')
+																			
+																				}
+
+
+																			}
+
+ 
+																		  }
+
+
+																	}
+if(key=='automaton_Task_checklist'){
+																			$('#checklistContainerBody').empty()
+																			if(obj[key]!=null && obj[key] !=""){
+																					var audit = '@Url.Action("audit")?id=' + Taskid +'&section=automaton_Task_checklist_history'
+																					 $(".checklistauditheaderlink").attr('href',audit)
+
+																				var Actions=getAutho("Task","versionhistory")
+																				if(Actions == undefined){
+																				$("checklistauditheaderlink").parent().hide()
+																				} 
+																   
+																			   $('.checklistContainerBodyParent').removeClass('hide')      
+																			   $('#checklistContainerBody').append(get_dependent_table(obj[key]))
+																			}else{
+																			   $('.checklistContainerBodyParent').addClass('hide')
+																			}
+																	}
+
+
+															
+
+													}
+
+													
+												}
+
+												})
+
+				   }
+				   
+
+					$(document).ready(function () {
+
+
+					fill_Task_view_data()
+
+
+					/*var Actions=getAutho("Task","list")
+					if(Actions == undefined){
+					window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+					}*/
+
+
+
+
+					});
+					 
+					</script>
+
+					
+					<script type="text/javascript">
+						
+						$(document).ready(function () {
+							
+						});
+					</script>
+					
+					
+					

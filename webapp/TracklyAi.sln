@@ -1,0 +1,56 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Admin", "Admin/Admin.csproj", "{9F97D750-5EF9-4036-9E03-55E9623D2528}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TracklyAi.Models", "TracklyAi.Models/TracklyAi.Models.csproj", "{7FC964B0-94C2-4F19-A33A-8419C4FE856C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TracklyAi.DAL", "TracklyAi.DAL/TracklyAi.DAL.csproj", "{4DF8ADD1-903A-4EBE-9E72-0AE32F5497F0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TracklyAiWebApi", "TracklyAiWebApi/TracklyAiWebApi.csproj", "{85AD6439-FDE4-4529-AB83-79488219886E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Storage.Azure", "Storage.Azure/Storage.Azure.csproj", "{2203D476-C255-4708-90FA-6E727B60FD59}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Storage.Interface", "Storage.Interface/Storage.Interface.csproj", "{9D455F9D-DD75-4931-96A8-798A99EF492B}"
+EndProject
+
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+
+        {9F97D750-5EF9-4036-9E03-55E9623D2528}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {9F97D750-5EF9-4036-9E03-55E9623D2528}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {9F97D750-5EF9-4036-9E03-55E9623D2528}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {9F97D750-5EF9-4036-9E03-55E9623D2528}.Release|Any CPU.Build.0 = Release|Any CPU
+        {7FC964B0-94C2-4F19-A33A-8419C4FE856C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {7FC964B0-94C2-4F19-A33A-8419C4FE856C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {7FC964B0-94C2-4F19-A33A-8419C4FE856C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {7FC964B0-94C2-4F19-A33A-8419C4FE856C}.Release|Any CPU.Build.0 = Release|Any CPU
+        {4DF8ADD1-903A-4EBE-9E72-0AE32F5497F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {4DF8ADD1-903A-4EBE-9E72-0AE32F5497F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {4DF8ADD1-903A-4EBE-9E72-0AE32F5497F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {4DF8ADD1-903A-4EBE-9E72-0AE32F5497F0}.Release|Any CPU.Build.0 = Release|Any CPU
+        {85AD6439-FDE4-4529-AB83-79488219886E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {85AD6439-FDE4-4529-AB83-79488219886E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {85AD6439-FDE4-4529-AB83-79488219886E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {85AD6439-FDE4-4529-AB83-79488219886E}.Release|Any CPU.Build.0 = Release|Any CPU
+        {2203D476-C255-4708-90FA-6E727B60FD59}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {2203D476-C255-4708-90FA-6E727B60FD59}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {2203D476-C255-4708-90FA-6E727B60FD59}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {2203D476-C255-4708-90FA-6E727B60FD59}.Release|Any CPU.Build.0 = Release|Any CPU
+        {9D455F9D-DD75-4931-96A8-798A99EF492B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {9D455F9D-DD75-4931-96A8-798A99EF492B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {9D455F9D-DD75-4931-96A8-798A99EF492B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {9D455F9D-DD75-4931-96A8-798A99EF492B}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(SolutionProperties) = preSolution
+        HideSolutionNode = FALSE
+    EndGlobalSection
+    GlobalSection(ExtensibilityGlobals) = postSolution
+        SolutionGuid = {9E6D8B29-FDC7-4B1D-B232-7EFD47A7E8B8}
+    EndGlobalSection
+EndGlobal

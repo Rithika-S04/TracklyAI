@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:23
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:28
 			public class RequirementModel
 			{
 
@@ -16,15 +16,13 @@ public String viewertenantids { get; set; }
 public Guid project	{ get; set; }
 
 [xssFilter]
-public string? parent{ get; set; }
-
-public Guid? requirementtype	{ get; set; }
-
-[xssFilter]
 public string requirementno{ get; set; }
 
 [xssFilter]
 public string requirementtitle{ get; set; }
+
+[xssFilter]
+public string? requirementtype{ get; set; }
 
 [xssFilter]
 public string requirementdescription{ get; set; }
@@ -32,7 +30,11 @@ public string requirementdescription{ get; set; }
 [xssFilter]
 public string? detailedspecification{ get; set; }
 
-public Guid? sourcetype	{ get; set; }
+[xssFilter]
+public string? linkedrequirement{ get; set; }
+
+[xssFilter]
+public string? sourcetype{ get; set; }
 
 [xssFilter]
 public string sourcedetail{ get; set; }
@@ -115,8 +117,6 @@ public bool isdeleted	{ get; set; }
                                         {RuleFor(m => m.project)
 .NotEmpty().WithMessage("Project is required")
 ;
-
-
 RuleFor(m => m.requirementno)
 .MaximumLength(256).WithMessage("The allowed length of Requirement No is 256 characters or fewer")
 ;
@@ -124,10 +124,12 @@ RuleFor(m => m.requirementtitle)
 .NotEmpty().WithMessage("Requirement Title is required")
 .MaximumLength(128).WithMessage("The allowed length of Requirement Title is 128 characters or fewer")
 ;
+
 RuleFor(m => m.requirementdescription)
 .NotEmpty().WithMessage("Requirement Description is required")
 .MaximumLength(1024).WithMessage("The allowed length of Requirement Description is 1024 characters or fewer")
 ;
+
 
 
 RuleFor(m => m.sourcedetail)
@@ -181,8 +183,6 @@ When(model => model.craftmyapp_actionmethodname == "Update_Requirement", () =>
                                         {RuleFor(m => m.project)
 .NotEmpty().WithMessage("Project is required")
 ;
-
-
 RuleFor(m => m.requirementno)
 .MaximumLength(256).WithMessage("The allowed length of Requirement No is 256 characters or fewer")
 ;
@@ -190,10 +190,12 @@ RuleFor(m => m.requirementtitle)
 .NotEmpty().WithMessage("Requirement Title is required")
 .MaximumLength(128).WithMessage("The allowed length of Requirement Title is 128 characters or fewer")
 ;
+
 RuleFor(m => m.requirementdescription)
 .NotEmpty().WithMessage("Requirement Description is required")
 .MaximumLength(1024).WithMessage("The allowed length of Requirement Description is 1024 characters or fewer")
 ;
+
 
 
 RuleFor(m => m.sourcedetail)

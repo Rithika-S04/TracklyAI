@@ -9,8 +9,6 @@
 ,"Bugid" uuid
 ,issueno Varchar
 ,project Varchar
-,modules Varchar
-,modulename Varchar
 ,issuetitle Varchar
 ,issuedescription text
 ,issuescreenshort Varchar
@@ -38,7 +36,7 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:09*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:35*/
 			  		 
               RETURN QUERY
 			  SELECT  
@@ -47,13 +45,11 @@
 ,Bug.Bugid
 ,Bug.issueno
 ,CAST(_Project.projectname AS VARCHAR) as project
-,CAST(__Modules.project AS VARCHAR) as modules
-,Bug.modulename
 ,Bug.issuetitle
 ,Bug.issuedescription
 ,Bug.issuescreenshort
 ,Bug.issuetype
-,CAST(___users.username||' '||___users.userrole AS VARCHAR) as reportedby
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as reportedby
 ,CAST(COALESCE(to_char(Bug.reporteddate,'dd/MM/yyyy'),'') AS Varchar) as reporteddate
 ,Bug.istriagged
 ,Bug.reviewstatus
@@ -125,8 +121,7 @@ INNER JOIN users ON users.usersid=Bug_applicationdetails_history.action_by
 			  FROM  Bug 
  LEFT OUTER JOIN tenant ON Bug.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Bug.project=_Project.Projectid
-LEFT OUTER JOIN Modules __Modules ON Bug.modules=__Modules.Modulesid
-LEFT OUTER JOIN users ___users ON Bug.reportedby=___users.usersid
+LEFT OUTER JOIN users __users ON Bug.reportedby=__users.usersid
 
 			  WHERE CAST(Bug.Bugid AS Varchar)=pvar_Bugid ;
 			  

@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:24
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:28
 			    public class RequirementDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -71,7 +71,7 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Requirement\"(@pvar_requirementid,@pvar_tenantid,@pvar_project,@pvar_parent,@pvar_requirementtype,@pvar_requirementno,@pvar_requirementtitle,@pvar_requirementdescription,@pvar_detailedspecification,@pvar_sourcetype,@pvar_sourcedetail,@pvar_submittedby,@pvar_submitteddate,@pvar_prioritylevel,@pvar_businessvalue,@pvar_businessimpact,@pvar_status,@pvar_scopein,@pvar_complexity,@pvar_estimatedefforthour,@pvar_stakeholder,@pvar_primarystakeholder,@pvar_businessowner,@pvar_technicalowner,@pvar_rishlevel,@pvar_riskdescription,@pvar_constraintsin,@pvar_assumptions,@pvar_attachment,@pvar_referenceslink,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Requirement\"(@pvar_requirementid,@pvar_tenantid,@pvar_project,@pvar_requirementno,@pvar_requirementtitle,@pvar_requirementtype,@pvar_requirementdescription,@pvar_detailedspecification,@pvar_linkedrequirement,@pvar_sourcetype,@pvar_sourcedetail,@pvar_submittedby,@pvar_submitteddate,@pvar_prioritylevel,@pvar_businessvalue,@pvar_businessimpact,@pvar_status,@pvar_scopein,@pvar_complexity,@pvar_estimatedefforthour,@pvar_stakeholder,@pvar_primarystakeholder,@pvar_businessowner,@pvar_technicalowner,@pvar_rishlevel,@pvar_riskdescription,@pvar_constraintsin,@pvar_assumptions,@pvar_attachment,@pvar_referenceslink,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
@@ -80,19 +80,19 @@ dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)mode
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_parent",NpgsqlDbType.Varchar,(object)model.parent??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_requirementtype",NpgsqlDbType.Uuid,(object)model.requirementtype??DBNull.Value);
-
 dbCommand.Parameters.AddWithValue("pvar_requirementno",NpgsqlDbType.Varchar,(object)model.requirementno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_requirementtitle",NpgsqlDbType.Varchar,(object)model.requirementtitle??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_requirementtype",NpgsqlDbType.Varchar,(object)model.requirementtype??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_requirementdescription",NpgsqlDbType.Varchar,(object)model.requirementdescription??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_detailedspecification",NpgsqlDbType.Varchar,(object)model.detailedspecification??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_sourcetype",NpgsqlDbType.Uuid,(object)model.sourcetype??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_linkedrequirement",NpgsqlDbType.Varchar,(object)model.linkedrequirement??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_sourcetype",NpgsqlDbType.Varchar,(object)model.sourcetype??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_sourcedetail",NpgsqlDbType.Varchar,(object)model.sourcedetail??DBNull.Value);
 
@@ -212,7 +212,7 @@ public virtual RequirementModel getById_Requirement(string Requirementid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Requirement\"(@pvar_requirementid,@pvar_tenantid,@pvar_project,@pvar_parent,@pvar_requirementtype,@pvar_requirementno,@pvar_requirementtitle,@pvar_requirementdescription,@pvar_detailedspecification,@pvar_sourcetype,@pvar_sourcedetail,@pvar_submittedby,@pvar_submitteddate,@pvar_prioritylevel,@pvar_businessvalue,@pvar_businessimpact,@pvar_status,@pvar_scopein,@pvar_complexity,@pvar_estimatedefforthour,@pvar_stakeholder,@pvar_primarystakeholder,@pvar_businessowner,@pvar_technicalowner,@pvar_rishlevel,@pvar_riskdescription,@pvar_constraintsin,@pvar_assumptions,@pvar_attachment,@pvar_referenceslink,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Requirement\"(@pvar_requirementid,@pvar_tenantid,@pvar_project,@pvar_requirementno,@pvar_requirementtitle,@pvar_requirementtype,@pvar_requirementdescription,@pvar_detailedspecification,@pvar_linkedrequirement,@pvar_sourcetype,@pvar_sourcedetail,@pvar_submittedby,@pvar_submitteddate,@pvar_prioritylevel,@pvar_businessvalue,@pvar_businessimpact,@pvar_status,@pvar_scopein,@pvar_complexity,@pvar_estimatedefforthour,@pvar_stakeholder,@pvar_primarystakeholder,@pvar_businessowner,@pvar_technicalowner,@pvar_rishlevel,@pvar_riskdescription,@pvar_constraintsin,@pvar_assumptions,@pvar_attachment,@pvar_referenceslink,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
 															dbCommand.Parameters.AddWithValue("pvar_requirementid",NpgsqlDbType.Uuid,(object)model.Requirementid??DBNull.Value);
@@ -220,19 +220,19 @@ dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)mode
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_parent",NpgsqlDbType.Varchar,(object)model.parent??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_requirementtype",NpgsqlDbType.Uuid,(object)model.requirementtype??DBNull.Value);
-
 dbCommand.Parameters.AddWithValue("pvar_requirementno",NpgsqlDbType.Varchar,(object)model.requirementno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_requirementtitle",NpgsqlDbType.Varchar,(object)model.requirementtitle??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_requirementtype",NpgsqlDbType.Varchar,(object)model.requirementtype??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_requirementdescription",NpgsqlDbType.Varchar,(object)model.requirementdescription??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_detailedspecification",NpgsqlDbType.Varchar,(object)model.detailedspecification??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_sourcetype",NpgsqlDbType.Uuid,(object)model.sourcetype??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_linkedrequirement",NpgsqlDbType.Varchar,(object)model.linkedrequirement??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_sourcetype",NpgsqlDbType.Varchar,(object)model.sourcetype??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_sourcedetail",NpgsqlDbType.Varchar,(object)model.sourcedetail??DBNull.Value);
 
@@ -499,7 +499,7 @@ public virtual System.Data.DataTable lookup_Requirement_project(String tenantid,
 									        }
 									        return dataTable;
 							        }
-public virtual System.Data.DataTable lookup_Requirement_parent(String tenantid,string searchterm="", int? pagesize=1000, int? pagenumber=0)
+public virtual System.Data.DataTable lookup_Requirement_linkedrequirement(String tenantid,string searchterm="", int? pagesize=1000, int? pagenumber=0)
 							        {
                                             DataSet dataSet = new DataSet();
 									        DataTable dataTable=new DataTable();
@@ -508,7 +508,7 @@ public virtual System.Data.DataTable lookup_Requirement_parent(String tenantid,s
                                         		        using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					                                    {
 						                                    npsql.Open();
-						                                    using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_Requirement_parent\"(@pvar_tenantid,@pvar_searchterm,@pvar_pagesize,@pvar_pagenumber)", npsql))
+						                                    using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_Requirement_linkedrequirement\"(@pvar_tenantid,@pvar_searchterm,@pvar_pagesize,@pvar_pagenumber)", npsql))
 						                                    {
                                             
                                                                 dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);  

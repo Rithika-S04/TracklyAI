@@ -6,13 +6,13 @@
 			  )
 			  RETURNS TABLE(
                 project uuid
-,parent Varchar
-,requirementtype uuid
 ,requirementno Varchar
 ,requirementtitle Varchar
+,requirementtype Varchar
 ,requirementdescription text
 ,detailedspecification text
-,sourcetype uuid
+,linkedrequirement Varchar
+,sourcetype Varchar
 ,sourcedetail Varchar
 ,submittedby uuid
 ,submitteddate Timestamp(3)
@@ -43,17 +43,17 @@
             )
             AS $BODY$
             BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:23*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:27*/
                
               RETURN QUERY
 			  SELECT 
 				 Requirement.project
-,Requirement.parent
-,Requirement.requirementtype
 ,Requirement.requirementno
 ,Requirement.requirementtitle
+,Requirement.requirementtype
 ,Requirement.requirementdescription
 ,Requirement.detailedspecification
+,Requirement.linkedrequirement
 ,Requirement.sourcetype
 ,Requirement.sourcedetail
 ,Requirement.submittedby

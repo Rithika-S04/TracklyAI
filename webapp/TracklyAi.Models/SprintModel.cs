@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:17
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:53:47
 			public class SprintModel
 			{
 
@@ -14,6 +14,9 @@ public System.Guid ?tenantid { get; set; }
 public String viewertenantids { get; set; }
 
 public Guid? project	{ get; set; }
+
+[xssFilter]
+public string sprintno{ get; set; }
 
 [xssFilter]
 public string sprintname{ get; set; }
@@ -37,6 +40,15 @@ public string? teammember{ get; set; }
 public string? retrospectivenote{ get; set; }
 
 [DataType(DataType.Date)][ModelBinder(BinderType = typeof(DateTimeModelBinder))][DisplayFormat(DataFormatString="{0:dd/MM/yyyy}", ApplyFormatInEditMode=true)]public DateTime? sprintreviewdate	{ get; set; }
+
+[xssFilter]
+public string? epic{ get; set; }
+
+[xssFilter]
+public string? story{ get; set; }
+
+[xssFilter]
+public string? task{ get; set; }
 public System.Guid ?createduser	{ get; set; }
 [DataType(DataType.Date)]
 [ModelBinder(BinderType = typeof(DateTimeModelBinder))]
@@ -66,6 +78,9 @@ public bool isdeleted	{ get; set; }
 						 When(model => model.craftmyapp_actionmethodname == "Add_Sprint", () =>
                                     {
                                         {
+RuleFor(m => m.sprintno)
+.MaximumLength(256).WithMessage("The allowed length of Sprint No is 256 characters or fewer")
+;
 RuleFor(m => m.sprintname)
 .NotEmpty().WithMessage("Sprint Name is required")
 .MaximumLength(128).WithMessage("The allowed length of Sprint Name is 128 characters or fewer")
@@ -95,12 +110,18 @@ RuleFor(m => m.sprintreviewdate)
 
 
 ;
+
+
+
 }
 
                                     });
 When(model => model.craftmyapp_actionmethodname == "Update_Sprint", () =>
                                     {
                                         {
+RuleFor(m => m.sprintno)
+.MaximumLength(256).WithMessage("The allowed length of Sprint No is 256 characters or fewer")
+;
 RuleFor(m => m.sprintname)
 .NotEmpty().WithMessage("Sprint Name is required")
 .MaximumLength(128).WithMessage("The allowed length of Sprint Name is 128 characters or fewer")
@@ -130,6 +151,9 @@ RuleFor(m => m.sprintreviewdate)
 
 
 ;
+
+
+
 }
 
                                     });

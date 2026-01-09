@@ -4,6 +4,8 @@
 				  pvar_Projectid uuid
 ,pvar_tenantid uuid
 ,
+pvar_projectno Varchar(256)
+,
 pvar_projectname Varchar(128)
 ,
 pvar_projectdescription text
@@ -32,10 +34,10 @@ pvar_projectstatus  Varchar(1024)
 			  )
 			  RETURNS Varchar(4000) 
               AS $BODY$  
-              DECLARE lv_viewactionroles Varchar(128);
+              DECLARE lv_viewactionroles Varchar(128);lvar_curday_projectno Varchar(10);lvar_val_projectno int;
               BEGIN
 
-				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:19*/
+				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07*/
 		
 
 			  
@@ -44,9 +46,22 @@ pvar_projectstatus  Varchar(1024)
                                                                                     end if;	
                                                                                     
 			  
+select cast(to_char(NOW(),'yyyy') as Varchar(4)) || RIGHT('00' ||cast(to_char(NOW(),'MM') as Varchar(2)),2) 
+                                        || RIGHT('00' ||cast(to_char(NOW(),'dd') as Varchar(2)),2) INTO lvar_curday_projectno;
+                                        select COALESCE(max(RIGHT(Project.projectno,5)),'0') INTO lvar_val_projectno from
+                                        Project where substring(Project.projectno,1,8) = lvar_curday_projectno and (Project.projectno) NOT LIKE '%/%';
+                                        lvar_val_projectno:=lvar_val_projectno + 1;
+                                        pvar_projectno:= (lvar_curday_projectno||'-'|| cast(to_char(lvar_val_projectno,'fm00000') as Varchar(5)));
+
 			  IF "Check_Authorization"(pvar_createduser, 'Project', 'create') THEN
 			  pvar_returnMessage:='';
-			  
+			  IF EXISTS (SELECT * from Project where upper(Project.projectno::varchar) = upper(pvar_projectno::varchar) and Project.tenantid=pvar_tenantid)
+																THEN
+
+																pvar_returnMessage := pvar_returnMessage||'Project No Already Exists.';
+
+																END IF;
+
               IF(pvar_healthstatus is not null AND pvar_healthstatus!='0' AND LENGTH(pvar_healthstatus)>0)
                                                             THEN                        
                                                                  if(CAST((SELECT Count(T1.T1) 
@@ -82,7 +97,8 @@ IF(pvar_projectstatus is not null AND pvar_projectstatus!='0' AND LENGTH(pvar_pr
 			  
 
 			  INSERT INTO Project(
-				 projectname
+				 projectno
+,projectname
 ,projectdescription
 ,projectowner
 ,projecttype
@@ -100,7 +116,8 @@ IF(pvar_projectstatus is not null AND pvar_projectstatus!='0' AND LENGTH(pvar_pr
                 
 			  )
 			  VALUES (
- 				 pvar_projectname
+ 				 pvar_projectno
+,pvar_projectname
 ,pvar_projectdescription
 ,pvar_projectowner
 ,pvar_projecttype

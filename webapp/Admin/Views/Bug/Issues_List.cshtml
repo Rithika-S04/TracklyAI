@@ -1,5 +1,5 @@
 
-					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:16 -->
+					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:42 -->
 					@using Microsoft.AspNetCore.Http
 					@inject IHttpContextAccessor HttpContextAccessor
 					@using Microsoft.Extensions.Configuration
@@ -74,8 +74,6 @@
 					
 					<th>@Resource.bug_issueno</th>
 <th>@Resource.bug_project</th>
-<th>@Resource.bug_modules</th>
-<th>@Resource.bug_modulename</th>
 <th>@Resource.bug_issuetitle</th>
 <th>@Resource.bug_issuedescription</th>
 <th>@Resource.bug_issuescreenshort</th>
@@ -240,68 +238,60 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_modules
+																<label> @Resource.bug_issuetitle
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_modulename
+																<label> @Resource.bug_issuedescription
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuetitle
+																<label> @Resource.bug_issuescreenshort
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuedescription
+																<label> @Resource.bug_issuetype
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuescreenshort
+																<label> @Resource.bug_reportedby
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuetype
+																<label> @Resource.bug_reporteddate
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_reportedby
+																<label> @Resource.bug_istriagged
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_reporteddate
+																<label> @Resource.bug_reviewstatus
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_istriagged
+																<label> @Resource.bug_revieweddate
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_reviewstatus
+																<label> @Resource.bug_testerstatus
  <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_revieweddate
+																<label> @Resource.bug_testercomment
  <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_testerstatus
+																<label> @Resource.bug_results
  <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_testercomment
+																<label> @Resource.bug_testingcloseddate
  <input type="checkbox" class="colvis_switch" data-column="14" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_results
- <input type="checkbox" class="colvis_switch" data-column="15" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.bug_testingcloseddate
- <input type="checkbox" class="colvis_switch" data-column="16" checked /></label>
-															  </li>
-<li>
 																<label> @Resource.applicationdetails
- <input type="checkbox" class="colvis_switch" data-column="17" checked /></label>
+ <input type="checkbox" class="colvis_switch" data-column="15" checked /></label>
 															  </li>
    
 									</ul>
@@ -359,68 +349,60 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_modules
+																<label> @Resource.bug_issuetitle
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_modulename
+																<label> @Resource.bug_issuedescription
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuetitle
+																<label> @Resource.bug_issuescreenshort
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuedescription
+																<label> @Resource.bug_issuetype
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuescreenshort
+																<label> @Resource.bug_reportedby
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_issuetype
+																<label> @Resource.bug_reporteddate
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_reportedby
+																<label> @Resource.bug_istriagged
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_reporteddate
+																<label> @Resource.bug_reviewstatus
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_istriagged
+																<label> @Resource.bug_revieweddate
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_reviewstatus
+																<label> @Resource.bug_testerstatus
  <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_revieweddate
+																<label> @Resource.bug_testercomment
  <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_testerstatus
+																<label> @Resource.bug_results
  <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_testercomment
+																<label> @Resource.bug_testingcloseddate
  <input type="checkbox" class="colvis_switch" data-column="14" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bug_results
- <input type="checkbox" class="colvis_switch" data-column="15" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.bug_testingcloseddate
- <input type="checkbox" class="colvis_switch" data-column="16" checked /></label>
-															  </li>
-<li>
 																<label> @Resource.applicationdetails
- <input type="checkbox" class="colvis_switch" data-column="17" checked /></label>
+ <input type="checkbox" class="colvis_switch" data-column="15" checked /></label>
 															  </li>
    
 									</ul>
@@ -473,25 +455,6 @@ return row['project_master']
 }
 }
 }},
-{data: 'modules_master',
-mRender: function (data, type, row) {
-var Actions_=getAutho('Modules','detail')
- if(row["modules_master"]==null) {
- return '-' 
-}else {
- 
-if(Actions_ !=  undefined)
-{
-var DETAIL_URL = "@Url.Action("Actions_.actionmethodname", "Modules")?Modulesid=" + row['modules']
-DETAIL_URL = DETAIL_URL.replace("Actions_.actionmethodname",Actions_.actionmethodname);
-return '<a  href="' + DETAIL_URL  + '">'+ row["modules_master"]+ '</a>' 
-}else {
- 
-return row['modules_master'] 
-}
-}
-}},
-{data: 'modulename'},
 {data: 'issuetitle'},
 {data: 'issuedescription'},
 {data: 'issuescreenshort',mRender: function (data, type, row) {if(row["issuescreenshort"]==null) {

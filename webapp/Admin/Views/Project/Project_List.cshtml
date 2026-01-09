@@ -1,5 +1,5 @@
 
-			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:25 -->
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:13 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -199,7 +199,8 @@ Info :  @TempData["message"]
 							<thead class="thead-default">
 							<tr>
 							 
-							<th>@Resource.project_projectname</th>
+							<th>@Resource.project_projectno</th>
+<th>@Resource.project_projectname</th>
 <th>@Resource.project_projectdescription</th>
 <th>@Resource.project_projectowner</th>
 <th>@Resource.project_projecttype</th>
@@ -354,48 +355,52 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
 									<i data-toggle="dropdown" class="material-icons">settings</i>
 									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
 									<li>
-																<label> @Resource.project_projectname
+																<label> @Resource.project_projectno
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectdescription
+																<label> @Resource.project_projectname
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectowner
+																<label> @Resource.project_projectdescription
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projecttype
+																<label> @Resource.project_projectowner
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectcategory
+																<label> @Resource.project_projecttype
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_startdate
+																<label> @Resource.project_projectcategory
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_estimatedenddate
+																<label> @Resource.project_startdate
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_actualenddate
+																<label> @Resource.project_estimatedenddate
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_deadline
+																<label> @Resource.project_actualenddate
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_healthstatus
+																<label> @Resource.project_deadline
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectstatus
+																<label> @Resource.project_healthstatus
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.project_projectstatus
+ <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
    
 									</ul>
@@ -445,48 +450,52 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
 									<i data-toggle="dropdown" class="material-icons">settings</i>
 									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
 									<li>
-																<label> @Resource.project_projectname
+																<label> @Resource.project_projectno
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectdescription
+																<label> @Resource.project_projectname
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectowner
+																<label> @Resource.project_projectdescription
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projecttype
+																<label> @Resource.project_projectowner
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectcategory
+																<label> @Resource.project_projecttype
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_startdate
+																<label> @Resource.project_projectcategory
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_estimatedenddate
+																<label> @Resource.project_startdate
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_actualenddate
+																<label> @Resource.project_estimatedenddate
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_deadline
+																<label> @Resource.project_actualenddate
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_healthstatus
+																<label> @Resource.project_deadline
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.project_projectstatus
+																<label> @Resource.project_healthstatus
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.project_projectstatus
+ <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
    
 									</ul>
@@ -520,7 +529,8 @@ if (!$(pagerContainerId).length) {
 	}
 	 ,columns: [
 		 
-		{data: 'projectname'},
+		{data: 'projectno'},
+{data: 'projectname'},
 {data: 'projectdescription'},
 {data: 'projectowner_master',
 mRender: function (data, type, row) {
@@ -860,6 +870,7 @@ else {
 											
 ProjectContainer = ProjectContainer +'</div>';
 ProjectContainer = ProjectContainer +'<div class="card-body"><div class="scroll">' +
+'<b>Project No : </b>' + (obj.projectno? obj.projectno:"-")  +'</br>' +
 '<b>Project Name : </b>' + (obj.projectname? obj.projectname:"-")  +'</br>' +
 '<b>Project Description : </b>' + (obj.projectdescription? obj.projectdescription:"-")  +'</br>' +
 '<b>Project Owner : </b>' + (obj.projectowner_master? obj.projectowner_master:"-")  +'</br>' +
@@ -876,7 +887,7 @@ ProjectContainer = ProjectContainer +'<div class="card-body"><div class="scroll"
 '</div>' +
  '</div>'
 $("#ProjectContainer").append(ProjectContainer)
-$("#header"+ obj.projectid).html((obj.projectname? obj.projectname:"-"));
+$("#header"+ obj.projectid).html((obj.projectno? obj.projectno:"-"));
 
 	});
 	},

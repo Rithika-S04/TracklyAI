@@ -13,8 +13,8 @@
 ,phase uuid
 ,milestone uuid
 ,requirement uuid
-,requirementdescription text
 ,linkedrequirement Varchar
+,epicno Varchar
 ,epicname Varchar
 ,epicdescription text
 ,epicpriority Varchar
@@ -35,7 +35,7 @@
                 declare lvar_tenantid varchar[];
                 declare lstr_usersid varchar;
                BEGIN
-              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:10*/
+              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
                
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -70,8 +70,8 @@
 ,Epic.phase
 ,Epic.milestone
 ,Epic.requirement
-,Epic.requirementdescription
 ,Epic.linkedrequirement
+,Epic.epicno
 ,Epic.epicname
 ,Epic.epicdescription
 ,Epic.epicpriority
@@ -90,7 +90,7 @@
                  
 			   AND Epic.isdeleted=false
 			  
-		        AND (((pvar_searchterm is null) or COALESCE(Epic.Epicid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Epic.requirementdescription,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Epic.epicname,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Epic.epicdescription,'') ilike pvar_searchterm)) 
+		        AND (((pvar_searchterm is null) or COALESCE(Epic.Epicid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Epic.epicno,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Epic.epicname,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Epic.epicdescription,'') ilike pvar_searchterm)) 
                 limit pvar_pagesize offset pvar_pagenumber * pvar_pagesize;
 			 
 

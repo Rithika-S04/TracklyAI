@@ -1,5 +1,5 @@
 
-			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:16 -->
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:39 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -91,8 +91,8 @@ Info :  @TempData["message"]
 <th>@Resource.epic_phase</th>
 <th>@Resource.epic_milestone</th>
 <th>@Resource.epic_requirement</th>
-<th>@Resource.epic_requirementdescription</th>
 <th>@Resource.epic_linkedrequirement</th>
+<th>@Resource.epic_epicno</th>
 <th>@Resource.epic_epicname</th>
 <th>@Resource.epic_epicdescription</th>
 <th>@Resource.epic_epicpriority</th>
@@ -253,11 +253,11 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.epic_requirementdescription
+																<label> @Resource.epic_linkedrequirement
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.epic_linkedrequirement
+																<label> @Resource.epic_epicno
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
@@ -352,11 +352,11 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.epic_requirementdescription
+																<label> @Resource.epic_linkedrequirement
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.epic_linkedrequirement
+																<label> @Resource.epic_epicno
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
@@ -491,8 +491,8 @@ return row['requirement_master']
 }
 }
 }},
-{data: 'requirementdescription'},
 {data: 'linkedrequirement'},
+{data: 'epicno'},
 {data: 'epicname'},
 {data: 'epicdescription'},
 {data: 'epicpriority'},
@@ -792,8 +792,8 @@ EpicContainer = EpicContainer +'<div class="card-body"><div class="scroll">' +
 '<b>Phase : </b>' + (obj.phase_master? obj.phase_master:"-")  +'</br>' +
 '<b>Milestone  : </b>' + (obj.milestone_master? obj.milestone_master:"-")  +'</br>' +
 '<b>Requirement : </b>' + (obj.requirement_master? obj.requirement_master:"-")  +'</br>' +
-'<b>Requirement Description : </b>' + (obj.requirementdescription? obj.requirementdescription:"-")  +'</br>' +
 '<b>Linked Requirement  : </b>' + (obj.linkedrequirement? obj.linkedrequirement:"-")  +'</br>' +
+'<b>Epic No : </b>' + (obj.epicno? obj.epicno:"-")  +'</br>' +
 '<b>Epic Name : </b>' + (obj.epicname? obj.epicname:"-")  +'</br>' +
 '<b>Epic Description : </b>' + (obj.epicdescription? obj.epicdescription:"-")  +'</br>' +
 '<b>Epic Priority : </b>' + (obj.epicpriority? obj.epicpriority:"-")  +'</br>' +

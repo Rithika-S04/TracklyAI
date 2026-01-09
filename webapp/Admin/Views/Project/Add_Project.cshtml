@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:23 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:12 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -72,7 +72,16 @@
 							</div>
 							<div class="card-body card-container-Padding-NoShadow">
 								<div class="row">
-										<div class="col-sm-3 col-xs-12 p-2 projectname_craftmyapp_container">
+										<div class="col-sm-3 col-xs-12 p-2 projectno_craftmyapp_container">
+									<div>
+										<div class="form-group form-group--float-above my-2" > 
+											<label for="projectno">@Resource.project_projectno</label>
+											@Html.TextBoxFor(m => m.projectno, new {@placeholder="Auto Number YYYYMMDD-99999" ,@maxlength="128", @readonly="readonly", @class = "form-control form-control-lg " })
+
+										</div>
+									</div>
+								</div>
+<div class="col-sm-3 col-xs-12 p-2 projectname_craftmyapp_container">
 						<div>
 							<div class="form-group" > 
 								<label for="projectname">@Resource.project_projectname</label>

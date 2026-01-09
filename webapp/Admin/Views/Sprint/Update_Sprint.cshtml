@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:22 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:53:52 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -98,7 +98,16 @@
 							</div>
 							<div class="card-body card-container-Padding-NoShadow">
 								<div class="row">
-										<div class="col-sm-3 col-xs-12 p-2 sprintname_craftmyapp_container">
+										<div class="col-sm-3 col-xs-12 p-2 sprintno_craftmyapp_container">
+									<div>
+										<div class="form-group form-group--float-above my-2" > 
+											<label for="sprintno">@Resource.sprint_sprintno</label>
+											@Html.TextBoxFor(m => m.sprintno, new {@placeholder="Auto Number YYYYMMDD-99999" ,@maxlength="128", @readonly="readonly", @class = "form-control form-control-lg " })
+
+										</div>
+									</div>
+								</div>
+<div class="col-sm-3 col-xs-12 p-2 sprintname_craftmyapp_container">
 						<div>
 							<div class="form-group" > 
 								<label for="sprintname">@Resource.sprint_sprintname <b class="iconRed">*</b></label>
@@ -200,6 +209,54 @@
 										<div id="sprintreviewdate-error" class="help-block" style="display: none" role="alert"></div>
 									</div>
 								</div>
+
+
+								</div>
+							</div>
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 SprintComponent_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.sprintcomponent</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 epic_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="epic">@Resource.sprint_epic</label>
+										<select name="epic" id="epic" multiple class="automaton_sumo_select "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.epic)
+									<div id="epic-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 story_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="story">@Resource.sprint_story</label>
+										<select name="story" id="story" multiple class="automaton_sumo_select "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.story)
+									<div id="story-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 task_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="task">@Resource.sprint_task</label>
+										<select name="task" id="task" multiple class="automaton_sumo_select "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.task)
+									<div id="task-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
 
 
 								</div>
@@ -449,6 +506,288 @@ $(ddltarget_teammember).trigger("change")
 								dropdown.html(options);
 								$("#teammember").SumoSelect({selectAll:true});
 								$("#teammember")[0].sumo.reload()
+
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+ allowEnterKey: false
+}) 
+}
+}
+})
+
+}
+</script>
+
+
+
+
+
+<script>
+var strepic;
+</script>
+	@if (Model != null)
+	{
+		if(Model.epic != null && Model.epic.ToString() != "")
+		{
+		<script>
+			 strepic="@Model.epic"
+		   
+			
+		</script>
+		}
+	}
+<script>
+function fill_epic() {
+
+$.ajax({
+url: '@Url.Action("get_all_Epic")',
+dataType: 'json',
+data:{"tenantid":"@Model.tenantid"},
+success: function(data) {
+		if (data.length > 0) {
+			data = data.filter(item => item.epicname !== null);
+			data.sort((a, b) =>
+			String(a.epicname).toLowerCase().localeCompare(String(b.epicname).toLowerCase()) 
+			);        
+		}    
+	
+	   var ddltarget_epic="#epic"
+		$(ddltarget_epic).empty();
+		$(ddltarget_epic).append("<option value=''>Choose</option>")
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				
+
+								   if(strepic== optionDataInner.epicname+ ' ' + optionDataInner.epicno)
+									 $(ddltarget_epic).append('<option selected value="' + optionDataInner.epicname+ ' ' + optionDataInner.epicno + '">' + optionDataInner.epicname+ ' ' + optionDataInner.epicno+ '</option>')
+									else
+									  $(ddltarget_epic).append('<option value="' + optionDataInner.epicname+ ' ' + optionDataInner.epicno + '">' + optionDataInner.epicname+ ' ' + optionDataInner.epicno+ '</option>')
+									   
+										
+							  
+$(ddltarget_epic).trigger("change")
+
+
+
+		});
+
+		$("#epic").select2()
+
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+ allowEnterKey: false
+}) 
+}
+}
+})
+
+}
+</script>
+
+
+
+
+
+<script>
+var strstory;
+</script>
+	@if (Model != null)
+	{
+		if(Model.story != null && Model.story.ToString() != "")
+		{
+		<script>
+			 strstory="@Model.story"
+		   
+			
+		</script>
+		}
+	}
+<script>
+function fill_story() {
+
+$.ajax({
+url: '@Url.Action("get_all_Story")',
+dataType: 'json',
+data:{"tenantid":"@Model.tenantid"},
+success: function(data) {
+		if (data.length > 0) {
+			data = data.filter(item => item.storyno !== null);
+			data.sort((a, b) =>
+			String(a.storyno).toLowerCase().localeCompare(String(b.storyno).toLowerCase()) 
+			);        
+		}    
+	
+	   var ddltarget_story="#story"
+		$(ddltarget_story).empty();
+		$(ddltarget_story).append("<option value=''>Choose</option>")
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				
+
+								   if(strstory== optionDataInner.storyno)
+									 $(ddltarget_story).append('<option selected value="' + optionDataInner.storyno + '">' + optionDataInner.storyno+ '</option>')
+									else
+									  $(ddltarget_story).append('<option value="' + optionDataInner.storyno + '">' + optionDataInner.storyno+ '</option>')
+									   
+										
+							  
+$(ddltarget_story).trigger("change")
+
+
+
+		});
+
+		$("#story").select2()
+
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+ allowEnterKey: false
+}) 
+}
+}
+})
+
+}
+</script>
+
+
+
+
+
+<script>
+var strtask;
+</script>
+	@if (Model != null)
+	{
+		if(Model.task != null && Model.task.ToString() != "")
+		{
+		<script>
+			 strtask="@Model.task"
+		   
+			
+		</script>
+		}
+	}
+<script>
+function fill_task() {
+
+$.ajax({
+url: '@Url.Action("get_all_Task")',
+dataType: 'json',
+data:{"tenantid":"@Model.tenantid"},
+success: function(data) {
+		if (data.length > 0) {
+			data = data.filter(item => item.taskname !== null);
+			data.sort((a, b) =>
+			String(a.taskname).toLowerCase().localeCompare(String(b.taskname).toLowerCase()) 
+			);        
+		}    
+	
+	   var ddltarget_task="#task"
+		$(ddltarget_task).empty();
+		$(ddltarget_task).append("<option value=''>Choose</option>")
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+				
+
+								   if(strtask== optionDataInner.taskname+ ' ' + optionDataInner.taskno)
+									 $(ddltarget_task).append('<option selected value="' + optionDataInner.taskname+ ' ' + optionDataInner.taskno + '">' + optionDataInner.taskname+ ' ' + optionDataInner.taskno+ '</option>')
+									else
+									  $(ddltarget_task).append('<option value="' + optionDataInner.taskname+ ' ' + optionDataInner.taskno + '">' + optionDataInner.taskname+ ' ' + optionDataInner.taskno+ '</option>')
+									   
+										
+							  
+$(ddltarget_task).trigger("change")
+
+
+
+		});
+
+		$("#task").select2()
 
 
 },
@@ -936,10 +1275,16 @@ function formatFileSize(bytes) {
 			<script>
 			$(document).ready(function () {
 				fill_teammember()
+fill_epic()
+fill_story()
+fill_task()
 
 				$("#tenantid").change(function(){
 						
 						fill_teammember()
+fill_epic()
+fill_story()
+fill_task()
 
 				})
 			
@@ -1003,7 +1348,7 @@ function formatFileSize(bytes) {
 								}
 								for (i = 0; i < data.length; i++) {
 									data[i].id =  data[i].Projectid;
-									data[i].name = data[i].projectname+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
 								}
 								return {
 									results: data,
@@ -1035,7 +1380,7 @@ function formatFileSize(bytes) {
 								success: function (data) {
 									 for (i = 0; i < data.length; i++) {
 										if (data[i].Projectid == strproject) {
-											var option = new Option(data[i].projectname+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus,data[i].Projectid, true, true);
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
 											ddltarget_project.append(option).trigger('update');
 
 											ddltarget_project.trigger({
@@ -1060,8 +1405,8 @@ function formatFileSize(bytes) {
 					if (item.text != "") {
 						var textValue = item.text;
 					}
-					else if (item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus) {
-						var textValue = item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
 					} 
 					
 					return textValue;
@@ -1071,7 +1416,7 @@ function formatFileSize(bytes) {
 						return item.text;
 					}
 
-					var textValue = item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus;
+					var textValue = item.projectname+ ' ' + item.projectno;
 					return textValue;
 
 				 }

@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:09
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:35
 			public class BugModel
 			{
 
@@ -17,11 +17,6 @@ public String viewertenantids { get; set; }
 public string issueno{ get; set; }
 
 public Guid? project	{ get; set; }
-
-public Guid? modules	{ get; set; }
-
-[xssFilter]
-public string? modulename{ get; set; }
 
 [xssFilter]
 public string? issuetitle{ get; set; }
@@ -94,8 +89,6 @@ public bool isdeleted	{ get; set; }
 
 
 
-
-
 RuleFor(m => m.reporteddate)
 
 
@@ -121,8 +114,6 @@ When(model => model.craftmyapp_actionmethodname == "Update_Issues", () =>
                                         {RuleFor(m => m.issueno)
 .MaximumLength(256).WithMessage("The allowed length of Issue No is 256 characters or fewer")
 ;
-
-
 
 
 

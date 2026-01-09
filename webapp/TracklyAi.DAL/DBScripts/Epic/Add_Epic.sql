@@ -12,9 +12,9 @@ pvar_milestone  uuid
 ,
 pvar_requirement  uuid
 ,
-pvar_requirementdescription text
-,
 pvar_linkedrequirement Varchar(256)
+,
+pvar_epicno Varchar(256)
 ,
 pvar_epicname Varchar(128)
 ,
@@ -36,10 +36,10 @@ pvar_epicduedate date
 			  )
 			  RETURNS Varchar(4000) 
               AS $BODY$  
-              DECLARE lv_viewactionroles Varchar(128);
+              DECLARE lv_viewactionroles Varchar(128);lvar_curday_epicno Varchar(10);lvar_val_epicno int;
               BEGIN
 
-				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:10*/
+				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
 		
 
 			  
@@ -48,9 +48,22 @@ pvar_epicduedate date
                                                                                     end if;	
                                                                                     
 			  
+select cast(to_char(NOW(),'yyyy') as Varchar(4)) || RIGHT('00' ||cast(to_char(NOW(),'MM') as Varchar(2)),2) 
+                                        || RIGHT('00' ||cast(to_char(NOW(),'dd') as Varchar(2)),2) INTO lvar_curday_epicno;
+                                        select COALESCE(max(RIGHT(Epic.epicno,5)),'0') INTO lvar_val_epicno from
+                                        Epic where substring(Epic.epicno,1,8) = lvar_curday_epicno and (Epic.epicno) NOT LIKE '%/%';
+                                        lvar_val_epicno:=lvar_val_epicno + 1;
+                                        pvar_epicno:= (lvar_curday_epicno||'-'|| cast(to_char(lvar_val_epicno,'fm00000') as Varchar(5)));
+
 			  IF "Check_Authorization"(pvar_createduser, 'Epic', 'create') THEN
 			  pvar_returnMessage:='';
-			  IF EXISTS (SELECT * from Epic where upper(Epic.epicname::varchar) = upper(pvar_epicname::varchar) and Epic.tenantid=pvar_tenantid)
+			  IF EXISTS (SELECT * from Epic where upper(Epic.epicno::varchar) = upper(pvar_epicno::varchar) and Epic.tenantid=pvar_tenantid)
+																THEN
+
+																pvar_returnMessage := pvar_returnMessage||'Epic No Already Exists.';
+
+																END IF;
+IF EXISTS (SELECT * from Epic where upper(Epic.epicname::varchar) = upper(pvar_epicname::varchar) and Epic.tenantid=pvar_tenantid)
 																THEN
 
 																pvar_returnMessage := pvar_returnMessage||'Epic Name Already Exists.';
@@ -108,8 +121,8 @@ IF(pvar_linkedrequirement is not null AND pvar_linkedrequirement!='0' AND LENGTH
 ,phase
 ,milestone
 ,requirement
-,requirementdescription
 ,linkedrequirement
+,epicno
 ,epicname
 ,epicdescription
 ,epicpriority
@@ -128,8 +141,8 @@ IF(pvar_linkedrequirement is not null AND pvar_linkedrequirement!='0' AND LENGTH
 ,pvar_phase
 ,pvar_milestone
 ,pvar_requirement
-,pvar_requirementdescription
 ,coalesce(pvar_linkedrequirement,'')
+,pvar_epicno
 ,pvar_epicname
 ,pvar_epicdescription
 ,pvar_epicpriority

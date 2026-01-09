@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:31 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:36 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -91,58 +91,6 @@
 				</div><!--form_group_div_block-->
 			 
  
-				<div class="col-sm-12 col-xs-12 mt-3 ParentRequirementid_craftmyapp_container"><!--form_group_div_block-->
-					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
-							<div class="card-head">
-								<header>@Resource.parentrequirementid</header>
-							</div>
-							<div class="card-body card-container-Padding-NoShadow">
-								<div class="row">
-										<div class="col-sm-3 col-xs-12 p-2 parent_craftmyapp_container">
-								<div>
-									<div class="form-group form-group--float-above my-3" > 
-										<label for="parent">@Resource.requirement_parent</label>
-										<select name="parent" id="parent" multiple class="automaton_sumo_select "></select>
-
-									</div>
-									@Html.ValidationMessageFor(model => model.parent)
-									<div id="parent-error" class="help-block" style="display: none" role="alert"></div>
-								</div>
-							</div>
-
-
-								</div>
-							</div>
-					</div>
-				</div><!--form_group_div_block-->
-			 
- 
-				<div class="col-sm-12 col-xs-12 mt-3 RequirementClassification_craftmyapp_container"><!--form_group_div_block-->
-					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
-							<div class="card-head">
-								<header>@Resource.requirementclassification</header>
-							</div>
-							<div class="card-body card-container-Padding-NoShadow">
-								<div class="row">
-										<div class="col-sm-3 col-xs-12 p-2 requirementtype_craftmyapp_container">
-								<div>
-									<div class="form-group form-group--float-above my-3" > 
-										<label for="requirementtype">@Resource.requirement_requirementtype</label>
-										<select name="requirementtype" id="requirementtype" class="form-control  "></select>
-
-									</div>
-									@Html.ValidationMessageFor(model => model.requirementtype)
-									<div id="requirementtype-error" class="help-block" style="display: none" role="alert"></div>
-								</div>
-							</div>
-
-
-								</div>
-							</div>
-					</div>
-				</div><!--form_group_div_block-->
-			 
- 
 				<div class="col-sm-12 col-xs-12 mt-3 RequirementInfo_craftmyapp_container"><!--form_group_div_block-->
 					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
 							<div class="card-head">
@@ -169,6 +117,17 @@
 							</div>
 						</div>
 					</div>
+<div class="col-sm-3 col-xs-12 p-2 requirementtype_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="requirementtype">@Resource.requirement_requirementtype</label>
+										<select name="requirementtype" id="requirementtype" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.requirementtype)
+									<div id="requirementtype-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
 <div class="col-sm-12 col-xs-12 p-2 requirementdescription_craftmyapp_container">
 								<div>
 									<div class="form-group form-group--float-above my-3" > 
@@ -191,6 +150,17 @@
 									</div>
 									@Html.ValidationMessageFor(model => model.detailedspecification)
 									<div id="detailedspecification-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-3 col-xs-12 p-2 linkedrequirement_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="linkedrequirement">@Resource.requirement_linkedrequirement</label>
+										<select name="linkedrequirement" id="linkedrequirement" multiple class="automaton_sumo_select "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.linkedrequirement)
+									<div id="linkedrequirement-error" class="help-block" style="display: none" role="alert"></div>
 								</div>
 							</div>
 
@@ -614,12 +584,36 @@
 				});
 				</script>
 			
-			<link href="~/components/sumoselect/sumoselect.css" rel="stylesheet" />
-<script src="~/components/sumoselect/jquery.sumoselect.js"></script>
+			<script>
+var strrequirementtype;
+</script>
+@if (Model != null)
+{
+if (Model.requirementtype != null && Model.requirementtype.ToString() != "")
+{
+<script>
+strrequirementtype = "@Model.requirementtype";
+</script>
+}
+}
 <link href="~/components/trumbowyg/dist/ui/trumbowyg.css" rel="stylesheet" />
 <script src="~/components/trumbowyg/dist/trumbowyg.js"></script>
 <script>$('#requirementdescription').trumbowyg();</script>
 <script>$('#detailedspecification').trumbowyg();</script>
+<link href="~/components/sumoselect/sumoselect.css" rel="stylesheet" />
+<script src="~/components/sumoselect/jquery.sumoselect.js"></script>
+<script>
+var strsourcetype;
+</script>
+@if (Model != null)
+{
+if (Model.sourcetype != null && Model.sourcetype.ToString() != "")
+{
+<script>
+strsourcetype = "@Model.sourcetype";
+</script>
+}
+}
 <link href="~/components/xdsoft_datetimepicker/jquery.datetimepicker.css" rel="stylesheet" />
 <script src="~/components/xdsoft_datetimepicker/php-date-formatter.min.js"></script>
 <script src="~/components/xdsoft_datetimepicker/jquery.datetimepicker.js"></script>
@@ -952,6 +946,46 @@ success: function(data) {
 		$.each(data, function(index, optionDataInner) {
 
 				
+											if(optionDataInner.fieldname=="requirementtype"){
+												var ddltarget_requirementtype = "#requirementtype"
+												$(ddltarget_requirementtype).empty();
+												$(ddltarget_requirementtype).append("<option value=''>Choose</option>")
+												var options_requirementtype = optionDataInner.fielddesc.split(',');
+												options_requirementtype.sort(function (a, b) {
+																		return a.localeCompare(b);
+													});
+												options_requirementtype.forEach(function(option_requirementtype){
+													if(strrequirementtype== option_requirementtype){
+													$(ddltarget_requirementtype).append('<option selected value="' + option_requirementtype + '">' + option_requirementtype+ '</option>')
+													 
+													}
+													else
+													$(ddltarget_requirementtype).append('<option  value="' + option_requirementtype + '">' + option_requirementtype+ '</option>')
+													  
+												})  
+ 
+											}
+
+											if(optionDataInner.fieldname=="sourcetype"){
+												var ddltarget_sourcetype = "#sourcetype"
+												$(ddltarget_sourcetype).empty();
+												$(ddltarget_sourcetype).append("<option value=''>Choose</option>")
+												var options_sourcetype = optionDataInner.fielddesc.split(',');
+												options_sourcetype.sort(function (a, b) {
+																		return a.localeCompare(b);
+													});
+												options_sourcetype.forEach(function(option_sourcetype){
+													if(strsourcetype== option_sourcetype){
+													$(ddltarget_sourcetype).append('<option selected value="' + option_sourcetype + '">' + option_sourcetype+ '</option>')
+													 
+													}
+													else
+													$(ddltarget_sourcetype).append('<option  value="' + option_sourcetype + '">' + option_sourcetype+ '</option>')
+													  
+												})  
+ 
+											}
+
 											if(optionDataInner.fieldname=="prioritylevel"){
 												var ddltarget_prioritylevel = "#prioritylevel"
 												$(ddltarget_prioritylevel).empty();
@@ -1116,21 +1150,21 @@ allowEnterKey: false
 
 
 <script>
-var strparent;
+var strlinkedrequirement;
 </script>
 	@if (Model != null)
 	{
-		if(Model.parent != null && Model.parent.ToString() != "")
+		if(Model.linkedrequirement != null && Model.linkedrequirement.ToString() != "")
 		{
 		<script>
-			 strparent="@Model.parent"
+			 strlinkedrequirement="@Model.linkedrequirement"
 		   
 			
 		</script>
 		}
 	}
 <script>
-function fill_parent() {
+function fill_linkedrequirement() {
 
 $.ajax({
 url: '@Url.Action("get_all_Requirement")',
@@ -1144,29 +1178,29 @@ success: function(data) {
 			);        
 		}    
 	
-	   var ddltarget_parent="#parent"
-		$(ddltarget_parent).empty();
-		$(ddltarget_parent).append("<option value=''>Choose</option>")
+	   var ddltarget_linkedrequirement="#linkedrequirement"
+		$(ddltarget_linkedrequirement).empty();
+		$(ddltarget_linkedrequirement).append("<option value=''>Choose</option>")
 		
 
 		$.each(data, function(index, optionDataInner) {
 
 				
 
-								   if(strparent== optionDataInner.requirementtitle)
-									 $(ddltarget_parent).append('<option selected value="' + optionDataInner.requirementtitle + '">' + optionDataInner.requirementtitle+ '</option>')
+								   if(strlinkedrequirement== optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno)
+									 $(ddltarget_linkedrequirement).append('<option selected value="' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno + '">' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno+ '</option>')
 									else
-									  $(ddltarget_parent).append('<option value="' + optionDataInner.requirementtitle + '">' + optionDataInner.requirementtitle+ '</option>')
+									  $(ddltarget_linkedrequirement).append('<option value="' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno + '">' + optionDataInner.requirementtitle+ ' ' + optionDataInner.requirementno+ '</option>')
 									   
 										
 							  
-$(ddltarget_parent).trigger("change")
+$(ddltarget_linkedrequirement).trigger("change")
 
 
 
 		});
 
-		$("#parent").select2()
+		$("#linkedrequirement").select2()
 
 
 },
@@ -1936,12 +1970,12 @@ function formatFileSize(bytes) {
 
 			<script>
 			$(document).ready(function () {
-				fill_parent()
+				fill_linkedrequirement()
 fill_stakeholder()
 
 				$("#tenantid").change(function(){
 						
-						fill_parent()
+						fill_linkedrequirement()
 fill_stakeholder()
 
 				})
@@ -2020,7 +2054,7 @@ $(".btn-add-referenceslink").hide()
 								}
 								for (i = 0; i < data.length; i++) {
 									data[i].id =  data[i].Projectid;
-									data[i].name = data[i].projectname+ ' ' + data[i].projectdescription+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
 								}
 								return {
 									results: data,
@@ -2052,7 +2086,7 @@ $(".btn-add-referenceslink").hide()
 								success: function (data) {
 									 for (i = 0; i < data.length; i++) {
 										if (data[i].Projectid == strproject) {
-											var option = new Option(data[i].projectname+ ' ' + data[i].projectdescription+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus,data[i].Projectid, true, true);
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
 											ddltarget_project.append(option).trigger('update');
 
 											ddltarget_project.trigger({
@@ -2077,8 +2111,8 @@ $(".btn-add-referenceslink").hide()
 					if (item.text != "") {
 						var textValue = item.text;
 					}
-					else if (item.projectname+ ' ' + item.projectdescription+ ' ' + item.projectowner+ ' ' + item.projectstatus) {
-						var textValue = item.projectname+ ' ' + item.projectdescription+ ' ' + item.projectowner+ ' ' + item.projectstatus
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
 					} 
 					
 					return textValue;
@@ -2088,7 +2122,7 @@ $(".btn-add-referenceslink").hide()
 						return item.text;
 					}
 
-					var textValue = item.projectname+ ' ' + item.projectdescription+ ' ' + item.projectowner+ ' ' + item.projectstatus;
+					var textValue = item.projectname+ ' ' + item.projectno;
 					return textValue;
 
 				 }
@@ -2110,27 +2144,27 @@ $(".btn-add-referenceslink").hide()
 						</script>
 
 					<script>
-					var strparent;
+					var strlinkedrequirement;
 					</script>
 						@if (Model != null)
 						{
-							if(Model.parent != null && Model.parent.ToString() != "")
+							if(Model.linkedrequirement != null && Model.linkedrequirement.ToString() != "")
 							{
 							<script>
-								 strparent="@Model.parent"
+								 strlinkedrequirement="@Model.linkedrequirement"
 							</script>
 							}
 						}
 					<script>
 					
 
-					function lookup_Requirement_parent(tenantid) {
+					function lookup_Requirement_linkedrequirement(tenantid) {
 
-					var ddltarget_parent = $('#parent');
-					ddltarget_parent.empty();;
-					ddltarget_parent.select2({
+					var ddltarget_linkedrequirement = $('#linkedrequirement');
+					ddltarget_linkedrequirement.empty();;
+					ddltarget_linkedrequirement.select2({
 						ajax: {
-							url: '@Url.Action("lookup_Requirement_parent")',
+							url: '@Url.Action("lookup_Requirement_linkedrequirement")',
 							dataType: 'json',
 							data: function (params) {
 
@@ -2153,8 +2187,8 @@ $(".btn-add-referenceslink").hide()
 									);
 								}
 								for (i = 0; i < data.length; i++) {
-									data[i].id =  data[i].requirementtitle;
-									data[i].name = data[i].requirementtitle;
+									data[i].id =  data[i].requirementtitle+ ' ' + data[i].requirementno;
+									data[i].name = data[i].requirementtitle+ ' ' + data[i].requirementno;
 								}
 								return {
 									results: data,
@@ -2166,8 +2200,8 @@ $(".btn-add-referenceslink").hide()
 						},
 						placeholder: 'Choose',
 						minimumResultsForSearch: typeaheadpagesize,
-						templateResult: formatSelectOption_lookup_Requirement_parent,
-						 templateSelection: formatSelectSelected_lookup_Requirement_parent
+						templateResult: formatSelectOption_lookup_Requirement_linkedrequirement,
+						 templateSelection: formatSelectSelected_lookup_Requirement_linkedrequirement
 
 					});
 
@@ -2180,33 +2214,33 @@ $(".btn-add-referenceslink").hide()
 
 								};
 								$.ajax({
-								url: '@Url.Action("lookup_Requirement_parent")',
+								url: '@Url.Action("lookup_Requirement_linkedrequirement")',
 								dataType: 'json',
 								data: sendFilterData,
 								success: function (data) {
 									  // Clear existing options
-								ddltarget_parent.empty();
-								ddltarget_parent.append('<option></option>'); // Append an empty option as placeholder
+								ddltarget_linkedrequirement.empty();
+								ddltarget_linkedrequirement.append('<option></option>'); // Append an empty option as placeholder
 
 								// Populate the dropdown with data
 								$.each(data, function (index, optionData) {
-									var option = new Option(optionData.requirementtitle, optionData.requirementtitle);
-									ddltarget_parent.append(option);
+									var option = new Option(optionData.requirementtitle+ ' ' + optionData.requirementno, optionData.requirementtitle+ ' ' + optionData.requirementno);
+									ddltarget_linkedrequirement.append(option);
 								});
 
-								// Check if strparent contains a comma
-								if (strparent) {
-									// Split the strparent into an array of values
-									var columnValues = strparent.split(',');
+								// Check if strlinkedrequirement contains a comma
+								if (strlinkedrequirement) {
+									// Split the strlinkedrequirement into an array of values
+									var columnValues = strlinkedrequirement.split(',');
 
 									// Iterate through the array of column values and select them
 									for (var j = 0; j < columnValues.length; j++) {
 										var trimmedValue = columnValues[j].trim();
-										ddltarget_parent.find("option[value='" + trimmedValue + "']").prop('selected', true);
+										ddltarget_linkedrequirement.find("option[value='" + trimmedValue + "']").prop('selected', true);
 									}
 
 									// Trigger the change event to update select2
-									ddltarget_parent.trigger('change');
+									ddltarget_linkedrequirement.trigger('change');
 								}
 								}
 							});
@@ -2214,7 +2248,7 @@ $(".btn-add-referenceslink").hide()
 
 				}
 
-				function formatSelectSelected_lookup_Requirement_parent(item) {
+				function formatSelectSelected_lookup_Requirement_linkedrequirement(item) {
 					 
 					if (!item) {
 						return 'Choose';
@@ -2222,18 +2256,18 @@ $(".btn-add-referenceslink").hide()
 					if (item.text != "") {
 						var textValue = item.text;
 					}
-					else if (item.requirementtitle) {
-						var textValue = item.requirementtitle
+					else if (item.requirementtitle+ ' ' + item.requirementno) {
+						var textValue = item.requirementtitle+ ' ' + item.requirementno
 					} 
 					
 					return textValue;
 				}
-				function formatSelectOption_lookup_Requirement_parent(item) {
+				function formatSelectOption_lookup_Requirement_linkedrequirement(item) {
 					if (item.loading) {
 						return item.text;
 					}
 
-					var textValue = item.requirementtitle;
+					var textValue = item.requirementtitle+ ' ' + item.requirementno;
 					return textValue;
 
 				 }
@@ -2244,7 +2278,7 @@ $(".btn-add-referenceslink").hide()
 <script>
 						$(document).ready(function(){
 						setTimeout(function () {
-									lookup_Requirement_parent(str_tenantid)
+									lookup_Requirement_linkedrequirement(str_tenantid)
 								}, 3000)
 							
 							
@@ -2259,7 +2293,7 @@ $(".btn-add-referenceslink").hide()
 						 
 						$("#tenantid").change(function(){
 								 lookup_Requirement_project($("#tenantid").val())
-lookup_Requirement_parent($("#tenantid").val())
+lookup_Requirement_linkedrequirement($("#tenantid").val())
 
 						})
 					

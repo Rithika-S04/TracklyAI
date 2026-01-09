@@ -159,12 +159,6 @@ public static string addmilestone {
                                 }
                             }
                             
-public static string addmodules {
-                                get {
-                                    return ResourceManager.GetString("addmodules", resourceCulture);
-                                }
-                            }
-                            
 public static string addphase {
                                 get {
                                     return ResourceManager.GetString("addphase", resourceCulture);
@@ -213,18 +207,6 @@ public static string addrequirement {
                                 }
                             }
                             
-public static string addrequirementsourcetype {
-                                get {
-                                    return ResourceManager.GetString("addrequirementsourcetype", resourceCulture);
-                                }
-                            }
-                            
-public static string addrequirementtype {
-                                get {
-                                    return ResourceManager.GetString("addrequirementtype", resourceCulture);
-                                }
-                            }
-                            
 public static string address {
                                 get {
                                     return ResourceManager.GetString("address", resourceCulture);
@@ -240,6 +222,12 @@ public static string addsprint {
 public static string addstateinfo {
                                 get {
                                     return ResourceManager.GetString("addstateinfo", resourceCulture);
+                                }
+                            }
+                            
+public static string addstory {
+                                get {
+                                    return ResourceManager.GetString("addstory", resourceCulture);
                                 }
                             }
                             
@@ -450,18 +438,6 @@ public static string bug_issuetype {
 public static string bug_istriagged {
                                 get {
                                     return ResourceManager.GetString("bug_istriagged", resourceCulture);
-                                }
-                            }
-                            
-public static string bug_modulename {
-                                get {
-                                    return ResourceManager.GetString("bug_modulename", resourceCulture);
-                                }
-                            }
-                            
-public static string bug_modules {
-                                get {
-                                    return ResourceManager.GetString("bug_modules", resourceCulture);
                                 }
                             }
                             
@@ -807,12 +783,6 @@ public static string customerfeedback {
                                 }
                             }
                             
-public static string customtasklist {
-                                get {
-                                    return ResourceManager.GetString("customtasklist", resourceCulture);
-                                }
-                            }
-                            
 public static string databasedetails {
                                 get {
                                     return ResourceManager.GetString("databasedetails", resourceCulture);
@@ -1029,12 +999,6 @@ public static string detailmilestone {
                                 }
                             }
                             
-public static string detailmodules {
-                                get {
-                                    return ResourceManager.GetString("detailmodules", resourceCulture);
-                                }
-                            }
-                            
 public static string detailphase {
                                 get {
                                     return ResourceManager.GetString("detailphase", resourceCulture);
@@ -1083,18 +1047,6 @@ public static string detailrequirement {
                                 }
                             }
                             
-public static string detailrequirementsourcetype {
-                                get {
-                                    return ResourceManager.GetString("detailrequirementsourcetype", resourceCulture);
-                                }
-                            }
-                            
-public static string detailrequirementtype {
-                                get {
-                                    return ResourceManager.GetString("detailrequirementtype", resourceCulture);
-                                }
-                            }
-                            
 public static string details {
                                 get {
                                     return ResourceManager.GetString("details", resourceCulture);
@@ -1110,6 +1062,12 @@ public static string detailsprint {
 public static string detailstateinfo {
                                 get {
                                     return ResourceManager.GetString("detailstateinfo", resourceCulture);
+                                }
+                            }
+                            
+public static string detailstory {
+                                get {
+                                    return ResourceManager.GetString("detailstory", resourceCulture);
                                 }
                             }
                             
@@ -1245,6 +1203,12 @@ public static string epic_epicname {
                                 }
                             }
                             
+public static string epic_epicno {
+                                get {
+                                    return ResourceManager.GetString("epic_epicno", resourceCulture);
+                                }
+                            }
+                            
 public static string epic_epicowner {
                                 get {
                                     return ResourceManager.GetString("epic_epicowner", resourceCulture);
@@ -1296,12 +1260,6 @@ public static string epic_project {
 public static string epic_requirement {
                                 get {
                                     return ResourceManager.GetString("epic_requirement", resourceCulture);
-                                }
-                            }
-                            
-public static string epic_requirementdescription {
-                                get {
-                                    return ResourceManager.GetString("epic_requirementdescription", resourceCulture);
                                 }
                             }
                             
@@ -1965,36 +1923,6 @@ public static string milestonelist {
                                 }
                             }
                             
-public static string modules {
-                                get {
-                                    return ResourceManager.GetString("modules", resourceCulture);
-                                }
-                            }
-                            
-public static string modules_moduledescription {
-                                get {
-                                    return ResourceManager.GetString("modules_moduledescription", resourceCulture);
-                                }
-                            }
-                            
-public static string modules_modulename {
-                                get {
-                                    return ResourceManager.GetString("modules_modulename", resourceCulture);
-                                }
-                            }
-                            
-public static string modules_project {
-                                get {
-                                    return ResourceManager.GetString("modules_project", resourceCulture);
-                                }
-                            }
-                            
-public static string moduleslist {
-                                get {
-                                    return ResourceManager.GetString("moduleslist", resourceCulture);
-                                }
-                            }
-                            
 public static string monitoring {
                                 get {
                                     return ResourceManager.GetString("monitoring", resourceCulture);
@@ -2010,12 +1938,6 @@ public static string notesstatus {
 public static string organizationadmin {
                                 get {
                                     return ResourceManager.GetString("organizationadmin", resourceCulture);
-                                }
-                            }
-                            
-public static string parentrequirementid {
-                                get {
-                                    return ResourceManager.GetString("parentrequirementid", resourceCulture);
                                 }
                             }
                             
@@ -2262,6 +2184,12 @@ public static string project_projectdescription {
 public static string project_projectname {
                                 get {
                                     return ResourceManager.GetString("project_projectname", resourceCulture);
+                                }
+                            }
+                            
+public static string project_projectno {
+                                get {
+                                    return ResourceManager.GetString("project_projectno", resourceCulture);
                                 }
                             }
                             
@@ -2739,12 +2667,6 @@ public static string removemilestone {
                                 }
                             }
                             
-public static string removemodules {
-                                get {
-                                    return ResourceManager.GetString("removemodules", resourceCulture);
-                                }
-                            }
-                            
 public static string removeorganization {
                                 get {
                                     return ResourceManager.GetString("removeorganization", resourceCulture);
@@ -2799,18 +2721,6 @@ public static string removerequirement {
                                 }
                             }
                             
-public static string removerequirementsourcetype {
-                                get {
-                                    return ResourceManager.GetString("removerequirementsourcetype", resourceCulture);
-                                }
-                            }
-                            
-public static string removerequirementtype {
-                                get {
-                                    return ResourceManager.GetString("removerequirementtype", resourceCulture);
-                                }
-                            }
-                            
 public static string removesprint {
                                 get {
                                     return ResourceManager.GetString("removesprint", resourceCulture);
@@ -2820,6 +2730,12 @@ public static string removesprint {
 public static string removestateinfo {
                                 get {
                                     return ResourceManager.GetString("removestateinfo", resourceCulture);
+                                }
+                            }
+                            
+public static string removestory {
+                                get {
+                                    return ResourceManager.GetString("removestory", resourceCulture);
                                 }
                             }
                             
@@ -2919,9 +2835,9 @@ public static string requirement_estimatedefforthour {
                                 }
                             }
                             
-public static string requirement_parent {
+public static string requirement_linkedrequirement {
                                 get {
-                                    return ResourceManager.GetString("requirement_parent", resourceCulture);
+                                    return ResourceManager.GetString("requirement_linkedrequirement", resourceCulture);
                                 }
                             }
                             
@@ -3039,12 +2955,6 @@ public static string requirement_technicalowner {
                                 }
                             }
                             
-public static string requirementclassification {
-                                get {
-                                    return ResourceManager.GetString("requirementclassification", resourceCulture);
-                                }
-                            }
-                            
 public static string requirementinfo {
                                 get {
                                     return ResourceManager.GetString("requirementinfo", resourceCulture);
@@ -3066,54 +2976,6 @@ public static string requirementsanalysis {
 public static string requirementsgathering {
                                 get {
                                     return ResourceManager.GetString("requirementsgathering", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementsourcetype {
-                                get {
-                                    return ResourceManager.GetString("requirementsourcetype", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementsourcetype_sourcetype {
-                                get {
-                                    return ResourceManager.GetString("requirementsourcetype_sourcetype", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementsourcetype_sourcetypedescription {
-                                get {
-                                    return ResourceManager.GetString("requirementsourcetype_sourcetypedescription", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementsourcetypelist {
-                                get {
-                                    return ResourceManager.GetString("requirementsourcetypelist", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementtype {
-                                get {
-                                    return ResourceManager.GetString("requirementtype", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementtype_requirementtype {
-                                get {
-                                    return ResourceManager.GetString("requirementtype_requirementtype", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementtype_requirementtypedescription {
-                                get {
-                                    return ResourceManager.GetString("requirementtype_requirementtypedescription", resourceCulture);
-                                }
-                            }
-                            
-public static string requirementtypelist {
-                                get {
-                                    return ResourceManager.GetString("requirementtypelist", resourceCulture);
                                 }
                             }
                             
@@ -3255,6 +3117,12 @@ public static string sprint {
                                 }
                             }
                             
+public static string sprint_epic {
+                                get {
+                                    return ResourceManager.GetString("sprint_epic", resourceCulture);
+                                }
+                            }
+                            
 public static string sprint_project {
                                 get {
                                     return ResourceManager.GetString("sprint_project", resourceCulture);
@@ -3285,6 +3153,12 @@ public static string sprint_sprintname {
                                 }
                             }
                             
+public static string sprint_sprintno {
+                                get {
+                                    return ResourceManager.GetString("sprint_sprintno", resourceCulture);
+                                }
+                            }
+                            
 public static string sprint_sprintreviewdate {
                                 get {
                                     return ResourceManager.GetString("sprint_sprintreviewdate", resourceCulture);
@@ -3309,9 +3183,27 @@ public static string sprint_sprintvelocity {
                                 }
                             }
                             
+public static string sprint_story {
+                                get {
+                                    return ResourceManager.GetString("sprint_story", resourceCulture);
+                                }
+                            }
+                            
+public static string sprint_task {
+                                get {
+                                    return ResourceManager.GetString("sprint_task", resourceCulture);
+                                }
+                            }
+                            
 public static string sprint_teammember {
                                 get {
                                     return ResourceManager.GetString("sprint_teammember", resourceCulture);
+                                }
+                            }
+                            
+public static string sprintcomponent {
+                                get {
+                                    return ResourceManager.GetString("sprintcomponent", resourceCulture);
                                 }
                             }
                             
@@ -3372,6 +3264,102 @@ public static string stateinfolist {
 public static string status {
                                 get {
                                     return ResourceManager.GetString("status", resourceCulture);
+                                }
+                            }
+                            
+public static string story {
+                                get {
+                                    return ResourceManager.GetString("story", resourceCulture);
+                                }
+                            }
+                            
+public static string story_description {
+                                get {
+                                    return ResourceManager.GetString("story_description", resourceCulture);
+                                }
+                            }
+                            
+public static string story_duedate {
+                                get {
+                                    return ResourceManager.GetString("story_duedate", resourceCulture);
+                                }
+                            }
+                            
+public static string story_epic {
+                                get {
+                                    return ResourceManager.GetString("story_epic", resourceCulture);
+                                }
+                            }
+                            
+public static string story_estimatedhours {
+                                get {
+                                    return ResourceManager.GetString("story_estimatedhours", resourceCulture);
+                                }
+                            }
+                            
+public static string story_priority {
+                                get {
+                                    return ResourceManager.GetString("story_priority", resourceCulture);
+                                }
+                            }
+                            
+public static string story_project {
+                                get {
+                                    return ResourceManager.GetString("story_project", resourceCulture);
+                                }
+                            }
+                            
+public static string story_requirement {
+                                get {
+                                    return ResourceManager.GetString("story_requirement", resourceCulture);
+                                }
+                            }
+                            
+public static string story_startdate {
+                                get {
+                                    return ResourceManager.GetString("story_startdate", resourceCulture);
+                                }
+                            }
+                            
+public static string story_storyno {
+                                get {
+                                    return ResourceManager.GetString("story_storyno", resourceCulture);
+                                }
+                            }
+                            
+public static string story_storypoints {
+                                get {
+                                    return ResourceManager.GetString("story_storypoints", resourceCulture);
+                                }
+                            }
+                            
+public static string story_storystatus {
+                                get {
+                                    return ResourceManager.GetString("story_storystatus", resourceCulture);
+                                }
+                            }
+                            
+public static string story_storytype {
+                                get {
+                                    return ResourceManager.GetString("story_storytype", resourceCulture);
+                                }
+                            }
+                            
+public static string story_userstorystatement {
+                                get {
+                                    return ResourceManager.GetString("story_userstorystatement", resourceCulture);
+                                }
+                            }
+                            
+public static string storydetails {
+                                get {
+                                    return ResourceManager.GetString("storydetails", resourceCulture);
+                                }
+                            }
+                            
+public static string storylist {
+                                get {
+                                    return ResourceManager.GetString("storylist", resourceCulture);
                                 }
                             }
                             
@@ -3531,12 +3519,6 @@ public static string task_bugdetails_istriagged {
                                 }
                             }
                             
-public static string task_bugdetails_modules {
-                                get {
-                                    return ResourceManager.GetString("task_bugdetails_modules", resourceCulture);
-                                }
-                            }
-                            
 public static string task_bugdetails_reportedby {
                                 get {
                                     return ResourceManager.GetString("task_bugdetails_reportedby", resourceCulture);
@@ -3603,12 +3585,6 @@ public static string task_linkedtask {
                                 }
                             }
                             
-public static string task_moduledescription {
-                                get {
-                                    return ResourceManager.GetString("task_moduledescription", resourceCulture);
-                                }
-                            }
-                            
 public static string task_notifyuser {
                                 get {
                                     return ResourceManager.GetString("task_notifyuser", resourceCulture);
@@ -3633,18 +3609,6 @@ public static string task_project {
                                 }
                             }
                             
-public static string task_projectdescription {
-                                get {
-                                    return ResourceManager.GetString("task_projectdescription", resourceCulture);
-                                }
-                            }
-                            
-public static string task_projectmodule {
-                                get {
-                                    return ResourceManager.GetString("task_projectmodule", resourceCulture);
-                                }
-                            }
-                            
 public static string task_reminderdate {
                                 get {
                                     return ResourceManager.GetString("task_reminderdate", resourceCulture);
@@ -3666,6 +3630,12 @@ public static string task_reminderwhen {
 public static string task_startdate {
                                 get {
                                     return ResourceManager.GetString("task_startdate", resourceCulture);
+                                }
+                            }
+                            
+public static string task_story {
+                                get {
+                                    return ResourceManager.GetString("task_story", resourceCulture);
                                 }
                             }
                             
@@ -3723,9 +3693,9 @@ public static string task_taskname {
                                 }
                             }
                             
-public static string task_tasknumber {
+public static string task_taskno {
                                 get {
-                                    return ResourceManager.GetString("task_tasknumber", resourceCulture);
+                                    return ResourceManager.GetString("task_taskno", resourceCulture);
                                 }
                             }
                             
@@ -3870,12 +3840,6 @@ public static string taskdetails {
 public static string taskdetatils {
                                 get {
                                     return ResourceManager.GetString("taskdetatils", resourceCulture);
-                                }
-                            }
-                            
-public static string taskinformation {
-                                get {
-                                    return ResourceManager.GetString("taskinformation", resourceCulture);
                                 }
                             }
                             
@@ -4227,12 +4191,6 @@ public static string updatemilestone {
                                 }
                             }
                             
-public static string updatemodules {
-                                get {
-                                    return ResourceManager.GetString("updatemodules", resourceCulture);
-                                }
-                            }
-                            
 public static string updateorganization {
                                 get {
                                     return ResourceManager.GetString("updateorganization", resourceCulture);
@@ -4293,18 +4251,6 @@ public static string updaterequirement {
                                 }
                             }
                             
-public static string updaterequirementsourcetype {
-                                get {
-                                    return ResourceManager.GetString("updaterequirementsourcetype", resourceCulture);
-                                }
-                            }
-                            
-public static string updaterequirementtype {
-                                get {
-                                    return ResourceManager.GetString("updaterequirementtype", resourceCulture);
-                                }
-                            }
-                            
 public static string updates {
                                 get {
                                     return ResourceManager.GetString("updates", resourceCulture);
@@ -4320,6 +4266,12 @@ public static string updatesprint {
 public static string updatestateinfo {
                                 get {
                                     return ResourceManager.GetString("updatestateinfo", resourceCulture);
+                                }
+                            }
+                            
+public static string updatestory {
+                                get {
+                                    return ResourceManager.GetString("updatestory", resourceCulture);
                                 }
                             }
                             

@@ -20,7 +20,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:04*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:25:44*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -59,7 +59,7 @@ LEFT OUTER JOIN users __users ON Phase.phaseowner=__users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Phase.tenantid as varchar), '') = Any(lvar_tenantid)) AND Phase.isdeleted=false
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Phase.phasename AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Phase.phasedescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Phase.phasestartdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
@@ -75,7 +75,7 @@ LEFT OUTER JOIN users __users ON Phase.phaseowner=__users.usersid
 ,tenant.businessname as _tenantName
 ,Phase.Phaseid
 ,Phase.project
-,CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) as project_master
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project_master
 ,Phase.phasename
 ,Phase.phasedescription
 ,CAST(COALESCE(to_char(Phase.phasestartdate,'dd/MM/yyyy'),'') AS Varchar) as phasestartdate
@@ -95,7 +95,7 @@ LEFT OUTER JOIN users __users ON Phase.phaseowner=__users.usersid
                     WHERE (lvar_tenantid is null or COALESCE(cast(Phase.tenantid as varchar), '') = Any(lvar_tenantid)) AND Phase.isdeleted=false
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Phase.phasename AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Phase.phasedescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Phase.phasestartdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
@@ -107,7 +107,7 @@ LEFT OUTER JOIN users __users ON Phase.phaseowner=__users.usersid
                     ORDER BY 
                     CASE WHEN local_sortorder_array[1] = 'asc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
 WHEN 'phasename' THEN Phase.phasename::TEXT
 WHEN 'phasedescription' THEN Phase.phasedescription::TEXT
 WHEN 'phasedescription' THEN Phase.phasedescription::TEXT
@@ -133,7 +133,7 @@ WHEN 'phaseenddate' THEN Phase.phaseenddate
                     END ASC,
                     CASE WHEN local_sortorder_array[1] = 'desc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
 WHEN 'phasename' THEN Phase.phasename::TEXT
 WHEN 'phasedescription' THEN Phase.phasedescription::TEXT
 WHEN 'phasedescription' THEN Phase.phasedescription::TEXT

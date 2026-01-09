@@ -9,8 +9,8 @@
 ,phase uuid
 ,milestone uuid
 ,requirement uuid
-,requirementdescription text
 ,linkedrequirement Varchar
+,epicno Varchar
 ,epicname Varchar
 ,epicdescription text
 ,epicpriority Varchar
@@ -29,7 +29,7 @@
             )
             AS $BODY$
             BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:10*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
                
               RETURN QUERY
 			  SELECT 
@@ -37,8 +37,8 @@
 ,Epic.phase
 ,Epic.milestone
 ,Epic.requirement
-,Epic.requirementdescription
 ,Epic.linkedrequirement
+,Epic.epicno
 ,Epic.epicname
 ,Epic.epicdescription
 ,Epic.epicpriority

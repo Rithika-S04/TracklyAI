@@ -1,5 +1,5 @@
 
-			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:31 -->
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:36 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -88,12 +88,12 @@ Info :  @TempData["message"]
 							<tr>
 							 
 							<th>@Resource.requirement_project</th>
-<th>@Resource.requirement_parent</th>
-<th>@Resource.requirement_requirementtype</th>
 <th>@Resource.requirement_requirementno</th>
 <th>@Resource.requirement_requirementtitle</th>
+<th>@Resource.requirement_requirementtype</th>
 <th>@Resource.requirement_requirementdescription</th>
 <th>@Resource.requirement_detailedspecification</th>
+<th>@Resource.requirement_linkedrequirement</th>
 <th>@Resource.requirement_sourcetype</th>
 <th>@Resource.requirement_sourcedetail</th>
 <th>@Resource.requirement_submittedby</th>
@@ -256,27 +256,27 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_parent
+																<label> @Resource.requirement_requirementno
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementtype
+																<label> @Resource.requirement_requirementtitle
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementno
+																<label> @Resource.requirement_requirementtype
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementtitle
+																<label> @Resource.requirement_requirementdescription
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementdescription
+																<label> @Resource.requirement_detailedspecification
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_detailedspecification
+																<label> @Resource.requirement_linkedrequirement
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
@@ -415,27 +415,27 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_parent
+																<label> @Resource.requirement_requirementno
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementtype
+																<label> @Resource.requirement_requirementtitle
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementno
+																<label> @Resource.requirement_requirementtype
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementtitle
+																<label> @Resource.requirement_requirementdescription
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_requirementdescription
+																<label> @Resource.requirement_detailedspecification
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.requirement_detailedspecification
+																<label> @Resource.requirement_linkedrequirement
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
@@ -572,47 +572,13 @@ return row['project_master']
 }
 }
 }},
-{data: 'parent'},
-{data: 'requirementtype_master',
-mRender: function (data, type, row) {
-var Actions_=getAutho('RequirementType','detail')
- if(row["requirementtype_master"]==null) {
- return '-' 
-}else {
- 
-if(Actions_ !=  undefined)
-{
-var DETAIL_URL = "@Url.Action("Actions_.actionmethodname", "RequirementType")?RequirementTypeid=" + row['requirementtype']
-DETAIL_URL = DETAIL_URL.replace("Actions_.actionmethodname",Actions_.actionmethodname);
-return '<a  href="' + DETAIL_URL  + '">'+ row["requirementtype_master"]+ '</a>' 
-}else {
- 
-return row['requirementtype_master'] 
-}
-}
-}},
 {data: 'requirementno'},
 {data: 'requirementtitle'},
+{data: 'requirementtype'},
 {data: 'requirementdescription'},
 {data: 'detailedspecification'},
-{data: 'sourcetype_master',
-mRender: function (data, type, row) {
-var Actions_=getAutho('RequirementSourceType','detail')
- if(row["sourcetype_master"]==null) {
- return '-' 
-}else {
- 
-if(Actions_ !=  undefined)
-{
-var DETAIL_URL = "@Url.Action("Actions_.actionmethodname", "RequirementSourceType")?RequirementSourceTypeid=" + row['sourcetype']
-DETAIL_URL = DETAIL_URL.replace("Actions_.actionmethodname",Actions_.actionmethodname);
-return '<a  href="' + DETAIL_URL  + '">'+ row["sourcetype_master"]+ '</a>' 
-}else {
- 
-return row['sourcetype_master'] 
-}
-}
-}},
+{data: 'linkedrequirement'},
+{data: 'sourcetype'},
 {data: 'sourcedetail'},
 {data: 'submittedby_master',
 mRender: function (data, type, row) {
@@ -1090,13 +1056,13 @@ else {
 RequirementContainer = RequirementContainer +'</div>';
 RequirementContainer = RequirementContainer +'<div class="card-body"><div class="scroll">' +
 '<b>Project : </b>' + (obj.project_master? obj.project_master:"-")  +'</br>' +
-'<b>Parent : </b>' + (obj.parent? obj.parent:"-")  +'</br>' +
-'<b>Requirement Type : </b>' + (obj.requirementtype_master? obj.requirementtype_master:"-")  +'</br>' +
 '<b>Requirement No : </b>' + (obj.requirementno? obj.requirementno:"-")  +'</br>' +
 '<b>Requirement Title : </b>' + (obj.requirementtitle? obj.requirementtitle:"-")  +'</br>' +
+'<b>Requirement Type : </b>' + (obj.requirementtype? obj.requirementtype:"-")  +'</br>' +
 '<b>Requirement Description : </b>' + (obj.requirementdescription? obj.requirementdescription:"-")  +'</br>' +
 '<b>Detailed Specification : </b>' + (obj.detailedspecification? obj.detailedspecification:"-")  +'</br>' +
-'<b>Source Type : </b>' + (obj.sourcetype_master? obj.sourcetype_master:"-")  +'</br>' +
+'<b>Linked Requirement : </b>' + (obj.linkedrequirement? obj.linkedrequirement:"-")  +'</br>' +
+'<b>Source Type : </b>' + (obj.sourcetype? obj.sourcetype:"-")  +'</br>' +
 '<b>Source Details : </b>' + (obj.sourcedetail? obj.sourcedetail:"-")  +'</br>' +
 '<b>Submitted By : </b>' + (obj.submittedby_master? obj.submittedby_master:"-")  +'</br>' +
 '<b>Submitted Date : </b>' + (obj.submitteddate? obj.submitteddate:"-")  +'</br>' +

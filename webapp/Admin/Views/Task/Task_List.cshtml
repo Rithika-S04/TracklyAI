@@ -1,5 +1,5 @@
 
-			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:52 -->
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:45 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -57,17 +57,6 @@ Info :  @TempData["message"]
 									</div>
 									@Html.ValidationMessageFor(model => model.project)
 									<div id="project-error" class="help-block" style="display: none" role="alert"></div>
-								</div>
-							</div>
-<div class="col-sm-2 col-xs-12 p-2 projectmodule_craftmyapp_container">
-								<div>
-									<div class="form-group form-group--float-above my-3" > 
-										<label for="projectmodule">@Resource.task_projectmodule</label>
-										<select name="projectmodule" id="projectmodule" class="form-control  "></select>
-
-									</div>
-									@Html.ValidationMessageFor(model => model.projectmodule)
-									<div id="projectmodule-error" class="help-block" style="display: none" role="alert"></div>
 								</div>
 							</div>
 <div class="col-sm-2 col-xs-12 p-2">
@@ -173,11 +162,9 @@ Info :  @TempData["message"]
 							<thead class="thead-default">
 							<tr>
 							 
-							<th>@Resource.task_tasknumber</th>
-<th>@Resource.task_project</th>
-<th>@Resource.task_projectdescription</th>
-<th>@Resource.task_projectmodule</th>
-<th>@Resource.task_moduledescription</th>
+							<th>@Resource.task_project</th>
+<th>@Resource.task_story</th>
+<th>@Resource.task_taskno</th>
 <th>@Resource.task_tasktype</th>
 <th>@Resource.task_taskname</th>
 <th>@Resource.task_taskdescription</th>
@@ -235,7 +222,6 @@ Info :  @TempData["message"]
 	 var sendFilterData = {
 															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
 															"project":$("#project").val(),
-"projectmodule":$("#projectmodule").val(),
 "startdate_automatonfrom":getSqlDate($("#startdate_automatonfrom").val()),"startdate_automatonto":getSqlDate($("#startdate_automatonto").val()),
 "duedate_automatonfrom":getSqlDate($("#duedate_automatonfrom").val()),"duedate_automatonto":getSqlDate($("#duedate_automatonto").val()),
 "priority":$("#priority").val(),
@@ -342,108 +328,100 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
 									<i data-toggle="dropdown" class="material-icons">settings</i>
 									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
 									<li>
-																<label> @Resource.task_tasknumber
+																<label> @Resource.task_project
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_project
+																<label> @Resource.task_story
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_projectdescription
+																<label> @Resource.task_taskno
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_projectmodule
+																<label> @Resource.task_tasktype
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_moduledescription
+																<label> @Resource.task_taskname
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_tasktype
+																<label> @Resource.task_taskdescription
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_taskname
+																<label> @Resource.task_attachment
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_taskdescription
+																<label> @Resource.task_owner
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_attachment
+																<label> @Resource.task_startdate
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_owner
+																<label> @Resource.task_duedate
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_startdate
+																<label> @Resource.task_priority
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_duedate
+																<label> @Resource.task_remindertype
  <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_priority
+																<label> @Resource.task_reminderwhen
  <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_remindertype
+																<label> @Resource.task_choosetime
  <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_reminderwhen
+																<label> @Resource.task_reminderdate
  <input type="checkbox" class="colvis_switch" data-column="14" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_choosetime
+																<label> @Resource.task_notifyuser
  <input type="checkbox" class="colvis_switch" data-column="15" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_reminderdate
+																<label> @Resource.bugdetails
  <input type="checkbox" class="colvis_switch" data-column="16" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_notifyuser
+																<label> @Resource.supportdetails
  <input type="checkbox" class="colvis_switch" data-column="17" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bugdetails
+																<label> @Resource.task_checklistcount
  <input type="checkbox" class="colvis_switch" data-column="18" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.supportdetails
+																<label> @Resource.checklist
  <input type="checkbox" class="colvis_switch" data-column="19" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_checklistcount
+																<label> @Resource.task_taskstatus
  <input type="checkbox" class="colvis_switch" data-column="20" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.checklist
+																<label> @Resource.task_linkedtask
  <input type="checkbox" class="colvis_switch" data-column="21" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_taskstatus
+																<label> @Resource.task_dependenttask
  <input type="checkbox" class="colvis_switch" data-column="22" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_linkedtask
- <input type="checkbox" class="colvis_switch" data-column="23" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.task_dependenttask
- <input type="checkbox" class="colvis_switch" data-column="24" checked /></label>
-															  </li>
-<li>
 																<label> @Resource.task_dependencytype
- <input type="checkbox" class="colvis_switch" data-column="25" checked /></label>
+ <input type="checkbox" class="colvis_switch" data-column="23" checked /></label>
 															  </li>
    
 									</ul>
@@ -493,108 +471,100 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
 									<i data-toggle="dropdown" class="material-icons">settings</i>
 									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
 									<li>
-																<label> @Resource.task_tasknumber
+																<label> @Resource.task_project
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_project
+																<label> @Resource.task_story
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_projectdescription
+																<label> @Resource.task_taskno
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_projectmodule
+																<label> @Resource.task_tasktype
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_moduledescription
+																<label> @Resource.task_taskname
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_tasktype
+																<label> @Resource.task_taskdescription
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_taskname
+																<label> @Resource.task_attachment
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_taskdescription
+																<label> @Resource.task_owner
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_attachment
+																<label> @Resource.task_startdate
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_owner
+																<label> @Resource.task_duedate
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_startdate
+																<label> @Resource.task_priority
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_duedate
+																<label> @Resource.task_remindertype
  <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_priority
+																<label> @Resource.task_reminderwhen
  <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_remindertype
+																<label> @Resource.task_choosetime
  <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_reminderwhen
+																<label> @Resource.task_reminderdate
  <input type="checkbox" class="colvis_switch" data-column="14" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_choosetime
+																<label> @Resource.task_notifyuser
  <input type="checkbox" class="colvis_switch" data-column="15" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_reminderdate
+																<label> @Resource.bugdetails
  <input type="checkbox" class="colvis_switch" data-column="16" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_notifyuser
+																<label> @Resource.supportdetails
  <input type="checkbox" class="colvis_switch" data-column="17" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.bugdetails
+																<label> @Resource.task_checklistcount
  <input type="checkbox" class="colvis_switch" data-column="18" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.supportdetails
+																<label> @Resource.checklist
  <input type="checkbox" class="colvis_switch" data-column="19" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_checklistcount
+																<label> @Resource.task_taskstatus
  <input type="checkbox" class="colvis_switch" data-column="20" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.checklist
+																<label> @Resource.task_linkedtask
  <input type="checkbox" class="colvis_switch" data-column="21" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_taskstatus
+																<label> @Resource.task_dependenttask
  <input type="checkbox" class="colvis_switch" data-column="22" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.task_linkedtask
- <input type="checkbox" class="colvis_switch" data-column="23" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.task_dependenttask
- <input type="checkbox" class="colvis_switch" data-column="24" checked /></label>
-															  </li>
-<li>
 																<label> @Resource.task_dependencytype
- <input type="checkbox" class="colvis_switch" data-column="25" checked /></label>
+ <input type="checkbox" class="colvis_switch" data-column="23" checked /></label>
 															  </li>
    
 									</ul>
@@ -628,8 +598,7 @@ if (!$(pagerContainerId).length) {
 	}
 	 ,columns: [
 		 
-		{data: 'tasknumber'},
-{data: 'project_master',
+		{data: 'project_master',
 mRender: function (data, type, row) {
 var Actions_=getAutho('Project','detail')
  if(row["project_master"]==null) {
@@ -647,44 +616,26 @@ return row['project_master']
 }
 }
 }},
-{data: 'projectdescription'},
-{data: 'projectmodule_master',
+{data: 'story_master',
 mRender: function (data, type, row) {
-var Actions_=getAutho('Modules','detail')
- if(row["projectmodule_master"]==null) {
+var Actions_=getAutho('Story','detail')
+ if(row["story_master"]==null) {
  return '-' 
 }else {
  
 if(Actions_ !=  undefined)
 {
-var DETAIL_URL = "@Url.Action("Actions_.actionmethodname", "Modules")?Modulesid=" + row['projectmodule']
+var DETAIL_URL = "@Url.Action("Actions_.actionmethodname", "Story")?Storyid=" + row['story']
 DETAIL_URL = DETAIL_URL.replace("Actions_.actionmethodname",Actions_.actionmethodname);
-return '<a  href="' + DETAIL_URL  + '">'+ row["projectmodule_master"]+ '</a>' 
+return '<a  href="' + DETAIL_URL  + '">'+ row["story_master"]+ '</a>' 
 }else {
  
-return row['projectmodule_master'] 
+return row['story_master'] 
 }
 }
 }},
-{data: 'moduledescription'},
-{data: 'tasktype_master',
-mRender: function (data, type, row) {
-var Actions_=getAutho('TaskType','detail')
- if(row["tasktype_master"]==null) {
- return '-' 
-}else {
- 
-if(Actions_ !=  undefined)
-{
-var DETAIL_URL = "@Url.Action("Actions_.actionmethodname", "TaskType")?TaskTypeid=" + row['tasktype']
-DETAIL_URL = DETAIL_URL.replace("Actions_.actionmethodname",Actions_.actionmethodname);
-return '<a  href="' + DETAIL_URL  + '">'+ row["tasktype_master"]+ '</a>' 
-}else {
- 
-return row['tasktype_master'] 
-}
-}
-}},
+{data: 'taskno'},
+{data: 'tasktype'},
 {data: 'taskname'},
 {data: 'taskdescription'},
 {data: 'attachment',mRender: function (data, type, row) {if(row["attachment"]==null) {
@@ -967,7 +918,6 @@ function fill_Task_cards()
 	 var sendFilterData = {
 															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
 															  "project":$("#project").val(),
-"projectmodule":$("#projectmodule").val(),
 "startdate_automatonfrom":getSqlDate($("#startdate_automatonfrom").val()),"startdate_automatonto":getSqlDate($("#startdate_automatonto").val()),
 "duedate_automatonfrom":getSqlDate($("#duedate_automatonfrom").val()),"duedate_automatonto":getSqlDate($("#duedate_automatonto").val()),
 "priority":$("#priority").val(),
@@ -1055,12 +1005,10 @@ else {
 											
 TaskContainer = TaskContainer +'</div>';
 TaskContainer = TaskContainer +'<div class="card-body"><div class="scroll">' +
-'<b>Task Number : </b>' + (obj.tasknumber? obj.tasknumber:"-")  +'</br>' +
 '<b>Project : </b>' + (obj.project_master? obj.project_master:"-")  +'</br>' +
-'<b>Project Description : </b>' + (obj.projectdescription? obj.projectdescription:"-")  +'</br>' +
-'<b>Project Module : </b>' + (obj.projectmodule_master? obj.projectmodule_master:"-")  +'</br>' +
-'<b>Module Description : </b>' + (obj.moduledescription? obj.moduledescription:"-")  +'</br>' +
-'<b>Task Type : </b>' + (obj.tasktype_master? obj.tasktype_master:"-")  +'</br>' +
+'<b>Story : </b>' + (obj.story_master? obj.story_master:"-")  +'</br>' +
+'<b>Task No : </b>' + (obj.taskno? obj.taskno:"-")  +'</br>' +
+'<b>Task Type : </b>' + (obj.tasktype? obj.tasktype:"-")  +'</br>' +
 '<b>Task Name : </b>' + (obj.taskname? obj.taskname:"-")  +'</br>' +
 '<b>Task Description : </b>' + (obj.taskdescription? obj.taskdescription:"-")  +'</br>' +
 '<b>Attachments : </b>' + collect_formated_data(obj.attachment? obj.attachment:"-")  +'</br>' +
@@ -1087,7 +1035,7 @@ TaskContainer = TaskContainer +'<div class="card-body"><div class="scroll">' +
 '</div>' +
  '</div>'
 $("#TaskContainer").append(TaskContainer)
-$("#header"+ obj.taskid).html((obj.tasknumber? obj.tasknumber:"-"));
+$("#header"+ obj.taskid).html((obj.project_master? obj.project_master:"-"));
 
 	});
 	},
@@ -1109,7 +1057,6 @@ $("#TaskContainer").empty()
 			var sendFilterData = {
 															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
 															"project":$("#project").val(),
-"projectmodule":$("#projectmodule").val(),
 "startdate_automatonfrom":getSqlDate($("#startdate_automatonfrom").val()),"startdate_automatonto":getSqlDate($("#startdate_automatonto").val()),
 "duedate_automatonfrom":getSqlDate($("#duedate_automatonfrom").val()),"duedate_automatonto":getSqlDate($("#duedate_automatonto").val()),
 "priority":$("#priority").val(),
@@ -1586,7 +1533,7 @@ allowEnterKey: false
 								}
 								for (i = 0; i < data.length; i++) {
 									data[i].id =  data[i].Projectid;
-									data[i].name = data[i].projectname;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
 								}
 								return {
 									results: data,
@@ -1618,7 +1565,7 @@ allowEnterKey: false
 								success: function (data) {
 									 for (i = 0; i < data.length; i++) {
 										if (data[i].Projectid == strproject) {
-											var option = new Option(data[i].projectname,data[i].Projectid, true, true);
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
 											ddltarget_project.append(option).trigger('update');
 
 											ddltarget_project.trigger({
@@ -1643,8 +1590,8 @@ allowEnterKey: false
 					if (item.text != "") {
 						var textValue = item.text;
 					}
-					else if (item.projectname) {
-						var textValue = item.projectname
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
 					} 
 					
 					return textValue;
@@ -1654,7 +1601,7 @@ allowEnterKey: false
 						return item.text;
 					}
 
-					var textValue = item.projectname;
+					var textValue = item.projectname+ ' ' + item.projectno;
 					return textValue;
 
 				 }
@@ -1675,158 +1622,11 @@ allowEnterKey: false
 						
 						</script>
 
-					<script>
-					var strprojectmodule;
-					</script>
-						@if (Model != null)
-						{
-							if(Model.projectmodule != null && Model.projectmodule.ToString() != "")
-							{
-							<script>
-								 strprojectmodule="@Model.projectmodule"
-							</script>
-							}
-						}
-					<script>
-					
-
-					function lookup_Task_projectmodule(tenantid,project) {
-
-					var ddltarget_projectmodule = $('#projectmodule');
-					ddltarget_projectmodule.empty();;
-					ddltarget_projectmodule.select2({
-						ajax: {
-							url: '@Url.Action("lookup_Task_projectmodule")',
-							dataType: 'json',
-							data: function (params) {
-
-								return {
-									"tenantid":tenantid,
-"project":project,
-
-									'searchterm': params.term || ''
-									,'pagesize': typeaheadpagesize
-									,'pagenumber': params.page || 1
-
-								};
-							},
-							delay: 500,
-							processResults: function (data, params) {
-								
-								if (data.length > 0) {
-									data = data.filter(item => item.modulename !== null);
-									data.sort((a, b) =>
-										String(a.modulename).toLowerCase().localeCompare(String(b.modulename).toLowerCase()) 
-									);
-								}
-								for (i = 0; i < data.length; i++) {
-									data[i].id =  data[i].Modulesid;
-									data[i].name = data[i].modulename;
-								}
-								return {
-									results: data,
-									pagination: {
-										more: data != null && data.length == typeaheadpagesize
-									}
-								};
-							}
-						},
-						placeholder: 'Choose',
-						minimumResultsForSearch: typeaheadpagesize,
-						templateResult: formatSelectOption_lookup_Task_projectmodule,
-						 templateSelection: formatSelectSelected_lookup_Task_projectmodule
-
-					});
-
-							  var sendFilterData = {
-									"tenantid":tenantid,
-"project":project,
-
-									'searchterm': strprojectmodule || ''
-									,'pagesize': typeaheadpagesize
-									,'pagenumber': 1
-
-								};
-								$.ajax({
-								url: '@Url.Action("lookup_Task_projectmodule")',
-								dataType: 'json',
-								data: sendFilterData,
-								success: function (data) {
-									 for (i = 0; i < data.length; i++) {
-										if (data[i].Modulesid == strprojectmodule) {
-											var option = new Option(data[i].modulename,data[i].Modulesid, true, true);
-											ddltarget_projectmodule.append(option).trigger('update');
-
-											ddltarget_projectmodule.trigger({
-												type: 'select2:select',
-												params: {
-													data: data
-												}
-											});
-										}
-									}
-								}
-							});
-
-
-				}
-
-				function formatSelectSelected_lookup_Task_projectmodule(item) {
-					 
-					if (!item) {
-						return 'Choose';
-					}
-					if (item.text != "") {
-						var textValue = item.text;
-					}
-					else if (item.modulename) {
-						var textValue = item.modulename
-					} 
-					
-					return textValue;
-				}
-				function formatSelectOption_lookup_Task_projectmodule(item) {
-					if (item.loading) {
-						return item.text;
-					}
-
-					var textValue = item.modulename;
-					return textValue;
-
-				 }
-
-
- 
-</script>
-<script>
-						$(document).ready(function(){
-						setTimeout(function () {
-									lookup_Task_projectmodule(str_tenantid,strproject)
-								}, 3000)
-							
-							$("#project").change(function(){
-									 
-										 
-									  
-									 
-										lookup_Task_projectmodule($("#tenantid").val(),$("#project").val()) 
-									   
-								   
-
-
-									})
-
-
-						})
-						
-						</script>
-
 <script>
 					$(document).ready(function () {
 						 
 						$("#tenantid").change(function(){
 								 lookup_Task_project($("#tenantid").val())
-lookup_Task_projectmodule($("#tenantid").val(),$("#project").val())
 
 						})
 					
@@ -1878,7 +1678,7 @@ lookup_Task_projectmodule($("#tenantid").val(),$("#project").val())
 								}
 								for (i = 0; i < data.length; i++) {
 									data[i].id =  data[i].Projectid;
-									data[i].name = data[i].projectname;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
 								}
 								return {
 									results: data,
@@ -1910,7 +1710,7 @@ lookup_Task_projectmodule($("#tenantid").val(),$("#project").val())
 								success: function (data) {
 									 for (i = 0; i < data.length; i++) {
 										if (data[i].Projectid == strproject) {
-											var option = new Option(data[i].projectname,data[i].Projectid, true, true);
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
 											ddltarget_project.append(option).trigger('update');
 
 											ddltarget_project.trigger({
@@ -1935,8 +1735,8 @@ lookup_Task_projectmodule($("#tenantid").val(),$("#project").val())
 					if (item.text != "") {
 						var textValue = item.text;
 					}
-					else if (item.projectname) {
-						var textValue = item.projectname
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
 					} 
 					
 					return textValue;
@@ -1946,7 +1746,7 @@ lookup_Task_projectmodule($("#tenantid").val(),$("#project").val())
 						return item.text;
 					}
 
-					var textValue = item.projectname;
+					var textValue = item.projectname+ ' ' + item.projectno;
 					return textValue;
 
 				 }

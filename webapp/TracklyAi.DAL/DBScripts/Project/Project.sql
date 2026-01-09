@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS Project
 Projectid uuid  PRIMARY KEY
 ,tenantid uuid NULL
 ,viewertenantids Jsonb  NULL
+,projectno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
 ,projectname Varchar(128) NULL
 ,projectdescription text NULL
 ,projectowner uuid REFERENCES users(usersid) NULL
@@ -14,6 +15,7 @@ Projectid uuid  PRIMARY KEY
 ,deadline date NULL
 ,healthstatus Varchar(1080) NULL
 ,projectstatus Varchar(1080) NULL
+,UNIQUE(tenantid,projectno)
 
 ,createduser uuid NOT NULL
 ,createddate  Timestamp(3) NOT NULL DEFAULT NOW()

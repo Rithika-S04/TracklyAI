@@ -3,12 +3,10 @@ CREATE TABLE IF NOT EXISTS Task
 Taskid uuid  PRIMARY KEY
 ,tenantid uuid NULL
 ,viewertenantids Jsonb  NULL
-,tasknumber Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
 ,project uuid REFERENCES Project(Projectid) NULL
-,projectdescription text NULL
-,projectmodule uuid REFERENCES Modules(Modulesid) NULL
-,moduledescription Varchar(256) NULL
-,tasktype uuid REFERENCES TaskType(TaskTypeid) NULL
+,story uuid REFERENCES Story(Storyid) NULL
+,taskno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
+,tasktype Varchar(1080) NULL
 ,taskname Varchar(128) NULL
 ,taskdescription text NULL
 ,attachment Varchar(4000) NULL
@@ -26,7 +24,7 @@ Taskid uuid  PRIMARY KEY
 ,linkedtask Varchar(1080) DEFAULT '' NULL
 ,dependenttask Varchar(1080) DEFAULT '' NULL
 ,dependencytype Varchar(1080) NULL
-,UNIQUE(tenantid,tasknumber)
+,UNIQUE(tenantid,taskno)
 
 ,createduser uuid NOT NULL
 ,createddate  Timestamp(3) NOT NULL DEFAULT NOW()

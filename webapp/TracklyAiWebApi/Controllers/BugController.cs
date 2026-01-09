@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:10
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:36
 				public class BugController : BaseController
 				{
 				    public BugController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -412,35 +412,6 @@ namespace TracklyAiWebApi.Controllers
 									return dtBug;
 							}
 [HttpGet()]
-							[ActionName("lookup_Bug_modules")]
-							public virtual System.Data.DataTable lookup_Bug_modules(String tenantid,String project,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
-							{
-									DataTable dtBug = new DataTable();
-									try
-									{   
-                                        tenantid=pvar_tenantid;
-                                        int? pageSize = null;
-            if (!string.IsNullOrEmpty(pagesize))
-            {
-                pageSize = int.Parse(pagesize);
-            }
-
-            int? pageNumber = null;
-            if (!string.IsNullOrEmpty(pagenumber))
-            {
-                pageNumber = int.Parse(pagenumber);
-                pageNumber--;//0 based index for page numbers
-            }
-										dtBug = objBugDAL.lookup_Bug_modules(tenantid,project,searchterm,pageSize, pageNumber);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_Bug_modules, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtBug;
-							}
-[HttpGet()]
 							[ActionName("lookup_Bug_reportedby")]
 							public virtual System.Data.DataTable lookup_Bug_reportedby(String tenantid,string loginUserID="")
 							{
@@ -459,22 +430,6 @@ namespace TracklyAiWebApi.Controllers
 									return dtBug;
 							}
 
-[HttpGet()]
-							[ActionName("lookup_change_Bug_modules")]
-							public virtual System.Data.DataTable lookup_change_Bug_modules(string Modulesid,string loginUserID="")
-							{
-									DataTable dtModules = new DataTable();
-									try
-									{
-										dtModules = objBugDAL.lookup_change_Bug_modules(Modulesid);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_change_Bug_modules, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtModules;
-							}
 
 
 

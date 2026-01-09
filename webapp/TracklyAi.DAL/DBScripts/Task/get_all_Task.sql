@@ -9,12 +9,10 @@
          
               )
 			 RETURNS TABLE(
-                tasknumber Varchar
-,project uuid
-,projectdescription text
-,projectmodule uuid
-,moduledescription Varchar
-,tasktype uuid
+                project uuid
+,story uuid
+,taskno Varchar
+,tasktype Varchar
 ,taskname Varchar
 ,taskdescription text
 ,attachment Varchar
@@ -45,7 +43,7 @@
                 declare lvar_tenantid varchar[];
                 declare lstr_usersid varchar;
                BEGIN
-              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:39*/
+              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:34*/
                
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -76,11 +74,9 @@
                 RETURN QUERY
 			  SELECT 
 
-				 Task.tasknumber
-,Task.project
-,Task.projectdescription
-,Task.projectmodule
-,Task.moduledescription
+				 Task.project
+,Task.story
+,Task.taskno
 ,Task.tasktype
 ,Task.taskname
 ,Task.taskdescription
@@ -110,7 +106,7 @@
                  
 			   AND Task.isdeleted=false
 			  
-		        AND (((pvar_searchterm is null) or COALESCE(Task.Taskid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.tasknumber,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.projectdescription,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.moduledescription,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.taskname,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.taskdescription,'') ilike pvar_searchterm)) 
+		        AND (((pvar_searchterm is null) or COALESCE(Task.Taskid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.taskno,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.taskname,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Task.taskdescription,'') ilike pvar_searchterm)) 
                 limit pvar_pagesize offset pvar_pagenumber * pvar_pagesize;
 			 
 

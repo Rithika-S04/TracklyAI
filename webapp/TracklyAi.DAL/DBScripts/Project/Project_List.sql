@@ -31,7 +31,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:19*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -82,6 +82,7 @@ AND (pvar_projectname is null or pvar_projectname ='0' or LENGTH(CAST(pvar_proje
 AND (pvar_healthstatus is null or pvar_healthstatus ='0' or LENGTH(CAST(pvar_healthstatus as Varchar))=0 or CAST(Project.healthstatus as VARCHAR)=pvar_healthstatus)
 AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_projectstatus as Varchar))=0 or CAST(Project.projectstatus as VARCHAR)=pvar_projectstatus)
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(_users.username||' '||_users.userrole AS VARCHAR) ilike pvar_searchterm)
@@ -100,6 +101,7 @@ AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_p
                     Project.tenantid
 ,tenant.businessname as _tenantName
 ,Project.Projectid
+,Project.projectno
 ,Project.projectname
 ,Project.projectdescription
 ,Project.projectowner
@@ -137,6 +139,7 @@ AND (pvar_healthstatus is null or pvar_healthstatus ='0' or LENGTH(CAST(pvar_hea
 AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_projectstatus as Varchar))=0 or CAST(Project.projectstatus as VARCHAR)=pvar_projectstatus)
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(_users.username||' '||_users.userrole AS VARCHAR) ilike pvar_searchterm)
@@ -152,7 +155,9 @@ AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_p
                     ORDER BY 
                     CASE WHEN local_sortorder_array[1] = 'asc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'projectname' THEN Project.projectname::TEXT
+                      WHEN 'projectno' THEN Project.projectno::TEXT
+WHEN 'projectno' THEN Project.projectno::TEXT
+WHEN 'projectname' THEN Project.projectname::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
 WHEN 'projectowner' THEN _users.username||' '||_users.userrole::TEXT
@@ -181,7 +186,9 @@ WHEN 'deadline' THEN Project.deadline
                     END ASC,
                     CASE WHEN local_sortorder_array[1] = 'desc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'projectname' THEN Project.projectname::TEXT
+                      WHEN 'projectno' THEN Project.projectno::TEXT
+WHEN 'projectno' THEN Project.projectno::TEXT
+WHEN 'projectname' THEN Project.projectname::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
 WHEN 'projectowner' THEN _users.username||' '||_users.userrole::TEXT

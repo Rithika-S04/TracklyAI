@@ -7,6 +7,7 @@
                 tenantid uuid
 ,_tenantname Varchar
 ,"Projectid" uuid
+,projectno Varchar
 ,projectname Varchar
 ,projectdescription text
 ,projectowner Varchar
@@ -32,13 +33,14 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:19*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07*/
 			  		 
               RETURN QUERY
 			  SELECT  
 				 Project.tenantid
 ,tenant.businessname as _tenantname
 ,Project.Projectid
+,Project.projectno
 ,Project.projectname
 ,Project.projectdescription
 ,CAST(_users.username||' '||_users.userrole AS VARCHAR) as projectowner

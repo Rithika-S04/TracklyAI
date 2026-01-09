@@ -6,19 +6,19 @@
 ,
 pvar_project  uuid
 ,
-pvar_parent Varchar(256)
-,
-pvar_requirementtype  uuid
-,
 pvar_requirementno Varchar(256)
 ,
 pvar_requirementtitle Varchar(128)
+,
+pvar_requirementtype  Varchar(1024)
 ,
 pvar_requirementdescription text
 ,
 pvar_detailedspecification text
 ,
-pvar_sourcetype  uuid
+pvar_linkedrequirement Varchar(256)
+,
+pvar_sourcetype  Varchar(1024)
 ,
 pvar_sourcedetail Varchar(128)
 ,
@@ -68,7 +68,7 @@ pvar_attachment Varchar(256)
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:23*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:27*/
 			  IF "Check_Authorization"(pvar_modifieduser, 'Requirement', 'edit') THEN
 
 
@@ -109,18 +109,18 @@ IF(pvar_complexity is not null AND pvar_complexity!='0' AND LENGTH(pvar_complexi
 
                                                                 END IF;
                                                             END IF;
-IF(pvar_parent is not null AND pvar_parent!='0' AND LENGTH(pvar_parent)>0)
-                                                            THEN                        
-                                                                 if(CAST((SELECT Count(T1.T1) 
-                                                                    FROM regexp_split_to_table(pvar_parent, ',') AS T1
-                                                                        INNER JOIN (Select DISTINCT Requirement.requirementtitle from Requirement) AS T2 on T1.T1 = T2.requirementtitle) AS int) <> CAST((SELECT Count(T1.T1)
-                                                                    FROM regexp_split_to_table(pvar_parent, ',')  AS T1) AS int))
-                                                                    THEN
-                                                                         pvar_returnMessage := pvar_returnMessage || ' parent value is invalid';
+IF(pvar_linkedrequirement is not null AND pvar_linkedrequirement!='0' AND LENGTH(pvar_linkedrequirement)>0)
+                                                        THEN                        
+                                                                if(CAST((SELECT Count(T1.T1) 
+                                                                FROM regexp_split_to_table(pvar_linkedrequirement, ',') AS T1
+                                                                    INNER JOIN (Select DISTINCT (CAST(Requirement.requirementtitle AS Varchar) || ' '|| CAST(Requirement.requirementno AS Varchar)) as lookupval from Requirement) AS T2 on T1.T1 = T2.lookupval) AS int) <> CAST((SELECT Count(T1.T1)
+                                                                FROM regexp_split_to_table(pvar_linkedrequirement, ',')  AS T1) AS int))
+                                                                THEN
+                                                                        pvar_returnMessage := pvar_returnMessage || ' linkedrequirement value is invalid';
 
 
-                                                                    END IF;
-                                                                    END IF;
+                                                           END IF;
+                                                           END IF;
 IF(pvar_prioritylevel is not null AND pvar_prioritylevel!='0' AND LENGTH(pvar_prioritylevel)>0)
                                                             THEN                        
                                                                  if(CAST((SELECT Count(T1.T1) 
@@ -131,6 +131,20 @@ IF(pvar_prioritylevel is not null AND pvar_prioritylevel!='0' AND LENGTH(pvar_pr
                                                                 FROM regexp_split_to_table(pvar_prioritylevel, ',')  AS T1) AS int))
                                                                 THEN
                                                                         pvar_returnMessage := pvar_returnMessage || 'prioritylevel value is invalid';
+
+
+                                                                END IF;
+                                                            END IF;
+IF(pvar_requirementtype is not null AND pvar_requirementtype!='0' AND LENGTH(pvar_requirementtype)>0)
+                                                            THEN                        
+                                                                 if(CAST((SELECT Count(T1.T1) 
+                                                                FROM regexp_split_to_table(pvar_requirementtype, ',') AS T1
+                                                                    INNER JOIN regexp_split_to_table((Select  fielddesc 
+                                                                from lookups  where fieldname='requirementtype'
+                                                                and entityname='Requirement' LIMIT 1), ',') AS T2 on T1.T1 = T2.T2) AS int) <> CAST((SELECT Count(T1.T1)
+                                                                FROM regexp_split_to_table(pvar_requirementtype, ',')  AS T1) AS int))
+                                                                THEN
+                                                                        pvar_returnMessage := pvar_returnMessage || 'requirementtype value is invalid';
 
 
                                                                 END IF;
@@ -159,6 +173,20 @@ IF(pvar_scopein is not null AND pvar_scopein!='0' AND LENGTH(pvar_scopein)>0)
                                                                 FROM regexp_split_to_table(pvar_scopein, ',')  AS T1) AS int))
                                                                 THEN
                                                                         pvar_returnMessage := pvar_returnMessage || 'scopein value is invalid';
+
+
+                                                                END IF;
+                                                            END IF;
+IF(pvar_sourcetype is not null AND pvar_sourcetype!='0' AND LENGTH(pvar_sourcetype)>0)
+                                                            THEN                        
+                                                                 if(CAST((SELECT Count(T1.T1) 
+                                                                FROM regexp_split_to_table(pvar_sourcetype, ',') AS T1
+                                                                    INNER JOIN regexp_split_to_table((Select  fielddesc 
+                                                                from lookups  where fieldname='sourcetype'
+                                                                and entityname='Requirement' LIMIT 1), ',') AS T2 on T1.T1 = T2.T2) AS int) <> CAST((SELECT Count(T1.T1)
+                                                                FROM regexp_split_to_table(pvar_sourcetype, ',')  AS T1) AS int))
+                                                                THEN
+                                                                        pvar_returnMessage := pvar_returnMessage || 'sourcetype value is invalid';
 
 
                                                                 END IF;
@@ -200,12 +228,12 @@ SELECT *,NOW(),pvar_modifieduser::uuid,'Modified' FROM Requirement
                     
                     UPDATE Requirement SET
                     project=pvar_project
-,parent=coalesce(pvar_parent,'')
-,requirementtype=pvar_requirementtype
 ,requirementno=pvar_requirementno
 ,requirementtitle=pvar_requirementtitle
+,requirementtype=pvar_requirementtype
 ,requirementdescription=pvar_requirementdescription
 ,detailedspecification=pvar_detailedspecification
+,linkedrequirement=coalesce(pvar_linkedrequirement,'')
 ,sourcetype=pvar_sourcetype
 ,sourcedetail=pvar_sourcedetail
 ,submittedby=pvar_submittedby

@@ -29,14 +29,14 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:04*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:25:44*/
 			  		 
               RETURN QUERY
 			  SELECT  
 				 Phase.tenantid
 ,tenant.businessname as _tenantname
 ,Phase.Phaseid
-,CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) as project
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project
 ,Phase.phasename
 ,Phase.phasedescription
 ,CAST(COALESCE(to_char(Phase.phasestartdate,'dd/MM/yyyy'),'') AS Varchar) as phasestartdate

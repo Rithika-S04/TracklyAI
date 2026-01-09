@@ -9,13 +9,12 @@
                                 )
 								RETURNS TABLE("Projectid" Varchar
 ,projectname Varchar
-,projectowner Varchar
-,projectstatus Varchar
+,projectno Varchar
 ) 
 						 		AS $BODY$
                                 declare lvar_tenantid varchar[];declare lstr_usersid varchar;
 								BEGIN
-								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:03*/
+								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:25:44*/
 							    
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -43,11 +42,11 @@
 	end if;
                                 RETURN QUERY        
 								SELECT  
-								CAST(Project.Projectid AS Varchar) as Projectid,CAST(Project.projectname AS Varchar) as projectname,CAST(Project.projectowner AS Varchar) as projectowner,CAST(Project.projectstatus AS Varchar) as projectstatus
+								CAST(Project.Projectid AS Varchar) as Projectid,CAST(Project.projectname AS Varchar) as projectname,CAST(Project.projectno AS Varchar) as projectno
 								FROM Project
 								 WHERE COALESCE(cast(Project.tenantid as varchar),'') = Any(lvar_tenantid) AND Project.isdeleted=false
- AND  ((pvar_searchterm is null)  or Project.projectname::varchar ilike pvar_searchterm or Project.projectowner::varchar ilike pvar_searchterm or Project.projectstatus::varchar ilike pvar_searchterm or  CAST(Project.Projectid AS Varchar) ilike pvar_searchterm)
- ORDER BY Project.projectstatus ASC
+ AND  ((pvar_searchterm is null)  or Project.projectname::varchar ilike pvar_searchterm or Project.projectno::varchar ilike pvar_searchterm or  CAST(Project.Projectid AS Varchar) ilike pvar_searchterm)
+ ORDER BY Project.projectno ASC
                                  limit pvar_pagesize
 offset pvar_pagenumber * pvar_pagesize;
 								

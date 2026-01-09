@@ -3,7 +3,6 @@ CREATE OR REPLACE FUNCTION "getById_sp_Task_bugdetails"(
 											 )
                                              RETURNS TABLE("Taskid" uuid,"Task_bugdetailsid" uuid ,bug uuid
 ,issuetitle Varchar
-,modules uuid
 ,issuedescription text
 ,issuescreenshort Varchar
 ,issuetype Varchar
@@ -20,7 +19,6 @@ CREATE OR REPLACE FUNCTION "getById_sp_Task_bugdetails"(
                                              ,Task_bugdetails.Task_bugdetailsid   
 											 ,Task_bugdetails.bug
 ,Task_bugdetails.issuetitle
-,Task_bugdetails.modules
 ,Task_bugdetails.issuedescription
 ,Task_bugdetails.issuescreenshort
 ,Task_bugdetails.issuetype

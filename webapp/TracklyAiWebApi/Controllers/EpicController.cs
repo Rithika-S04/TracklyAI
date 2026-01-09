@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:11
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:34
 				public class EpicController : BaseController
 				{
 				    public EpicController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -527,22 +527,6 @@ namespace TracklyAiWebApi.Controllers
 									return dtEpic;
 							}
 
-[HttpGet()]
-							[ActionName("lookup_change_Epic_requirement")]
-							public virtual System.Data.DataTable lookup_change_Epic_requirement(string Requirementid,string loginUserID="")
-							{
-									DataTable dtRequirement = new DataTable();
-									try
-									{
-										dtRequirement = objEpicDAL.lookup_change_Epic_requirement(Requirementid);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_change_Epic_requirement, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtRequirement;
-							}
 
 
 

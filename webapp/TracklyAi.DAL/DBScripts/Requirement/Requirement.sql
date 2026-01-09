@@ -4,13 +4,13 @@ Requirementid uuid  PRIMARY KEY
 ,tenantid uuid NULL
 ,viewertenantids Jsonb  NULL
 ,project uuid REFERENCES Project(Projectid) NOT NULL
-,parent Varchar(1080) DEFAULT '' NULL
-,requirementtype uuid REFERENCES RequirementType(RequirementTypeid) NULL
 ,requirementno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
 ,requirementtitle Varchar(128) NOT NULL
+,requirementtype Varchar(1080) NULL
 ,requirementdescription text NOT NULL
 ,detailedspecification text NULL
-,sourcetype uuid REFERENCES RequirementSourceType(RequirementSourceTypeid) NULL
+,linkedrequirement Varchar(1080) DEFAULT '' NULL
+,sourcetype Varchar(1080) NULL
 ,sourcedetail Varchar(128) NOT NULL
 ,submittedby uuid REFERENCES users(usersid) NOT NULL
 ,submitteddate Timestamp(3) NOT NULL

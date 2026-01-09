@@ -12,9 +12,9 @@ pvar_milestone  uuid
 ,
 pvar_requirement  uuid
 ,
-pvar_requirementdescription text
-,
 pvar_linkedrequirement Varchar(256)
+,
+pvar_epicno Varchar(256)
 ,
 pvar_epicname Varchar(128)
 ,
@@ -39,13 +39,19 @@ pvar_epicduedate date
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:10*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
 			  IF "Check_Authorization"(pvar_modifieduser, 'Epic', 'edit') THEN
 
 
 			  pvar_returnMessage:='';
 
-			  if EXISTS (SELECT * from Epic where upper(Epic.epicname) = upper(pvar_epicname) and Epic.tenantid=pvar_tenantid  and Epic.Epicid <> pvar_Epicid)
+			  if EXISTS (SELECT * from Epic where upper(Epic.epicno) = upper(pvar_epicno) and Epic.tenantid=pvar_tenantid  and Epic.Epicid <> pvar_Epicid)
+																THEN
+
+																  pvar_returnMessage := pvar_returnMessage||'Epic No Already Exists.';
+
+																END IF;
+if EXISTS (SELECT * from Epic where upper(Epic.epicname) = upper(pvar_epicname) and Epic.tenantid=pvar_tenantid  and Epic.Epicid <> pvar_Epicid)
 																THEN
 
 																  pvar_returnMessage := pvar_returnMessage||'Epic Name Already Exists.';
@@ -106,8 +112,8 @@ SELECT *,NOW(),pvar_modifieduser::uuid,'Modified' FROM Epic
 ,phase=pvar_phase
 ,milestone=pvar_milestone
 ,requirement=pvar_requirement
-,requirementdescription=pvar_requirementdescription
 ,linkedrequirement=coalesce(pvar_linkedrequirement,'')
+,epicno=pvar_epicno
 ,epicname=pvar_epicname
 ,epicdescription=pvar_epicdescription
 ,epicpriority=pvar_epicpriority

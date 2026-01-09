@@ -8,12 +8,12 @@
 ,_tenantname Varchar
 ,"Requirementid" uuid
 ,project Varchar
-,parent Varchar
-,requirementtype Varchar
 ,requirementno Varchar
 ,requirementtitle Varchar
+,requirementtype Varchar
 ,requirementdescription text
 ,detailedspecification text
+,linkedrequirement Varchar
 ,sourcetype Varchar
 ,sourcedetail Varchar
 ,submittedby Varchar
@@ -48,23 +48,23 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:23*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:27*/
 			  		 
               RETURN QUERY
 			  SELECT  
 				 Requirement.tenantid
 ,tenant.businessname as _tenantname
 ,Requirement.Requirementid
-,CAST(_Project.projectname||' '||_Project.projectdescription||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) as project
-,Requirement.parent
-,CAST(__RequirementType.requirementtype AS VARCHAR) as requirementtype
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project
 ,Requirement.requirementno
 ,Requirement.requirementtitle
+,Requirement.requirementtype
 ,Requirement.requirementdescription
 ,Requirement.detailedspecification
-,CAST(___RequirementSourceType.sourcetype AS VARCHAR) as sourcetype
+,Requirement.linkedrequirement
+,Requirement.sourcetype
 ,Requirement.sourcedetail
-,CAST(____users.username||' '||____users.userrole AS VARCHAR) as submittedby
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as submittedby
 ,CAST(COALESCE(to_char(Requirement.submitteddate,'dd/MM/yyyy HH24:MI'),'') AS Varchar) as submitteddate
 ,Requirement.prioritylevel
 ,Requirement.businessvalue
@@ -74,9 +74,9 @@
 ,Requirement.complexity
 ,Requirement.estimatedefforthour
 ,Requirement.stakeholder
-,CAST(_____users.username||' '||_____users.userrole AS VARCHAR) as primarystakeholder
-,CAST(______users.username||' '||______users.userrole AS VARCHAR) as businessowner
-,CAST(_______users.username||' '||_______users.userrole AS VARCHAR) as technicalowner
+,CAST(___users.username||' '||___users.userrole AS VARCHAR) as primarystakeholder
+,CAST(____users.username||' '||____users.userrole AS VARCHAR) as businessowner
+,CAST(_____users.username||' '||_____users.userrole AS VARCHAR) as technicalowner
 ,Requirement.rishlevel
 ,Requirement.riskdescription
 ,Requirement.constraintsin
@@ -142,12 +142,10 @@ INNER JOIN users ON users.usersid=Requirement_referenceslink_history.action_by
 			  FROM  Requirement 
  LEFT OUTER JOIN tenant ON Requirement.tenantid=tenant.tenantid
 INNER JOIN Project _Project ON Requirement.project=_Project.Projectid
-LEFT OUTER JOIN RequirementType __RequirementType ON Requirement.requirementtype=__RequirementType.RequirementTypeid
-LEFT OUTER JOIN RequirementSourceType ___RequirementSourceType ON Requirement.sourcetype=___RequirementSourceType.RequirementSourceTypeid
-INNER JOIN users ____users ON Requirement.submittedby=____users.usersid
-LEFT OUTER JOIN users _____users ON Requirement.primarystakeholder=_____users.usersid
-LEFT OUTER JOIN users ______users ON Requirement.businessowner=______users.usersid
-LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.usersid
+INNER JOIN users __users ON Requirement.submittedby=__users.usersid
+LEFT OUTER JOIN users ___users ON Requirement.primarystakeholder=___users.usersid
+LEFT OUTER JOIN users ____users ON Requirement.businessowner=____users.usersid
+LEFT OUTER JOIN users _____users ON Requirement.technicalowner=_____users.usersid
 
 			  WHERE CAST(Requirement.Requirementid AS Varchar)=pvar_Requirementid ;
 			  

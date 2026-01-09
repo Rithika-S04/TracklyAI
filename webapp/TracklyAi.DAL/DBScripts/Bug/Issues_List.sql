@@ -20,7 +20,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:09*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:35*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -55,20 +55,17 @@
                     FROM  Bug 
  LEFT OUTER JOIN tenant ON Bug.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Bug.project=_Project.Projectid
-LEFT OUTER JOIN Modules __Modules ON Bug.modules=__Modules.Modulesid
-LEFT OUTER JOIN users ___users ON Bug.reportedby=___users.usersid
+LEFT OUTER JOIN users __users ON Bug.reportedby=__users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Bug.tenantid as varchar), '') = Any(lvar_tenantid)) AND Bug.isdeleted=false
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issueno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Modules.project AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Bug.modulename AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuetitle AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuedescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuescreenshort AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuetype AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__users.username||' '||__users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Bug.reporteddate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.istriagged AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.reviewstatus AS VARCHAR) ilike pvar_searchterm)
@@ -87,15 +84,12 @@ LEFT OUTER JOIN users ___users ON Bug.reportedby=___users.usersid
 ,Bug.issueno
 ,Bug.project
 ,CAST(_Project.projectname AS VARCHAR) as project_master
-,Bug.modules
-,CAST(__Modules.project AS VARCHAR) as modules_master
-,Bug.modulename
 ,Bug.issuetitle
 ,Bug.issuedescription
 ,Bug.issuescreenshort
 ,Bug.issuetype
 ,Bug.reportedby
-,CAST(___users.username||' '||___users.userrole AS VARCHAR) as reportedby_master
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as reportedby_master
 ,CAST(COALESCE(to_char(Bug.reporteddate,'dd/MM/yyyy'),'') AS Varchar) as reporteddate
 ,Bug.istriagged
 ,Bug.reviewstatus
@@ -122,21 +116,18 @@ AND COALESCE(Bug_applicationdetails.isdeleted,false) = false
                     FROM  Bug 
  LEFT OUTER JOIN tenant ON Bug.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Bug.project=_Project.Projectid
-LEFT OUTER JOIN Modules __Modules ON Bug.modules=__Modules.Modulesid
-LEFT OUTER JOIN users ___users ON Bug.reportedby=___users.usersid
+LEFT OUTER JOIN users __users ON Bug.reportedby=__users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Bug.tenantid as varchar), '') = Any(lvar_tenantid)) AND Bug.isdeleted=false
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issueno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Modules.project AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Bug.modulename AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuetitle AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuedescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuescreenshort AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.issuetype AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__users.username||' '||__users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Bug.reporteddate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.istriagged AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Bug.reviewstatus AS VARCHAR) ilike pvar_searchterm)
@@ -152,15 +143,13 @@ LEFT OUTER JOIN users ___users ON Bug.reportedby=___users.usersid
                       WHEN 'issueno' THEN Bug.issueno::TEXT
 WHEN 'issueno' THEN Bug.issueno::TEXT
 WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'modules' THEN __Modules.project::TEXT
-WHEN 'modulename' THEN Bug.modulename::TEXT
 WHEN 'issuetitle' THEN Bug.issuetitle::TEXT
 WHEN 'issuedescription' THEN Bug.issuedescription::TEXT
 WHEN 'issuedescription' THEN Bug.issuedescription::TEXT
 WHEN 'issuescreenshort' THEN Bug.issuescreenshort::TEXT
 WHEN 'issuescreenshort' THEN Bug.issuescreenshort::TEXT
 WHEN 'issuetype' THEN Bug.issuetype::TEXT
-WHEN 'reportedby' THEN ___users.username||' '||___users.userrole::TEXT
+WHEN 'reportedby' THEN __users.username||' '||__users.userrole::TEXT
 WHEN 'istriagged' THEN Bug.istriagged::TEXT
 WHEN 'reviewstatus' THEN Bug.reviewstatus::TEXT
 WHEN 'testerstatus' THEN Bug.testerstatus::TEXT
@@ -199,15 +188,13 @@ WHEN 'testingcloseddate' THEN Bug.testingcloseddate
                       WHEN 'issueno' THEN Bug.issueno::TEXT
 WHEN 'issueno' THEN Bug.issueno::TEXT
 WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'modules' THEN __Modules.project::TEXT
-WHEN 'modulename' THEN Bug.modulename::TEXT
 WHEN 'issuetitle' THEN Bug.issuetitle::TEXT
 WHEN 'issuedescription' THEN Bug.issuedescription::TEXT
 WHEN 'issuedescription' THEN Bug.issuedescription::TEXT
 WHEN 'issuescreenshort' THEN Bug.issuescreenshort::TEXT
 WHEN 'issuescreenshort' THEN Bug.issuescreenshort::TEXT
 WHEN 'issuetype' THEN Bug.issuetype::TEXT
-WHEN 'reportedby' THEN ___users.username||' '||___users.userrole::TEXT
+WHEN 'reportedby' THEN __users.username||' '||__users.userrole::TEXT
 WHEN 'istriagged' THEN Bug.istriagged::TEXT
 WHEN 'reviewstatus' THEN Bug.reviewstatus::TEXT
 WHEN 'testerstatus' THEN Bug.testerstatus::TEXT

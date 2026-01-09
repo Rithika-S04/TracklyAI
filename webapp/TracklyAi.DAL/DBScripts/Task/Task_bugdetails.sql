@@ -5,7 +5,6 @@ Task_bugdetailsid uuid PRIMARY KEY
 ,record_order int
 ,bug uuid REFERENCES Bug(Bugid) NULL
 ,issuetitle Varchar(128) NULL
-,modules uuid REFERENCES Modules(Modulesid) NULL
 ,issuedescription text NULL
 ,issuescreenshort Varchar(4000) NULL
 ,issuetype Varchar(1080) NULL

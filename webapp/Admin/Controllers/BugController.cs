@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:10
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:37
 				
                 
                 
@@ -413,13 +413,6 @@ public virtual async Task<IActionResult> Remove_Issues(string Bugid)
 											}
 											 
 											[HttpGet()]
-											public virtual async Task<string> get_all_Modules(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
-											{
-											 
-											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Modules/get_all_Modules?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-											}
-											 
-											[HttpGet()]
 											public virtual async Task<string> get_all_users(string tenantid)
 											{
 											 
@@ -440,12 +433,6 @@ public virtual async Task<IActionResult> Remove_Issues(string Bugid)
                         return await ApiClient.Get_ApiValues(getHttpClient(), "api/Bug/lookup_Bug_project?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
                     }
 [HttpGet()]
-                    public virtual async Task<string> lookup_Bug_modules(String tenantid,String project,string searchterm, int? pagesize, int? pagenumber)
-                    {
-                        
-                        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Bug/lookup_Bug_modules?tenantid="+tenantid+"&project="+project+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-                    }
-[HttpGet()]
 			    public virtual async Task<string> lookup_Bug_reportedby(String tenantid)
 			    {
                     
@@ -454,11 +441,6 @@ public virtual async Task<IActionResult> Remove_Issues(string Bugid)
 
 
 
-[HttpGet()]
-			public virtual async Task<string> lookup_change_Bug_modules(string Modulesid)
-			{
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Bug/lookup_change_Bug_modules?Modulesid="+Modulesid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-			}
 
 
 

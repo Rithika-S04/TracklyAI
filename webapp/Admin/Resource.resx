@@ -92,8 +92,6 @@
     <value>Add Meeting Type</value>
   </data><data name="addmilestone" xml:space="preserve">
     <value>Add Milestone</value>
-  </data><data name="addmodules" xml:space="preserve">
-    <value>Add Modules</value>
   </data><data name="addphase" xml:space="preserve">
     <value>Add Phase</value>
   </data><data name="addpr" xml:space="preserve">
@@ -110,16 +108,14 @@
     <value>Add RCA</value>
   </data><data name="addrequirement" xml:space="preserve">
     <value>Add Requirement</value>
-  </data><data name="addrequirementsourcetype" xml:space="preserve">
-    <value>Add Requirement Source Type</value>
-  </data><data name="addrequirementtype" xml:space="preserve">
-    <value>Add Requirement Type</value>
   </data><data name="address" xml:space="preserve">
     <value>Address</value>
   </data><data name="addsprint" xml:space="preserve">
     <value>Add Sprint</value>
   </data><data name="addstateinfo" xml:space="preserve">
     <value>Add State Info</value>
+  </data><data name="addstory" xml:space="preserve">
+    <value>Add Story</value>
   </data><data name="addsupportrequest" xml:space="preserve">
     <value>Add SupportRequest</value>
   </data><data name="addtask" xml:space="preserve">
@@ -192,10 +188,6 @@
     <value>Issue Type</value>
   </data><data name="bug_istriagged" xml:space="preserve">
     <value>Is Triagged</value>
-  </data><data name="bug_modulename" xml:space="preserve">
-    <value>Module Name</value>
-  </data><data name="bug_modules" xml:space="preserve">
-    <value>Module</value>
   </data><data name="bug_project" xml:space="preserve">
     <value>Project</value>
   </data><data name="bug_reportedby" xml:space="preserve">
@@ -310,8 +302,6 @@
     <value>Currency List</value>
   </data><data name="customerfeedback" xml:space="preserve">
     <value>Customer Feedback</value>
-  </data><data name="customtasklist" xml:space="preserve">
-    <value>Custom Task List</value>
   </data><data name="databasedetails" xml:space="preserve">
     <value>Database Details</value>
   </data><data name="databasedetails" xml:space="preserve">
@@ -386,8 +376,6 @@
     <value>Detail Meeting Type</value>
   </data><data name="detailmilestone" xml:space="preserve">
     <value>Detail Milestone</value>
-  </data><data name="detailmodules" xml:space="preserve">
-    <value>Detail Modules</value>
   </data><data name="detailphase" xml:space="preserve">
     <value>Detail Phase</value>
   </data><data name="detailpr" xml:space="preserve">
@@ -404,16 +392,14 @@
     <value>Detail RCA</value>
   </data><data name="detailrequirement" xml:space="preserve">
     <value>Detail Requirement</value>
-  </data><data name="detailrequirementsourcetype" xml:space="preserve">
-    <value>Detail Requirement Source Type</value>
-  </data><data name="detailrequirementtype" xml:space="preserve">
-    <value>Detail Requirement Type</value>
   </data><data name="details" xml:space="preserve">
     <value>Details</value>
   </data><data name="detailsprint" xml:space="preserve">
     <value>Detail Sprint</value>
   </data><data name="detailstateinfo" xml:space="preserve">
     <value>Detail State Info</value>
+  </data><data name="detailstory" xml:space="preserve">
+    <value>Detail Story</value>
   </data><data name="detailsupportrequest" xml:space="preserve">
     <value>Detail SupportRequest</value>
   </data><data name="detailtask" xml:space="preserve">
@@ -460,6 +446,8 @@
     <value>Epic Due Date</value>
   </data><data name="epic_epicname" xml:space="preserve">
     <value>Epic Name</value>
+  </data><data name="epic_epicno" xml:space="preserve">
+    <value>Epic No</value>
   </data><data name="epic_epicowner" xml:space="preserve">
     <value>Epic Owner</value>
   </data><data name="epic_epicpriority" xml:space="preserve">
@@ -478,8 +466,6 @@
     <value>Project</value>
   </data><data name="epic_requirement" xml:space="preserve">
     <value>Requirement</value>
-  </data><data name="epic_requirementdescription" xml:space="preserve">
-    <value>Requirement Description</value>
   </data><data name="epicdetails" xml:space="preserve">
     <value>Epic Details</value>
   </data><data name="epiclist" xml:space="preserve">
@@ -708,24 +694,12 @@
     <value>Project</value>
   </data><data name="milestonelist" xml:space="preserve">
     <value>Milestone List</value>
-  </data><data name="modules" xml:space="preserve">
-    <value>Modules</value>
-  </data><data name="modules_moduledescription" xml:space="preserve">
-    <value>Module Description</value>
-  </data><data name="modules_modulename" xml:space="preserve">
-    <value>Module Name</value>
-  </data><data name="modules_project" xml:space="preserve">
-    <value>Project</value>
-  </data><data name="moduleslist" xml:space="preserve">
-    <value>Modules List</value>
   </data><data name="monitoring" xml:space="preserve">
     <value>Monitoring</value>
   </data><data name="notesstatus" xml:space="preserve">
     <value>Notes Status</value>
   </data><data name="organizationadmin" xml:space="preserve">
     <value>Organization Admin</value>
-  </data><data name="parentrequirementid" xml:space="preserve">
-    <value>Parent Requirementid</value>
   </data><data name="performancetracking" xml:space="preserve">
     <value>Performance Tracking</value>
   </data><data name="phase" xml:space="preserve">
@@ -808,6 +782,8 @@
     <value>Project Description</value>
   </data><data name="project_projectname" xml:space="preserve">
     <value>Project Name</value>
+  </data><data name="project_projectno" xml:space="preserve">
+    <value>Project No</value>
   </data><data name="project_projectowner" xml:space="preserve">
     <value>Project Owner</value>
   </data><data name="project_projectstatus" xml:space="preserve">
@@ -829,7 +805,7 @@
   </data><data name="projectcategorylist" xml:space="preserve">
     <value>Project Category List</value>
   </data><data name="projectdetails" xml:space="preserve">
-    <value>Project Details </value>
+    <value>Project Details</value>
   </data><data name="projectlist" xml:space="preserve">
     <value>Project List</value>
   </data><data name="projectmanager" xml:space="preserve">
@@ -974,8 +950,6 @@
     <value>Remove Meeting Type</value>
   </data><data name="removemilestone" xml:space="preserve">
     <value>Remove Milestone</value>
-  </data><data name="removemodules" xml:space="preserve">
-    <value>Remove Modules</value>
   </data><data name="removeorganization" xml:space="preserve">
     <value>Remove Organization</value>
   </data><data name="removephase" xml:space="preserve">
@@ -994,14 +968,12 @@
     <value>Remove RCA</value>
   </data><data name="removerequirement" xml:space="preserve">
     <value>Remove Requirement</value>
-  </data><data name="removerequirementsourcetype" xml:space="preserve">
-    <value>Remove Requirement Source Type</value>
-  </data><data name="removerequirementtype" xml:space="preserve">
-    <value>Remove Requirement Type</value>
   </data><data name="removesprint" xml:space="preserve">
     <value>Remove Sprint</value>
   </data><data name="removestateinfo" xml:space="preserve">
     <value>Remove State Info</value>
+  </data><data name="removestory" xml:space="preserve">
+    <value>Remove Story</value>
   </data><data name="removesupportrequest" xml:space="preserve">
     <value>Remove SupportRequest</value>
   </data><data name="removetask" xml:space="preserve">
@@ -1034,8 +1006,8 @@
     <value>Detailed Specification</value>
   </data><data name="requirement_estimatedefforthour" xml:space="preserve">
     <value>Estimated Effort Hours</value>
-  </data><data name="requirement_parent" xml:space="preserve">
-    <value>Parent</value>
+  </data><data name="requirement_linkedrequirement" xml:space="preserve">
+    <value>Linked Requirement</value>
   </data><data name="requirement_primarystakeholder" xml:space="preserve">
     <value>Primary Stakeholder</value>
   </data><data name="requirement_prioritylevel" xml:space="preserve">
@@ -1074,8 +1046,6 @@
     <value>Submitted Date</value>
   </data><data name="requirement_technicalowner" xml:space="preserve">
     <value>Technical Owner</value>
-  </data><data name="requirementclassification" xml:space="preserve">
-    <value>Requirement Classification</value>
   </data><data name="requirementinfo" xml:space="preserve">
     <value>Requirement Info</value>
   </data><data name="requirementlist" xml:space="preserve">
@@ -1084,26 +1054,6 @@
     <value>Requirements Analysis</value>
   </data><data name="requirementsgathering" xml:space="preserve">
     <value>Requirements Gathering</value>
-  </data><data name="requirementsourcetype" xml:space="preserve">
-    <value>Requirement Source Type</value>
-  </data><data name="requirementsourcetype" xml:space="preserve">
-    <value>RequirementSourceType</value>
-  </data><data name="requirementsourcetype_sourcetype" xml:space="preserve">
-    <value>Source Type</value>
-  </data><data name="requirementsourcetype_sourcetypedescription" xml:space="preserve">
-    <value>Source Type Description</value>
-  </data><data name="requirementsourcetypelist" xml:space="preserve">
-    <value>Requirement Source Type List</value>
-  </data><data name="requirementtype" xml:space="preserve">
-    <value>Requirement Type</value>
-  </data><data name="requirementtype" xml:space="preserve">
-    <value>RequirementType</value>
-  </data><data name="requirementtype_requirementtype" xml:space="preserve">
-    <value>Requirement Type</value>
-  </data><data name="requirementtype_requirementtypedescription" xml:space="preserve">
-    <value>Requirement Type Description</value>
-  </data><data name="requirementtypelist" xml:space="preserve">
-    <value>Requirement Type List</value>
   </data><data name="resourceallocation" xml:space="preserve">
     <value>Resource Allocation</value>
   </data><data name="review" xml:space="preserve">
@@ -1150,6 +1100,8 @@
     <value>Source And Ownership</value>
   </data><data name="sprint" xml:space="preserve">
     <value>Sprint</value>
+  </data><data name="sprint_epic" xml:space="preserve">
+    <value>Epic</value>
   </data><data name="sprint_project" xml:space="preserve">
     <value>Project</value>
   </data><data name="sprint_retrospectivenote" xml:space="preserve">
@@ -1160,6 +1112,8 @@
     <value>Sprint Goal</value>
   </data><data name="sprint_sprintname" xml:space="preserve">
     <value>Sprint Name</value>
+  </data><data name="sprint_sprintno" xml:space="preserve">
+    <value>Sprint No</value>
   </data><data name="sprint_sprintreviewdate" xml:space="preserve">
     <value>Sprint Review Date</value>
   </data><data name="sprint_sprintstartdate" xml:space="preserve">
@@ -1168,8 +1122,14 @@
     <value>Sprint Status</value>
   </data><data name="sprint_sprintvelocity" xml:space="preserve">
     <value>Sprint Velocity</value>
+  </data><data name="sprint_story" xml:space="preserve">
+    <value>Story</value>
+  </data><data name="sprint_task" xml:space="preserve">
+    <value>Task</value>
   </data><data name="sprint_teammember" xml:space="preserve">
     <value>Team Members</value>
+  </data><data name="sprintcomponent" xml:space="preserve">
+    <value>Sprint Component</value>
   </data><data name="sprintdetails" xml:space="preserve">
     <value>Sprint Details</value>
   </data><data name="sprintlist" xml:space="preserve">
@@ -1192,6 +1152,38 @@
     <value>State Info List</value>
   </data><data name="status" xml:space="preserve">
     <value>Status</value>
+  </data><data name="story" xml:space="preserve">
+    <value>Story</value>
+  </data><data name="story_description" xml:space="preserve">
+    <value>Description</value>
+  </data><data name="story_duedate" xml:space="preserve">
+    <value>Due Date</value>
+  </data><data name="story_epic" xml:space="preserve">
+    <value>Epic</value>
+  </data><data name="story_estimatedhours" xml:space="preserve">
+    <value>Estimated Hours</value>
+  </data><data name="story_priority" xml:space="preserve">
+    <value>Priority</value>
+  </data><data name="story_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="story_requirement" xml:space="preserve">
+    <value>Requirement</value>
+  </data><data name="story_startdate" xml:space="preserve">
+    <value>Start Date</value>
+  </data><data name="story_storyno" xml:space="preserve">
+    <value>Story No</value>
+  </data><data name="story_storypoints" xml:space="preserve">
+    <value>Story Points</value>
+  </data><data name="story_storystatus" xml:space="preserve">
+    <value>Story Status</value>
+  </data><data name="story_storytype" xml:space="preserve">
+    <value>Story Type</value>
+  </data><data name="story_userstorystatement" xml:space="preserve">
+    <value>User Story Statement</value>
+  </data><data name="storydetails" xml:space="preserve">
+    <value>Story Details</value>
+  </data><data name="storylist" xml:space="preserve">
+    <value>Story List</value>
   </data><data name="submit" xml:space="preserve">
     <value>Submit</value>
   </data><data name="support" xml:space="preserve">
@@ -1246,8 +1238,6 @@
     <value>Issue Type</value>
   </data><data name="task_bugdetails_istriagged" xml:space="preserve">
     <value>Is Triagged</value>
-  </data><data name="task_bugdetails_modules" xml:space="preserve">
-    <value>Module</value>
   </data><data name="task_bugdetails_reportedby" xml:space="preserve">
     <value>Reported By</value>
   </data><data name="task_bugdetails_reviewstatus" xml:space="preserve">
@@ -1270,8 +1260,6 @@
     <value>Due Date</value>
   </data><data name="task_linkedtask" xml:space="preserve">
     <value>Linked Task</value>
-  </data><data name="task_moduledescription" xml:space="preserve">
-    <value>Module Description</value>
   </data><data name="task_notifyuser" xml:space="preserve">
     <value>Notify users</value>
   </data><data name="task_owner" xml:space="preserve">
@@ -1280,10 +1268,6 @@
     <value>Priority</value>
   </data><data name="task_project" xml:space="preserve">
     <value>Project</value>
-  </data><data name="task_projectdescription" xml:space="preserve">
-    <value>Project Description</value>
-  </data><data name="task_projectmodule" xml:space="preserve">
-    <value>Project Module</value>
   </data><data name="task_reminderdate" xml:space="preserve">
     <value>Reminder Date</value>
   </data><data name="task_remindertype" xml:space="preserve">
@@ -1292,6 +1276,8 @@
     <value>Reminder When</value>
   </data><data name="task_startdate" xml:space="preserve">
     <value>Start Date</value>
+  </data><data name="task_story" xml:space="preserve">
+    <value>Story</value>
   </data><data name="task_supportdetails_attachement" xml:space="preserve">
     <value>Attachements</value>
   </data><data name="task_supportdetails_project" xml:space="preserve">
@@ -1310,8 +1296,8 @@
     <value>Task Description</value>
   </data><data name="task_taskname" xml:space="preserve">
     <value>Task Name</value>
-  </data><data name="task_tasknumber" xml:space="preserve">
-    <value>Task Number</value>
+  </data><data name="task_taskno" xml:space="preserve">
+    <value>Task No</value>
   </data><data name="task_taskstatus" xml:space="preserve">
     <value>Task Status</value>
   </data><data name="task_tasktype" xml:space="preserve">
@@ -1362,8 +1348,6 @@
     <value>Task Details</value>
   </data><data name="taskdetatils" xml:space="preserve">
     <value>Task Detatils</value>
-  </data><data name="taskinformation" xml:space="preserve">
-    <value> Task Information</value>
   </data><data name="tasklist" xml:space="preserve">
     <value>Task List</value>
   </data><data name="taskstatusdetails" xml:space="preserve">
@@ -1482,8 +1466,6 @@
     <value>Update Meeting Type</value>
   </data><data name="updatemilestone" xml:space="preserve">
     <value>Update Milestone</value>
-  </data><data name="updatemodules" xml:space="preserve">
-    <value>Update Modules</value>
   </data><data name="updateorganization" xml:space="preserve">
     <value>Update Organization</value>
   </data><data name="updatephase" xml:space="preserve">
@@ -1504,16 +1486,14 @@
     <value>Update RCA</value>
   </data><data name="updaterequirement" xml:space="preserve">
     <value>Update Requirement</value>
-  </data><data name="updaterequirementsourcetype" xml:space="preserve">
-    <value>Update Requirement Source Type</value>
-  </data><data name="updaterequirementtype" xml:space="preserve">
-    <value>Update Requirement Type</value>
   </data><data name="updates" xml:space="preserve">
     <value>Updates</value>
   </data><data name="updatesprint" xml:space="preserve">
     <value>Update Sprint</value>
   </data><data name="updatestateinfo" xml:space="preserve">
     <value>Update State Info</value>
+  </data><data name="updatestory" xml:space="preserve">
+    <value>Update Story</value>
   </data><data name="updatesupportrequest" xml:space="preserve">
     <value>Update SupportRequest</value>
   </data><data name="updatetask" xml:space="preserve">

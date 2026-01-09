@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:18
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:53:48
 			    public class SprintDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -32,7 +32,7 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Sprint\"(@pvar_sprintid,@pvar_tenantid,@pvar_project,@pvar_sprintname,@pvar_sprintstartdate,@pvar_sprintenddate,@pvar_sprintgoal,@pvar_sprintvelocity,@pvar_sprintstatus,@pvar_teammember,@pvar_retrospectivenote,@pvar_sprintreviewdate,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Sprint\"(@pvar_sprintid,@pvar_tenantid,@pvar_project,@pvar_sprintno,@pvar_sprintname,@pvar_sprintstartdate,@pvar_sprintenddate,@pvar_sprintgoal,@pvar_sprintvelocity,@pvar_sprintstatus,@pvar_teammember,@pvar_retrospectivenote,@pvar_sprintreviewdate,@pvar_epic,@pvar_story,@pvar_task,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
@@ -40,6 +40,8 @@ namespace TracklyAi.DAL{
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_sprintno",NpgsqlDbType.Varchar,(object)model.sprintno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_sprintname",NpgsqlDbType.Varchar,(object)model.sprintname??DBNull.Value);
 
@@ -58,6 +60,12 @@ dbCommand.Parameters.AddWithValue("pvar_teammember",NpgsqlDbType.Varchar,(object
 dbCommand.Parameters.AddWithValue("pvar_retrospectivenote",NpgsqlDbType.Varchar,(object)model.retrospectivenote??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_sprintreviewdate",NpgsqlDbType.Date,(object)model.sprintreviewdate??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_epic",NpgsqlDbType.Varchar,(object)model.epic??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_story",NpgsqlDbType.Varchar,(object)model.story??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_task",NpgsqlDbType.Varchar,(object)model.task??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_createduser",NpgsqlDbType.Uuid,(object)model.createduser??DBNull.Value);	
 															
 										
@@ -135,13 +143,15 @@ public virtual SprintModel getById_Sprint(string Sprintid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Sprint\"(@pvar_sprintid,@pvar_tenantid,@pvar_project,@pvar_sprintname,@pvar_sprintstartdate,@pvar_sprintenddate,@pvar_sprintgoal,@pvar_sprintvelocity,@pvar_sprintstatus,@pvar_teammember,@pvar_retrospectivenote,@pvar_sprintreviewdate,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Sprint\"(@pvar_sprintid,@pvar_tenantid,@pvar_project,@pvar_sprintno,@pvar_sprintname,@pvar_sprintstartdate,@pvar_sprintenddate,@pvar_sprintgoal,@pvar_sprintvelocity,@pvar_sprintstatus,@pvar_teammember,@pvar_retrospectivenote,@pvar_sprintreviewdate,@pvar_epic,@pvar_story,@pvar_task,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
 															dbCommand.Parameters.AddWithValue("pvar_sprintid",NpgsqlDbType.Uuid,(object)model.Sprintid??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_sprintno",NpgsqlDbType.Varchar,(object)model.sprintno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_sprintname",NpgsqlDbType.Varchar,(object)model.sprintname??DBNull.Value);
 
@@ -160,6 +170,12 @@ dbCommand.Parameters.AddWithValue("pvar_teammember",NpgsqlDbType.Varchar,(object
 dbCommand.Parameters.AddWithValue("pvar_retrospectivenote",NpgsqlDbType.Varchar,(object)model.retrospectivenote??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_sprintreviewdate",NpgsqlDbType.Date,(object)model.sprintreviewdate??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_epic",NpgsqlDbType.Varchar,(object)model.epic??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_story",NpgsqlDbType.Varchar,(object)model.story??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_task",NpgsqlDbType.Varchar,(object)model.task??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_modifieduser",NpgsqlDbType.Uuid,model.modifieduser);	
 															
 										NpgsqlParameter outParm = new NpgsqlParameter("@returnMessage", NpgsqlDbType.Varchar)
@@ -222,34 +238,37 @@ public virtual string  Remove_Sprint(string id,string loginUserID)
 					return ResponseMessage;
 
 			   }
-public virtual System.Data.DataTable Sprint_List(string tenantid
-)
+public virtual JObject Sprint_List(string tenantid
+, int? pagesize=1000 , int? pagenumber=0,string searchterm="",string  sort_fields="")
 			  { 
-					DataTable dataTable = new DataTable();
-                DataSet dataSet = new DataSet(); 
-
+				  object dalResponse = null;
+			
 					try{
  
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
-								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Sprint_List\"(@pvar_tenantid)", npsql))
+								
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM\"Sprint_List\"(@pvar_tenantid,@pvar_pagesize,@pvar_pagenumber,@pvar_searchterm,@pvar_sort_fields)", npsql))
 								{
 									dbCommand.CommandType = CommandType.Text;
 									dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);
 
-									using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
-									{
-										dataSet.Reset();
-										dataAdapter.Fill(dataSet);
-										dataTable = dataSet.Tables[0];
-										if (dbCommand.Connection.State != ConnectionState.Closed)
-										{
-											dbCommand.Connection.Dispose();
-										}
-									}
+									dbCommand.Parameters.AddWithValue("pvar_pagesize",(object)pagesize??DBNull.Value);
+									dbCommand.Parameters.AddWithValue("pvar_pagenumber",(object)pagenumber??DBNull.Value);
+
+									dbCommand.Parameters.AddWithValue("pvar_searchterm",(object)searchterm??DBNull.Value);
+									if (sort_fields != null && sort_fields.Length > 2)
+									dbCommand.Parameters.AddWithValue("pvar_sort_fields", NpgsqlDbType.Json, sort_fields);
+									else
+									dbCommand.Parameters.AddWithValue("pvar_sort_fields", NpgsqlDbType.Json, DBNull.Value);
+
+
+									npsql.Open();
+									dalResponse = dbCommand.ExecuteScalar();
+									npsql.Close();
+									
 								}
-								npsql.Close();
+								
 							}
 
 						 
@@ -259,7 +278,7 @@ public virtual System.Data.DataTable Sprint_List(string tenantid
 					}
 
 
-					return dataTable;	
+					return JObject.Parse(dalResponse.ToString());	
 
 
 					 
@@ -267,7 +286,7 @@ public virtual System.Data.DataTable Sprint_List(string tenantid
 			   }
 			   
 			 
-public virtual System.Data.DataTable get_all_Sprint(string tenantid)
+public virtual System.Data.DataTable get_all_Sprint(string tenantid,string searchterm="", int? pagesize=1000, int? pagenumber=0)
 			  { 
 
 				    DataTable dataTable = new DataTable();
@@ -282,7 +301,9 @@ public virtual System.Data.DataTable get_all_Sprint(string tenantid)
 								{
 									dbCommand.CommandType = CommandType.Text;
 									dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);
-									
+									dbCommand.Parameters.AddWithValue("pvar_searchterm", (object)searchterm?? DBNull.Value);
+                dbCommand.Parameters.AddWithValue("pvar_pagesize", (object)pagesize ?? DBNull.Value);
+                dbCommand.Parameters.AddWithValue("pvar_pagenumber", (object)pagenumber ?? DBNull.Value);
 									using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
 									{
 										dataSet.Reset();

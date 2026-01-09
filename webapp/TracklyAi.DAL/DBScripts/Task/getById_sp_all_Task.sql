@@ -7,11 +7,9 @@
                 tenantid uuid
 ,_tenantname Varchar
 ,"Taskid" uuid
-,tasknumber Varchar
 ,project Varchar
-,projectdescription text
-,projectmodule Varchar
-,moduledescription Varchar
+,story Varchar
+,taskno Varchar
 ,tasktype Varchar
 ,taskname Varchar
 ,taskdescription text
@@ -44,23 +42,21 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:39*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:34*/
 			  		 
               RETURN QUERY
 			  SELECT  
 				 Task.tenantid
 ,tenant.businessname as _tenantname
 ,Task.Taskid
-,Task.tasknumber
-,CAST(_Project.projectname AS VARCHAR) as project
-,Task.projectdescription
-,CAST(__Modules.modulename AS VARCHAR) as projectmodule
-,Task.moduledescription
-,CAST(___TaskType.tasktypename AS VARCHAR) as tasktype
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project
+,CAST(__Story.storyno AS VARCHAR) as story
+,Task.taskno
+,Task.tasktype
 ,Task.taskname
 ,Task.taskdescription
 ,Task.attachment
-,CAST(____users.username||' '||____users.userrole AS VARCHAR) as owner
+,CAST(___users.username||' '||___users.userrole AS VARCHAR) as owner
 ,CAST(COALESCE(to_char(Task.startdate,'dd/MM/yyyy'),'') AS Varchar) as startdate
 ,CAST(COALESCE(to_char(Task.duedate,'dd/MM/yyyy'),'') AS Varchar) as duedate
 ,Task.priority
@@ -80,19 +76,17 @@
 						(SELECT json_agg(J) FROM (SELECT   
 						CAST(_Bug.issueno AS VARCHAR) as "Bug"
 ,Task_bugdetails.issuetitle as "Issue Title"
-,CAST(__Modules.project AS VARCHAR) as "Module"
 ,Task_bugdetails.issuedescription as "Issue Description"
 ,Task_bugdetails.issuescreenshort as "Issue Screenshort"
 ,Task_bugdetails.issuetype as "Issue Type"
-,CAST(___users.username||' '||___users.userrole AS VARCHAR) as "Reported By"
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as "Reported By"
 ,Task_bugdetails.istriagged as "Is Triagged"
 ,Task_bugdetails.reviewstatus as "Review Status"
 
 							
 						FROM  Task_bugdetails 
 LEFT OUTER JOIN Bug _Bug ON Task_bugdetails.bug=_Bug.Bugid
-LEFT OUTER JOIN Modules __Modules ON Task_bugdetails.modules=__Modules.Modulesid
-LEFT OUTER JOIN users ___users ON Task_bugdetails.reportedby=___users.usersid
+LEFT OUTER JOIN users __users ON Task_bugdetails.reportedby=__users.usersid
 
 						WHERE Task.Taskid =Task_bugdetails.Taskid
 AND COALESCE(Task_bugdetails.isdeleted,false) = false 
@@ -139,11 +133,10 @@ AND COALESCE(Task_checklist.isdeleted,false) = false
                 SELECT   
                 CAST(_Bug.issueno AS VARCHAR) as "Bug"
 ,Task_bugdetails.issuetitle as "Issue Title"
-,CAST(__Modules.project AS VARCHAR) as "Module"
 ,Task_bugdetails.issuedescription as "Issue Description"
 ,Task_bugdetails.issuescreenshort as "Issue Screenshort"
 ,Task_bugdetails.issuetype as "Issue Type"
-,CAST(___users.username||' '||___users.userrole AS VARCHAR) as "Reported By"
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as "Reported By"
 ,Task_bugdetails.istriagged as "Is Triagged"
 ,Task_bugdetails.reviewstatus as "Review Status"
 
@@ -156,8 +149,7 @@ AND COALESCE(Task_checklist.isdeleted,false) = false
     
                 FROM  Task_bugdetails 
 LEFT OUTER JOIN Bug _Bug ON Task_bugdetails.bug=_Bug.Bugid
-LEFT OUTER JOIN Modules __Modules ON Task_bugdetails.modules=__Modules.Modulesid
-LEFT OUTER JOIN users ___users ON Task_bugdetails.reportedby=___users.usersid
+LEFT OUTER JOIN users __users ON Task_bugdetails.reportedby=__users.usersid
 INNER JOIN users ON users.usersid=Task_bugdetails.action_by
 
                 WHERE Task.Taskid =Task_bugdetails.Taskid
@@ -166,11 +158,10 @@ INNER JOIN users ON users.usersid=Task_bugdetails.action_by
                 SELECT   
                 CAST(_Bug.issueno AS VARCHAR) as "Bug"
 ,Task_bugdetails_history.issuetitle as "Issue Title"
-,CAST(__Modules.project AS VARCHAR) as "Module"
 ,Task_bugdetails_history.issuedescription as "Issue Description"
 ,Task_bugdetails_history.issuescreenshort as "Issue Screenshort"
 ,Task_bugdetails_history.issuetype as "Issue Type"
-,CAST(___users.username||' '||___users.userrole AS VARCHAR) as "Reported By"
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as "Reported By"
 ,Task_bugdetails_history.istriagged as "Is Triagged"
 ,Task_bugdetails_history.reviewstatus as "Review Status"
 
@@ -183,8 +174,7 @@ INNER JOIN users ON users.usersid=Task_bugdetails.action_by
     
                 FROM  Task_bugdetails_history 
 LEFT OUTER JOIN Bug _Bug ON Task_bugdetails_history.bug=_Bug.Bugid
-LEFT OUTER JOIN Modules __Modules ON Task_bugdetails_history.modules=__Modules.Modulesid
-LEFT OUTER JOIN users ___users ON Task_bugdetails_history.reportedby=___users.usersid
+LEFT OUTER JOIN users __users ON Task_bugdetails_history.reportedby=__users.usersid
 INNER JOIN users ON users.usersid=Task_bugdetails_history.action_by
 
                 WHERE Task.Taskid =Task_bugdetails_history.Taskid
@@ -295,9 +285,8 @@ INNER JOIN users ON users.usersid=Task_checklist_history.action_by
 			  FROM  Task 
  LEFT OUTER JOIN tenant ON Task.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Task.project=_Project.Projectid
-LEFT OUTER JOIN Modules __Modules ON Task.projectmodule=__Modules.Modulesid
-LEFT OUTER JOIN TaskType ___TaskType ON Task.tasktype=___TaskType.TaskTypeid
-LEFT OUTER JOIN users ____users ON Task.owner=____users.usersid
+LEFT OUTER JOIN Story __Story ON Task.story=__Story.Storyid
+LEFT OUTER JOIN users ___users ON Task.owner=___users.usersid
 
 			  WHERE CAST(Task.Taskid AS Varchar)=pvar_Taskid ;
 			  

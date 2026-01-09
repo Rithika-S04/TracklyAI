@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:39
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:34
 			public class TaskModel
 			{
 
@@ -13,20 +13,15 @@ namespace TracklyAi.Models{
 public System.Guid ?tenantid { get; set; }
 public String viewertenantids { get; set; }
 
-[xssFilter]
-public string tasknumber{ get; set; }
-
 public Guid? project	{ get; set; }
 
-[xssFilter]
-public string? projectdescription{ get; set; }
-
-public Guid? projectmodule	{ get; set; }
+public Guid? story	{ get; set; }
 
 [xssFilter]
-public string? moduledescription{ get; set; }
+public string taskno{ get; set; }
 
-public Guid? tasktype	{ get; set; }
+[xssFilter]
+public string? tasktype{ get; set; }
 
 [xssFilter]
 public string? taskname{ get; set; }
@@ -104,13 +99,11 @@ public bool isdeleted	{ get; set; }
 
 						 When(model => model.craftmyapp_actionmethodname == "Add_Task", () =>
                                     {
-                                        {RuleFor(m => m.tasknumber)
-.MaximumLength(256).WithMessage("The allowed length of Task Number is 256 characters or fewer")
+                                        {
+
+RuleFor(m => m.taskno)
+.MaximumLength(256).WithMessage("The allowed length of Task No is 256 characters or fewer")
 ;
-
-
-
-
 
 
 
@@ -143,13 +136,11 @@ RuleFor(m => m.checklistcount)
                                     });
 When(model => model.craftmyapp_actionmethodname == "Update_Task", () =>
                                     {
-                                        {RuleFor(m => m.tasknumber)
-.MaximumLength(256).WithMessage("The allowed length of Task Number is 256 characters or fewer")
+                                        {
+
+RuleFor(m => m.taskno)
+.MaximumLength(256).WithMessage("The allowed length of Task No is 256 characters or fewer")
 ;
-
-
-
-
 
 
 
@@ -199,8 +190,6 @@ public Guid? bug	{ get; set; }
 
 
 public string? issuetitle{ get; set; }
-
-public Guid? modules	{ get; set; }
 
 
 public string? issuedescription{ get; set; }

@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:24
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:28
 				public class RequirementController : BaseController
 				{
 				    public RequirementController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -412,8 +412,8 @@ namespace TracklyAiWebApi.Controllers
 									return dtRequirement;
 							}
 [HttpGet()]
-							[ActionName("lookup_Requirement_parent")]
-							public virtual System.Data.DataTable lookup_Requirement_parent(String tenantid,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
+							[ActionName("lookup_Requirement_linkedrequirement")]
+							public virtual System.Data.DataTable lookup_Requirement_linkedrequirement(String tenantid,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
 							{
 									DataTable dtRequirement = new DataTable();
 									try
@@ -431,11 +431,11 @@ namespace TracklyAiWebApi.Controllers
                 pageNumber = int.Parse(pagenumber);
                 pageNumber--;//0 based index for page numbers
             }
-										dtRequirement = objRequirementDAL.lookup_Requirement_parent(tenantid,searchterm,pageSize, pageNumber);
+										dtRequirement = objRequirementDAL.lookup_Requirement_linkedrequirement(tenantid,searchterm,pageSize, pageNumber);
 									}
 									catch (Exception ex)
 									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_Requirement_parent, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+										 _logger.LogError(ex,"An exception occurred in - lookup_Requirement_linkedrequirement, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
              
 									}
 									return dtRequirement;

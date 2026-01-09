@@ -11,8 +11,6 @@
 			 RETURNS TABLE(
                 issueno Varchar
 ,project uuid
-,modules uuid
-,modulename Varchar
 ,issuetitle Varchar
 ,issuedescription text
 ,issuescreenshort Varchar
@@ -39,7 +37,7 @@
                 declare lvar_tenantid varchar[];
                 declare lstr_usersid varchar;
                BEGIN
-              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:09*/
+              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:35*/
                
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -72,8 +70,6 @@
 
 				 Bug.issueno
 ,Bug.project
-,Bug.modules
-,Bug.modulename
 ,Bug.issuetitle
 ,Bug.issuedescription
 ,Bug.issuescreenshort
@@ -98,7 +94,7 @@
                  
 			   AND Bug.isdeleted=false
 			  
-		        AND (((pvar_searchterm is null) or COALESCE(Bug.Bugid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.issueno,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.modulename,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.issuetitle,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.issuedescription,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.testercomment,'') ilike pvar_searchterm)) 
+		        AND (((pvar_searchterm is null) or COALESCE(Bug.Bugid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.issueno,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.issuetitle,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.issuedescription,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Bug.testercomment,'') ilike pvar_searchterm)) 
                 limit pvar_pagesize offset pvar_pagenumber * pvar_pagesize;
 			 
 

@@ -1,5 +1,5 @@
 
-					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:51 -->
+					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:45 -->
 					@using Microsoft.AspNetCore.Http
 					@inject IHttpContextAccessor HttpContextAccessor
 					@using Microsoft.Extensions.Configuration
@@ -28,23 +28,14 @@
 							<br />
 							</div>
 							 
-				<div class="col-sm-12 col-xs-12 mt-3 TaskDetatils_craftmyapp_container"><!--form_group_div_block-->
+				<div class="col-sm-12 col-xs-12 mt-3 BasicInfo_craftmyapp_container"><!--form_group_div_block-->
 					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
 							<div class="card-head">
-								<header>@Resource.taskdetatils</header>
+								<header>@Resource.basicinfo</header>
 							</div>
 							<div class="card-body card-container-Padding-NoShadow">
 								<div class="row">
-										<div class="col-sm-3 col-xs-12 p-2 tasknumber_craftmyapp_viewcontainer">
-								<div>
-									<div class="form-group form-group--float-above my-3" > 
-										<label for="tasknumber">@Resource.task_tasknumber</label><br>
-										<span class="auto_cls_tasknumber"></span>
-										<i class="form-group__bar" ></i>
-									</div>
-								</div>
-							</div>
-<div class="col-sm-3 col-xs-12 p-2 project_craftmyapp_viewcontainer">
+										<div class="col-sm-3 col-xs-12 p-2 project_craftmyapp_viewcontainer">
 								<div>
 									<div class="form-group form-group--float-above my-3" > 
 										<label for="project">@Resource.task_project</label><br>
@@ -53,29 +44,35 @@
 									</div>
 								</div>
 							</div>
-<div class="col-sm-3 col-xs-12 p-2 projectdescription_craftmyapp_viewcontainer">
+<div class="col-sm-3 col-xs-12 p-2 story_craftmyapp_viewcontainer">
 								<div>
 									<div class="form-group form-group--float-above my-3" > 
-										<label for="projectdescription">@Resource.task_projectdescription</label><br>
-										<span class="auto_cls_projectdescription"></span>
+										<label for="story">@Resource.task_story</label><br>
+										<span class="auto_cls_story"></span>
 										<i class="form-group__bar" ></i>
 									</div>
 								</div>
 							</div>
-<div class="col-sm-3 col-xs-12 p-2 projectmodule_craftmyapp_viewcontainer">
-								<div>
-									<div class="form-group form-group--float-above my-3" > 
-										<label for="projectmodule">@Resource.task_projectmodule</label><br>
-										<span class="auto_cls_projectmodule"></span>
-										<i class="form-group__bar" ></i>
-									</div>
+
+
 								</div>
 							</div>
-<div class="col-sm-3 col-xs-12 p-2 moduledescription_craftmyapp_viewcontainer">
+					</div>
+				</div><!--form_group_div_block-->
+			 
+ 
+				<div class="col-sm-12 col-xs-12 mt-3 TaskDetatils_craftmyapp_container"><!--form_group_div_block-->
+					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
+							<div class="card-head">
+								<header>@Resource.taskdetatils</header>
+							</div>
+							<div class="card-body card-container-Padding-NoShadow">
+								<div class="row">
+										<div class="col-sm-3 col-xs-12 p-2 taskno_craftmyapp_viewcontainer">
 								<div>
 									<div class="form-group form-group--float-above my-3" > 
-										<label for="moduledescription">@Resource.task_moduledescription</label><br>
-										<span class="auto_cls_moduledescription"></span>
+										<label for="taskno">@Resource.task_taskno</label><br>
+										<span class="auto_cls_taskno"></span>
 										<i class="form-group__bar" ></i>
 									</div>
 								</div>
@@ -116,22 +113,7 @@
 									</div>
 								</div>
 							</div>
-
-
-								</div>
-							</div>
-					</div>
-				</div><!--form_group_div_block-->
-			 
- 
-				<div class="col-sm-12 col-xs-12 mt-3 TaskInformation_craftmyapp_container"><!--form_group_div_block-->
-					<div class="card card-blue card-section cma_section_band list_card_section list_card_tablet">
-							<div class="card-head">
-								<header>@Resource.taskinformation</header>
-							</div>
-							<div class="card-body card-container-Padding-NoShadow">
-								<div class="row">
-										<div class="col-sm-3 col-xs-12 p-2 owner_craftmyapp_viewcontainer">
+<div class="col-sm-3 col-xs-12 p-2 owner_craftmyapp_viewcontainer">
 								<div>
 									<div class="form-group form-group--float-above my-3" > 
 										<label for="owner">@Resource.task_owner</label><br>
@@ -252,7 +234,6 @@
 							<thead id="bugdetailsContainerHead">
 								<th>Bug</th>
 <th>Issue Title</th>
-<th>Module</th>
 <th>Issue Description</th>
 <th>Issue Screenshort</th>
 <th>Issue Type</th>

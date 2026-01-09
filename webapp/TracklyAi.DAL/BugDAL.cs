@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:10
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:36
 			    public class BugDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -71,7 +71,7 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Issues\"(@pvar_bugid,@pvar_tenantid,@pvar_issueno,@pvar_project,@pvar_modules,@pvar_modulename,@pvar_issuetitle,@pvar_issuedescription,@pvar_issuescreenshort,@pvar_issuetype,@pvar_reportedby,@pvar_reporteddate,@pvar_istriagged,@pvar_reviewstatus,@pvar_revieweddate,@pvar_testerstatus,@pvar_testercomment,@pvar_results,@pvar_testingcloseddate,@pvar_applicationdetails,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Issues\"(@pvar_bugid,@pvar_tenantid,@pvar_issueno,@pvar_project,@pvar_issuetitle,@pvar_issuedescription,@pvar_issuescreenshort,@pvar_issuetype,@pvar_reportedby,@pvar_reporteddate,@pvar_istriagged,@pvar_reviewstatus,@pvar_revieweddate,@pvar_testerstatus,@pvar_testercomment,@pvar_results,@pvar_testingcloseddate,@pvar_applicationdetails,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
@@ -81,10 +81,6 @@ dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)mode
 dbCommand.Parameters.AddWithValue("pvar_issueno",NpgsqlDbType.Varchar,(object)model.issueno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_modules",NpgsqlDbType.Uuid,(object)model.modules??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_modulename",NpgsqlDbType.Varchar,(object)model.modulename??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_issuetitle",NpgsqlDbType.Varchar,(object)model.issuetitle??DBNull.Value);
 
@@ -192,7 +188,7 @@ public virtual BugModel getById_Bug(string Bugid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Issues\"(@pvar_bugid,@pvar_tenantid,@pvar_issueno,@pvar_project,@pvar_modules,@pvar_modulename,@pvar_issuetitle,@pvar_issuedescription,@pvar_issuescreenshort,@pvar_issuetype,@pvar_reportedby,@pvar_reporteddate,@pvar_istriagged,@pvar_reviewstatus,@pvar_revieweddate,@pvar_testerstatus,@pvar_testercomment,@pvar_results,@pvar_testingcloseddate,@pvar_applicationdetails,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Issues\"(@pvar_bugid,@pvar_tenantid,@pvar_issueno,@pvar_project,@pvar_issuetitle,@pvar_issuedescription,@pvar_issuescreenshort,@pvar_issuetype,@pvar_reportedby,@pvar_reporteddate,@pvar_istriagged,@pvar_reviewstatus,@pvar_revieweddate,@pvar_testerstatus,@pvar_testercomment,@pvar_results,@pvar_testingcloseddate,@pvar_applicationdetails,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
 															dbCommand.Parameters.AddWithValue("pvar_bugid",NpgsqlDbType.Uuid,(object)model.Bugid??DBNull.Value);
@@ -201,10 +197,6 @@ dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)mode
 dbCommand.Parameters.AddWithValue("pvar_issueno",NpgsqlDbType.Varchar,(object)model.issueno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_modules",NpgsqlDbType.Uuid,(object)model.modules??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_modulename",NpgsqlDbType.Varchar,(object)model.modulename??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_issuetitle",NpgsqlDbType.Varchar,(object)model.issuetitle??DBNull.Value);
 
@@ -459,45 +451,6 @@ public virtual System.Data.DataTable lookup_Bug_project(String tenantid,string s
 									        }
 									        return dataTable;
 							        }
-public virtual System.Data.DataTable lookup_Bug_modules(String tenantid,String project,string searchterm="", int? pagesize=1000, int? pagenumber=0)
-							        {
-                                            DataSet dataSet = new DataSet();
-									        DataTable dataTable=new DataTable();
-									        try{
-
-                                        		        using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
-					                                    {
-						                                    npsql.Open();
-						                                    using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_Bug_modules\"(@pvar_tenantid,@pvar_project,@pvar_searchterm,@pvar_pagesize,@pvar_pagenumber)", npsql))
-						                                    {
-                                            
-                                                                dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);dbCommand.Parameters.AddWithValue("pvar_project",(object)project??DBNull.Value);  
-																dbCommand.Parameters.AddWithValue("pvar_searchterm", (object)searchterm?? DBNull.Value);
-                dbCommand.Parameters.AddWithValue("pvar_pagesize", (object)pagesize ?? DBNull.Value);
-                dbCommand.Parameters.AddWithValue("pvar_pagenumber", (object)pagenumber ?? DBNull.Value);
-																 
-                                                                dbCommand.CommandType = CommandType.Text;
-							                                    using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
-                                                                {
-                                                                    dataSet.Reset();
-                                                                    dataAdapter.Fill(dataSet);
-                                                                    dataTable = dataSet.Tables[0];
-                                                                    if (dbCommand.Connection.State != ConnectionState.Closed)
-												                    {
-													                    dbCommand.Connection.Dispose();
-												                    }
-                                                                }
-						                                    }
-						                                    npsql.Close();
-					                                    }
-			 
-
-										 
-									        }catch{
-										        throw;
-									        }
-									        return dataTable;
-							        }
 public virtual System.Data.DataTable lookup_Bug_reportedby(String tenantid)
 							        {
                                             DataSet dataSet = new DataSet();
@@ -536,42 +489,6 @@ public virtual System.Data.DataTable lookup_Bug_reportedby(String tenantid)
 									        return dataTable;
 							        }
 
-
-						public virtual System.Data.DataTable lookup_change_Bug_modules(string Modulesid)
-						{
-							DataTable dataTable=new DataTable();
-                            DataSet dataSet=new DataSet();
-							try
-							{
-								 	 
-                                    using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
-									{
-										npsql.Open();
-										using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_change_Bug_modules\"(@pvar_modulesid)", npsql))
-										{
-											dbCommand.CommandType = CommandType.Text;
-											dbCommand.Parameters.AddWithValue("pvar_modulesid",NpgsqlDbType.Varchar,(object)Modulesid??DBNull.Value);
-											using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
-											{
-												dataSet.Reset();
-												dataAdapter.Fill(dataSet);
-												dataTable = dataSet.Tables[0];
-												if (dbCommand.Connection.State != ConnectionState.Closed)
-												{
-													dbCommand.Connection.Dispose();
-												}
-											}
-										}
-										npsql.Close();
-									}
-
-								 
-							}catch{
-								throw;
-							}
-
-							return dataTable;
-						}
 
 
 

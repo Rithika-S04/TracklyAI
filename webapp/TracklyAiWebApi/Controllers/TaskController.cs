@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:40
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:35
 				public class TaskController : BaseController
 				{
 				    public TaskController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -350,8 +350,9 @@ namespace TracklyAiWebApi.Controllers
 			}
 [HttpGet()]
 			
-			[ActionName("Custom_Task_List")]
-			public virtual JObject Custom_Task_List(string tenantid
+			[ActionName("Task_List")]
+			public virtual JObject Task_List(string tenantid
+,string project=""
 ,string startdate_automatonfrom=""
 ,string startdate_automatonto=""
 ,string duedate_automatonfrom=""
@@ -365,7 +366,8 @@ namespace TracklyAiWebApi.Controllers
 					try
 					{
                         tenantid=pvar_tenantid;
-						jsonTask = objTaskDAL.Custom_Task_List( tenantid
+						jsonTask = objTaskDAL.Task_List( tenantid
+, project
 , startdate_automatonfrom
 , startdate_automatonto
 , duedate_automatonfrom
@@ -376,7 +378,7 @@ namespace TracklyAiWebApi.Controllers
 					}
 					catch (Exception ex)
 					{
-                             _logger.LogError(ex,"An exception occurred in - Custom_Task_List, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                             _logger.LogError(ex,"An exception occurred in - Task_List, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
                         
 					}
 					return jsonTask;
@@ -417,84 +419,9 @@ namespace TracklyAiWebApi.Controllers
 			   }
 [HttpGet()]
 			
-			[ActionName("count_of_Task_taskstatus")]
-			public virtual System.Data.DataTable count_of_Task_taskstatus(string tenantid
-,string startdate_automatonfrom=""
-,string startdate_automatonto=""
-,string duedate_automatonfrom=""
-,string duedate_automatonto=""
-,string priority=""
-,string taskstatus=""
-)
-			{
-					 
-				  	DataTable dtTask = new DataTable();
-					try
-					{
-                        tenantid=pvar_tenantid;
-						dtTask = objTaskDAL.count_of_Task_taskstatus( tenantid
-, startdate_automatonfrom
-, startdate_automatonto
-, duedate_automatonfrom
-, duedate_automatonto
-, priority
-, taskstatus
-);
-					}
-					catch (Exception ex)
-					{
-                          _logger.LogError(ex,"An exception occurred in - count_of_Task_taskstatus, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-                         
-					}
-					return dtTask;
-
-			   }
-			   
-[HttpGet()]
-			
-			[ActionName("Task_List")]
-			public virtual JObject Task_List(string tenantid
-,string project=""
-,string projectmodule=""
-,string startdate_automatonfrom=""
-,string startdate_automatonto=""
-,string duedate_automatonfrom=""
-,string duedate_automatonto=""
-,string priority=""
-,string taskstatus=""
-,string loginUserID="",int? pagesize=100 , int? pagenumber=0,string searchterm="",string  sort_fields = "")
-			{
-					 
-				  	JObject jsonTask = null;
-					try
-					{
-                        tenantid=pvar_tenantid;
-						jsonTask = objTaskDAL.Task_List( tenantid
-, project
-, projectmodule
-, startdate_automatonfrom
-, startdate_automatonto
-, duedate_automatonfrom
-, duedate_automatonto
-, priority
-, taskstatus
-,pagesize,pagenumber,searchterm,sort_fields);
-					}
-					catch (Exception ex)
-					{
-                             _logger.LogError(ex,"An exception occurred in - Task_List, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-                        
-					}
-					return jsonTask;
-
-			   }
-			   
-[HttpGet()]
-			
 			[ActionName("count_of_Task_project")]
 			public virtual System.Data.DataTable count_of_Task_project(string tenantid
 ,string project=""
-,string projectmodule=""
 ,string startdate_automatonfrom=""
 ,string startdate_automatonto=""
 ,string duedate_automatonfrom=""
@@ -510,7 +437,6 @@ namespace TracklyAiWebApi.Controllers
                         tenantid=pvar_tenantid;
 						dtTask = objTaskDAL.count_of_Task_project( tenantid
 , project
-, projectmodule
 , startdate_automatonfrom
 , startdate_automatonto
 , duedate_automatonfrom
@@ -575,8 +501,8 @@ namespace TracklyAiWebApi.Controllers
 									return dtTask;
 							}
 [HttpGet()]
-							[ActionName("lookup_Task_projectmodule")]
-							public virtual System.Data.DataTable lookup_Task_projectmodule(String tenantid,String project,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
+							[ActionName("lookup_Task_story")]
+							public virtual System.Data.DataTable lookup_Task_story(String tenantid,String project,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
 							{
 									DataTable dtTask = new DataTable();
 									try
@@ -594,29 +520,11 @@ namespace TracklyAiWebApi.Controllers
                 pageNumber = int.Parse(pagenumber);
                 pageNumber--;//0 based index for page numbers
             }
-										dtTask = objTaskDAL.lookup_Task_projectmodule(tenantid,project,searchterm,pageSize, pageNumber);
+										dtTask = objTaskDAL.lookup_Task_story(tenantid,project,searchterm,pageSize, pageNumber);
 									}
 									catch (Exception ex)
 									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_Task_projectmodule, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtTask;
-							}
-[HttpGet()]
-							[ActionName("lookup_Task_tasktype")]
-							public virtual System.Data.DataTable lookup_Task_tasktype(string loginUserID="")
-							{
-									DataTable dtTask = new DataTable();
-									try
-									{   
-                                        
-                                        
-										dtTask = objTaskDAL.lookup_Task_tasktype();
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_Task_tasktype, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+										 _logger.LogError(ex,"An exception occurred in - lookup_Task_story, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
              
 									}
 									return dtTask;
@@ -682,35 +590,6 @@ namespace TracklyAiWebApi.Controllers
 									catch (Exception ex)
 									{
 										 _logger.LogError(ex,"An exception occurred in - lookup_Task_bugdetails_bug, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtTask;
-							}
-[HttpGet()]
-							[ActionName("lookup_Task_bugdetails_modules")]
-							public virtual System.Data.DataTable lookup_Task_bugdetails_modules(String tenantid,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
-							{
-									DataTable dtTask = new DataTable();
-									try
-									{   
-                                        tenantid=pvar_tenantid;
-                                        int? pageSize = null;
-            if (!string.IsNullOrEmpty(pagesize))
-            {
-                pageSize = int.Parse(pagesize);
-            }
-
-            int? pageNumber = null;
-            if (!string.IsNullOrEmpty(pagenumber))
-            {
-                pageNumber = int.Parse(pagenumber);
-                pageNumber--;//0 based index for page numbers
-            }
-										dtTask = objTaskDAL.lookup_Task_bugdetails_modules(tenantid,searchterm,pageSize, pageNumber);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_Task_bugdetails_modules, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
              
 									}
 									return dtTask;
@@ -810,38 +689,6 @@ namespace TracklyAiWebApi.Controllers
 									return dtTask;
 							}
 
-[HttpGet()]
-							[ActionName("lookup_change_Task_projectmodule")]
-							public virtual System.Data.DataTable lookup_change_Task_projectmodule(string Modulesid,string loginUserID="")
-							{
-									DataTable dtModules = new DataTable();
-									try
-									{
-										dtModules = objTaskDAL.lookup_change_Task_projectmodule(Modulesid);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_change_Task_projectmodule, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtModules;
-							}
-[HttpGet()]
-							[ActionName("lookup_change_Task_project")]
-							public virtual System.Data.DataTable lookup_change_Task_project(string Projectid,string loginUserID="")
-							{
-									DataTable dtProject = new DataTable();
-									try
-									{
-										dtProject = objTaskDAL.lookup_change_Task_project(Projectid);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_change_Task_project, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtProject;
-							}
 
 [HttpGet()]
 							[ActionName("lookup_change_supportdetails_Task_project")]
@@ -874,22 +721,6 @@ namespace TracklyAiWebApi.Controllers
              
 									}
 									return dtSupportRequest;
-							}
-[HttpGet()]
-							[ActionName("lookup_change_bugdetails_Task_modules")]
-							public virtual System.Data.DataTable lookup_change_bugdetails_Task_modules(string Modulesid,string loginUserID="")
-							{
-									DataTable dtModules = new DataTable();
-									try
-									{
-										dtModules = objTaskDAL.lookup_change_bugdetails_Task_modules(Modulesid);
-									}
-									catch (Exception ex)
-									{
-									  _logger.LogError(ex,"An exception occurred in - lookup_change_bugdetails_Task_modules, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtModules;
 							}
 [HttpGet()]
 							[ActionName("lookup_change_bugdetails_Task_bug")]

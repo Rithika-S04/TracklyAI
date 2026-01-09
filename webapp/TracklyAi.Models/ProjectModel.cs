@@ -5,13 +5,16 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:19
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07
 			public class ProjectModel
 			{
 
 			 public System.Guid ?Projectid	{ get; set; }
 public System.Guid ?tenantid { get; set; }
 public String viewertenantids { get; set; }
+
+[xssFilter]
+public string projectno{ get; set; }
 
 [xssFilter]
 public string? projectname{ get; set; }
@@ -66,7 +69,10 @@ public bool isdeleted	{ get; set; }
 
 						 When(model => model.craftmyapp_actionmethodname == "Add_Project", () =>
                                     {
-                                        {
+                                        {RuleFor(m => m.projectno)
+.MaximumLength(256).WithMessage("The allowed length of Project No is 256 characters or fewer")
+;
+
 
 
 
@@ -94,7 +100,10 @@ RuleFor(m => m.deadline)
                                     });
 When(model => model.craftmyapp_actionmethodname == "Update_Project", () =>
                                     {
-                                        {
+                                        {RuleFor(m => m.projectno)
+.MaximumLength(256).WithMessage("The allowed length of Project No is 256 characters or fewer")
+;
+
 
 
 

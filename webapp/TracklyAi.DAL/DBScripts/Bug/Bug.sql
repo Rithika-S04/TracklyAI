@@ -5,8 +5,6 @@ Bugid uuid  PRIMARY KEY
 ,viewertenantids Jsonb  NULL
 ,issueno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
 ,project uuid REFERENCES Project(Projectid) NULL
-,modules uuid REFERENCES Modules(Modulesid) NULL
-,modulename Varchar(128) NULL
 ,issuetitle Varchar(128) NULL
 ,issuedescription text NULL
 ,issuescreenshort Varchar(4000) NULL

@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:18
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:53:48
 				public class SprintController : BaseController
 				{
 				    public SprintController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -294,43 +294,54 @@ namespace TracklyAiWebApi.Controllers
 [HttpGet()]
 			
 			[ActionName("Sprint_List")]
-			public virtual System.Data.DataTable Sprint_List(string tenantid
-)
+			public virtual JObject Sprint_List(string tenantid
+,string loginUserID="",int? pagesize=100 , int? pagenumber=0,string searchterm="",string  sort_fields = "")
 			{
 					 
-				  	DataTable dtSprint = new DataTable();
+				  	JObject jsonSprint = null;
 					try
 					{
                         tenantid=pvar_tenantid;
-						dtSprint = objSprintDAL.Sprint_List( tenantid
-);
+						jsonSprint = objSprintDAL.Sprint_List( tenantid
+,pagesize,pagenumber,searchterm,sort_fields);
 					}
 					catch (Exception ex)
 					{
-                         _logger.LogError(ex,"An exception occurred in - Sprint_List, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-                       
+                             _logger.LogError(ex,"An exception occurred in - Sprint_List, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                        
 					}
-					return dtSprint;
+					return jsonSprint;
 
 			   }
 			   
 [HttpGet()]
 			
 			[ActionName("get_all_Sprint")]
-			public virtual System.Data.DataTable get_all_Sprint(string tenantid,string loginUserID="")
+			public virtual System.Data.DataTable get_all_Sprint(string tenantid,string searchterm="",string pagesize = "50", string pagenumber = "1",string loginUserID="")
 			{
-					 
+					  int? pageSize = null; 
+                     if (!string.IsNullOrEmpty(pagesize))
+                     {                 
+                     pageSize = int.Parse(pagesize);
+                     }
+                     int? pageNumber = null;
+                     if (!string.IsNullOrEmpty(pagenumber))
+                     {
+ 
+                     pageNumber = int.Parse(pagenumber);
+                     pageNumber--;//0 based index for page numbers
+                     }
 				  	DataTable dtSprint = new DataTable();
 					try
 					{
                         tenantid=pvar_tenantid;
-						dtSprint = objSprintDAL.get_all_Sprint(tenantid);
+						dtSprint = objSprintDAL.get_all_Sprint(tenantid,searchterm,pageSize,pageNumber);
 					}
 					catch (Exception ex)
 					{
-                        _logger.LogError(ex,"An exception occurred in - get_all_Sprint, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                          _logger.LogError(ex,"An exception occurred in - get_all_Sprint, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
              
-					   
+					    
 					}
 					return dtSprint;
 

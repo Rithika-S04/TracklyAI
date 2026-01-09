@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:11
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:34
 			    public class EpicDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -32,7 +32,7 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Epic\"(@pvar_epicid,@pvar_tenantid,@pvar_project,@pvar_phase,@pvar_milestone,@pvar_requirement,@pvar_requirementdescription,@pvar_linkedrequirement,@pvar_epicname,@pvar_epicdescription,@pvar_epicpriority,@pvar_epicstatus,@pvar_epicowner,@pvar_epicstartdate,@pvar_epicduedate,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Epic\"(@pvar_epicid,@pvar_tenantid,@pvar_project,@pvar_phase,@pvar_milestone,@pvar_requirement,@pvar_linkedrequirement,@pvar_epicno,@pvar_epicname,@pvar_epicdescription,@pvar_epicpriority,@pvar_epicstatus,@pvar_epicowner,@pvar_epicstartdate,@pvar_epicduedate,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
@@ -47,9 +47,9 @@ dbCommand.Parameters.AddWithValue("pvar_milestone",NpgsqlDbType.Uuid,(object)mod
 
 dbCommand.Parameters.AddWithValue("pvar_requirement",NpgsqlDbType.Uuid,(object)model.requirement??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_requirementdescription",NpgsqlDbType.Varchar,(object)model.requirementdescription??DBNull.Value);
-
 dbCommand.Parameters.AddWithValue("pvar_linkedrequirement",NpgsqlDbType.Varchar,(object)model.linkedrequirement??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_epicno",NpgsqlDbType.Varchar,(object)model.epicno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_epicname",NpgsqlDbType.Varchar,(object)model.epicname??DBNull.Value);
 
@@ -141,7 +141,7 @@ public virtual EpicModel getById_Epic(string Epicid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Epic\"(@pvar_epicid,@pvar_tenantid,@pvar_project,@pvar_phase,@pvar_milestone,@pvar_requirement,@pvar_requirementdescription,@pvar_linkedrequirement,@pvar_epicname,@pvar_epicdescription,@pvar_epicpriority,@pvar_epicstatus,@pvar_epicowner,@pvar_epicstartdate,@pvar_epicduedate,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Epic\"(@pvar_epicid,@pvar_tenantid,@pvar_project,@pvar_phase,@pvar_milestone,@pvar_requirement,@pvar_linkedrequirement,@pvar_epicno,@pvar_epicname,@pvar_epicdescription,@pvar_epicpriority,@pvar_epicstatus,@pvar_epicowner,@pvar_epicstartdate,@pvar_epicduedate,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
 															dbCommand.Parameters.AddWithValue("pvar_epicid",NpgsqlDbType.Uuid,(object)model.Epicid??DBNull.Value);
@@ -155,9 +155,9 @@ dbCommand.Parameters.AddWithValue("pvar_milestone",NpgsqlDbType.Uuid,(object)mod
 
 dbCommand.Parameters.AddWithValue("pvar_requirement",NpgsqlDbType.Uuid,(object)model.requirement??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_requirementdescription",NpgsqlDbType.Varchar,(object)model.requirementdescription??DBNull.Value);
-
 dbCommand.Parameters.AddWithValue("pvar_linkedrequirement",NpgsqlDbType.Varchar,(object)model.linkedrequirement??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_epicno",NpgsqlDbType.Varchar,(object)model.epicno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_epicname",NpgsqlDbType.Varchar,(object)model.epicname??DBNull.Value);
 
@@ -590,42 +590,6 @@ public virtual System.Data.DataTable lookup_Epic_epicowner(String tenantid)
 									        return dataTable;
 							        }
 
-
-						public virtual System.Data.DataTable lookup_change_Epic_requirement(string Requirementid)
-						{
-							DataTable dataTable=new DataTable();
-                            DataSet dataSet=new DataSet();
-							try
-							{
-								 	 
-                                    using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
-									{
-										npsql.Open();
-										using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_change_Epic_requirement\"(@pvar_requirementid)", npsql))
-										{
-											dbCommand.CommandType = CommandType.Text;
-											dbCommand.Parameters.AddWithValue("pvar_requirementid",NpgsqlDbType.Varchar,(object)Requirementid??DBNull.Value);
-											using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
-											{
-												dataSet.Reset();
-												dataAdapter.Fill(dataSet);
-												dataTable = dataSet.Tables[0];
-												if (dbCommand.Connection.State != ConnectionState.Closed)
-												{
-													dbCommand.Connection.Dispose();
-												}
-											}
-										}
-										npsql.Close();
-									}
-
-								 
-							}catch{
-								throw;
-							}
-
-							return dataTable;
-						}
 
 
 

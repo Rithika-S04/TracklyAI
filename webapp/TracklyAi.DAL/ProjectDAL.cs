@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:20
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:08
 			    public class ProjectDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -32,12 +32,14 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Project\"(@pvar_projectid,@pvar_tenantid,@pvar_projectname,@pvar_projectdescription,@pvar_projectowner,@pvar_projecttype,@pvar_projectcategory,@pvar_startdate,@pvar_estimatedenddate,@pvar_actualenddate,@pvar_deadline,@pvar_healthstatus,@pvar_projectstatus,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Project\"(@pvar_projectid,@pvar_tenantid,@pvar_projectno,@pvar_projectname,@pvar_projectdescription,@pvar_projectowner,@pvar_projecttype,@pvar_projectcategory,@pvar_startdate,@pvar_estimatedenddate,@pvar_actualenddate,@pvar_deadline,@pvar_healthstatus,@pvar_projectstatus,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
 								        					dbCommand.Parameters.AddWithValue("pvar_projectid",NpgsqlDbType.Uuid,(object)model.Projectid??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_projectno",NpgsqlDbType.Varchar,(object)model.projectno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_projectname",NpgsqlDbType.Varchar,(object)model.projectname??DBNull.Value);
 
@@ -137,11 +139,13 @@ public virtual ProjectModel getById_Project(string Projectid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Project\"(@pvar_projectid,@pvar_tenantid,@pvar_projectname,@pvar_projectdescription,@pvar_projectowner,@pvar_projecttype,@pvar_projectcategory,@pvar_startdate,@pvar_estimatedenddate,@pvar_actualenddate,@pvar_deadline,@pvar_healthstatus,@pvar_projectstatus,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Project\"(@pvar_projectid,@pvar_tenantid,@pvar_projectno,@pvar_projectname,@pvar_projectdescription,@pvar_projectowner,@pvar_projecttype,@pvar_projectcategory,@pvar_startdate,@pvar_estimatedenddate,@pvar_actualenddate,@pvar_deadline,@pvar_healthstatus,@pvar_projectstatus,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
 															dbCommand.Parameters.AddWithValue("pvar_projectid",NpgsqlDbType.Uuid,(object)model.Projectid??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_projectno",NpgsqlDbType.Varchar,(object)model.projectno??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_projectname",NpgsqlDbType.Varchar,(object)model.projectname??DBNull.Value);
 

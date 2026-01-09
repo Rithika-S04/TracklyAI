@@ -4,6 +4,8 @@
 				  pvar_Projectid uuid
 ,pvar_tenantid uuid
 ,
+pvar_projectno Varchar(256)
+,
 pvar_projectname Varchar(128)
 ,
 pvar_projectdescription text
@@ -35,13 +37,19 @@ pvar_projectstatus  Varchar(1024)
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:19*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07*/
 			  IF "Check_Authorization"(pvar_modifieduser, 'Project', 'edit') THEN
 
 
 			  pvar_returnMessage:='';
 
-			  
+			  if EXISTS (SELECT * from Project where upper(Project.projectno) = upper(pvar_projectno) and Project.tenantid=pvar_tenantid  and Project.Projectid <> pvar_Projectid)
+																THEN
+
+																  pvar_returnMessage := pvar_returnMessage||'Project No Already Exists.';
+
+																END IF;
+
                IF(pvar_healthstatus is not null AND pvar_healthstatus!='0' AND LENGTH(pvar_healthstatus)>0)
                                                             THEN                        
                                                                  if(CAST((SELECT Count(T1.T1) 
@@ -80,7 +88,8 @@ SELECT *,NOW(),pvar_modifieduser::uuid,'Modified' FROM Project
 
                     
                     UPDATE Project SET
-                    projectname=pvar_projectname
+                    projectno=pvar_projectno
+,projectname=pvar_projectname
 ,projectdescription=pvar_projectdescription
 ,projectowner=pvar_projectowner
 ,projecttype=pvar_projecttype

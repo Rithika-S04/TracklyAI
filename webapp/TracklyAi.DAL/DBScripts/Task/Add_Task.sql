@@ -4,17 +4,13 @@
 				  pvar_Taskid uuid
 ,pvar_tenantid uuid
 ,
-pvar_tasknumber Varchar(256)
-,
 pvar_project  uuid
 ,
-pvar_projectdescription text
+pvar_story  uuid
 ,
-pvar_projectmodule  uuid
+pvar_taskno Varchar(256)
 ,
-pvar_moduledescription Varchar(256)
-,
-pvar_tasktype  uuid
+pvar_tasktype  Varchar(1024)
 ,
 pvar_taskname Varchar(128)
 ,
@@ -59,10 +55,10 @@ pvar_dependencytype  Varchar(1024)
 			  )
 			  RETURNS Varchar(4000) 
               AS $BODY$  
-              DECLARE lv_viewactionroles Varchar(128);lvar_curday_tasknumber Varchar(10);lvar_val_tasknumber int;
+              DECLARE lv_viewactionroles Varchar(128);lvar_curday_taskno Varchar(10);lvar_val_taskno int;
               BEGIN
 
-				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:39*/
+				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:33*/
 		
 
 			  
@@ -72,18 +68,18 @@ pvar_dependencytype  Varchar(1024)
                                                                                     
 			  
 select cast(to_char(NOW(),'yyyy') as Varchar(4)) || RIGHT('00' ||cast(to_char(NOW(),'MM') as Varchar(2)),2) 
-                                        || RIGHT('00' ||cast(to_char(NOW(),'dd') as Varchar(2)),2) INTO lvar_curday_tasknumber;
-                                        select COALESCE(max(RIGHT(Task.tasknumber,5)),'0') INTO lvar_val_tasknumber from
-                                        Task where substring(Task.tasknumber,1,8) = lvar_curday_tasknumber and (Task.tasknumber) NOT LIKE '%/%';
-                                        lvar_val_tasknumber:=lvar_val_tasknumber + 1;
-                                        pvar_tasknumber:= (lvar_curday_tasknumber||'-'|| cast(to_char(lvar_val_tasknumber,'fm00000') as Varchar(5)));
+                                        || RIGHT('00' ||cast(to_char(NOW(),'dd') as Varchar(2)),2) INTO lvar_curday_taskno;
+                                        select COALESCE(max(RIGHT(Task.taskno,5)),'0') INTO lvar_val_taskno from
+                                        Task where substring(Task.taskno,1,8) = lvar_curday_taskno and (Task.taskno) NOT LIKE '%/%';
+                                        lvar_val_taskno:=lvar_val_taskno + 1;
+                                        pvar_taskno:= (lvar_curday_taskno||'-'|| cast(to_char(lvar_val_taskno,'fm00000') as Varchar(5)));
 
 			  IF "Check_Authorization"(pvar_createduser, 'Task', 'create') THEN
 			  pvar_returnMessage:='';
-			  IF EXISTS (SELECT * from Task where upper(Task.tasknumber::varchar) = upper(pvar_tasknumber::varchar) and Task.tenantid=pvar_tenantid)
+			  IF EXISTS (SELECT * from Task where upper(Task.taskno::varchar) = upper(pvar_taskno::varchar) and Task.tenantid=pvar_tenantid)
 																THEN
 
-																pvar_returnMessage := pvar_returnMessage||'Task Number Already Exists.';
+																pvar_returnMessage := pvar_returnMessage||'Task No Already Exists.';
 
 																END IF;
 
@@ -102,29 +98,29 @@ select cast(to_char(NOW(),'yyyy') as Varchar(4)) || RIGHT('00' ||cast(to_char(NO
                                                                 END IF;
                                                             END IF;
 IF(pvar_dependenttask is not null AND pvar_dependenttask!='0' AND LENGTH(pvar_dependenttask)>0)
-                                                        THEN                        
-                                                                if(CAST((SELECT Count(T1.T1) 
-                                                                FROM regexp_split_to_table(pvar_dependenttask, ',') AS T1
-                                                                    INNER JOIN (Select DISTINCT (CAST(Task.taskname AS Varchar) || ' '|| CAST(Task.tasknumber AS Varchar)) as lookupval from Task) AS T2 on T1.T1 = T2.lookupval) AS int) <> CAST((SELECT Count(T1.T1)
-                                                                FROM regexp_split_to_table(pvar_dependenttask, ',')  AS T1) AS int))
-                                                                THEN
-                                                                        pvar_returnMessage := pvar_returnMessage || ' dependenttask value is invalid';
+                                                            THEN                        
+                                                                 if(CAST((SELECT Count(T1.T1) 
+                                                                    FROM regexp_split_to_table(pvar_dependenttask, ',') AS T1
+                                                                        INNER JOIN (Select DISTINCT Task.taskname from Task) AS T2 on T1.T1 = T2.taskname) AS int) <> CAST((SELECT Count(T1.T1)
+                                                                    FROM regexp_split_to_table(pvar_dependenttask, ',')  AS T1) AS int))
+                                                                    THEN
+                                                                         pvar_returnMessage := pvar_returnMessage || ' dependenttask value is invalid';
 
 
-                                                           END IF;
-                                                           END IF;
+                                                                    END IF;
+                                                                    END IF;
 IF(pvar_linkedtask is not null AND pvar_linkedtask!='0' AND LENGTH(pvar_linkedtask)>0)
-                                                        THEN                        
-                                                                if(CAST((SELECT Count(T1.T1) 
-                                                                FROM regexp_split_to_table(pvar_linkedtask, ',') AS T1
-                                                                    INNER JOIN (Select DISTINCT (CAST(Task.taskname AS Varchar) || ' '|| CAST(Task.tasknumber AS Varchar)) as lookupval from Task) AS T2 on T1.T1 = T2.lookupval) AS int) <> CAST((SELECT Count(T1.T1)
-                                                                FROM regexp_split_to_table(pvar_linkedtask, ',')  AS T1) AS int))
-                                                                THEN
-                                                                        pvar_returnMessage := pvar_returnMessage || ' linkedtask value is invalid';
+                                                            THEN                        
+                                                                 if(CAST((SELECT Count(T1.T1) 
+                                                                    FROM regexp_split_to_table(pvar_linkedtask, ',') AS T1
+                                                                        INNER JOIN (Select DISTINCT Task.taskname from Task) AS T2 on T1.T1 = T2.taskname) AS int) <> CAST((SELECT Count(T1.T1)
+                                                                    FROM regexp_split_to_table(pvar_linkedtask, ',')  AS T1) AS int))
+                                                                    THEN
+                                                                         pvar_returnMessage := pvar_returnMessage || ' linkedtask value is invalid';
 
 
-                                                           END IF;
-                                                           END IF;
+                                                                    END IF;
+                                                                    END IF;
 IF(pvar_notifyuser is not null AND pvar_notifyuser!='0' AND LENGTH(pvar_notifyuser)>0)
                                                         THEN                        
                                                                 if(CAST((SELECT Count(T1.T1) 
@@ -193,6 +189,20 @@ IF(pvar_taskstatus is not null AND pvar_taskstatus!='0' AND LENGTH(pvar_taskstat
 
                                                                 END IF;
                                                             END IF;
+IF(pvar_tasktype is not null AND pvar_tasktype!='0' AND LENGTH(pvar_tasktype)>0)
+                                                            THEN                        
+                                                                 if(CAST((SELECT Count(T1.T1) 
+                                                                FROM regexp_split_to_table(pvar_tasktype, ',') AS T1
+                                                                    INNER JOIN regexp_split_to_table((Select  fielddesc 
+                                                                from lookups  where fieldname='tasktype'
+                                                                and entityname='Task' LIMIT 1), ',') AS T2 on T1.T1 = T2.T2) AS int) <> CAST((SELECT Count(T1.T1)
+                                                                FROM regexp_split_to_table(pvar_tasktype, ',')  AS T1) AS int))
+                                                                THEN
+                                                                        pvar_returnMessage := pvar_returnMessage || 'tasktype value is invalid';
+
+
+                                                                END IF;
+                                                            END IF;
   
 			  if(pvar_returnMessage='')
 			  THEN
@@ -200,11 +210,9 @@ IF(pvar_taskstatus is not null AND pvar_taskstatus!='0' AND LENGTH(pvar_taskstat
 			  
 
 			  INSERT INTO Task(
-				 tasknumber
-,project
-,projectdescription
-,projectmodule
-,moduledescription
+				 project
+,story
+,taskno
 ,tasktype
 ,taskname
 ,taskdescription
@@ -230,11 +238,9 @@ IF(pvar_taskstatus is not null AND pvar_taskstatus!='0' AND LENGTH(pvar_taskstat
                 
 			  )
 			  VALUES (
- 				 pvar_tasknumber
-,pvar_project
-,pvar_projectdescription
-,pvar_projectmodule
-,pvar_moduledescription
+ 				 pvar_project
+,pvar_story
+,pvar_taskno
 ,pvar_tasktype
 ,pvar_taskname
 ,pvar_taskdescription
@@ -276,7 +282,6 @@ IF(pvar_taskstatus is not null AND pvar_taskstatus!='0' AND LENGTH(pvar_taskstat
     
 									,bug
 ,issuetitle
-,modules
 ,issuedescription
 ,issuescreenshort
 ,issuetype
@@ -294,7 +299,6 @@ IF(pvar_taskstatus is not null AND pvar_taskstatus!='0' AND LENGTH(pvar_taskstat
                                     ,NOW(),pvar_createduser,'Added' 
 									,CAST(j->>'bug' AS uuid) as bug
 ,j->>'issuetitle' as issuetitle
-,CAST(j->>'modules' AS uuid) as modules
 ,j->>'issuedescription' as issuedescription
 ,j->>'issuescreenshort' as issuescreenshort
 ,j->>'issuetype' as issuetype

@@ -4,6 +4,7 @@ Sprintid uuid  PRIMARY KEY
 ,tenantid uuid NULL
 ,viewertenantids Jsonb  NULL
 ,project uuid REFERENCES Project(Projectid) NULL
+,sprintno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
 ,sprintname Varchar(128) NOT NULL
 ,sprintstartdate date NOT NULL
 ,sprintenddate date NOT NULL
@@ -13,7 +14,10 @@ Sprintid uuid  PRIMARY KEY
 ,teammember Varchar(1080) DEFAULT '' NULL
 ,retrospectivenote text NULL
 ,sprintreviewdate date NULL
-,UNIQUE(tenantid,sprintname)
+,epic Varchar(1080) DEFAULT '' NULL
+,story Varchar(1080) DEFAULT '' NULL
+,task Varchar(1080) DEFAULT '' NULL
+,UNIQUE(tenantid,sprintno,sprintname)
 
 ,createduser uuid NOT NULL
 ,createddate  Timestamp(3) NOT NULL DEFAULT NOW()

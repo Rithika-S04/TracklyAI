@@ -10,7 +10,6 @@
 								        RETURNS TABLE("Bugid" Varchar
 ,issueno Varchar
 ,issuetitle Varchar
-,modules Varchar
 ,issuedescription Varchar
 ,issuescreenshort Varchar
 ,issuetype Varchar
@@ -21,7 +20,7 @@
 						 		        AS $BODY$
                                         declare lvar_tenantid varchar[];declare lstr_usersid varchar;
 								        BEGIN
-								        /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:38*/
+								        /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:33*/
 							            
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -49,7 +48,7 @@
 	end if;
                                         RETURN QUERY        
 								        SELECT  
-								        CAST(Bug.Bugid AS Varchar) as Bugid,CAST(Bug.issueno AS Varchar) as issueno,CAST(Bug.issuetitle AS Varchar) as issuetitle,CAST(Bug.modules AS Varchar) as modules,CAST(Bug.issuedescription AS Varchar) as issuedescription,CAST(Bug.issuescreenshort AS Varchar) as issuescreenshort,CAST(Bug.issuetype AS Varchar) as issuetype,CAST(Bug.reportedby AS Varchar) as reportedby,CAST(Bug.istriagged AS Varchar) as istriagged,CAST(Bug.reviewstatus AS Varchar) as reviewstatus
+								        CAST(Bug.Bugid AS Varchar) as Bugid,CAST(Bug.issueno AS Varchar) as issueno,CAST(Bug.issuetitle AS Varchar) as issuetitle,CAST(Bug.issuedescription AS Varchar) as issuedescription,CAST(Bug.issuescreenshort AS Varchar) as issuescreenshort,CAST(Bug.issuetype AS Varchar) as issuetype,CAST(Bug.reportedby AS Varchar) as reportedby,CAST(Bug.istriagged AS Varchar) as istriagged,CAST(Bug.reviewstatus AS Varchar) as reviewstatus
 								        FROM Bug
 								         WHERE COALESCE(cast(Bug.tenantid as varchar),'') = Any(lvar_tenantid) AND Bug.isdeleted=false
  AND  ((pvar_searchterm is null)  or Bug.issueno::varchar ilike pvar_searchterm or  CAST(Bug.Bugid AS Varchar) ilike pvar_searchterm)

@@ -8,10 +8,6 @@ pvar_issueno Varchar(256)
 ,
 pvar_project  uuid
 ,
-pvar_modules  uuid
-,
-pvar_modulename Varchar(128)
-,
 pvar_issuetitle Varchar(128)
 ,
 pvar_issuedescription text
@@ -48,7 +44,7 @@ pvar_testingcloseddate date
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:09*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:35*/
 			  IF "Check_Authorization"(pvar_modifieduser, 'Bug', 'edit') THEN
 
 
@@ -115,8 +111,6 @@ SELECT *,NOW(),pvar_modifieduser::uuid,'Modified' FROM Bug
                     UPDATE Bug SET
                     issueno=pvar_issueno
 ,project=pvar_project
-,modules=pvar_modules
-,modulename=pvar_modulename
 ,issuetitle=pvar_issuetitle
 ,issuedescription=pvar_issuedescription
 ,issuescreenshort=pvar_issuescreenshort

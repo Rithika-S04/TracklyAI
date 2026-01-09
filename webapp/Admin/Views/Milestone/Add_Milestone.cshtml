@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:47:39 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:25:02 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -1266,7 +1266,7 @@ function formatFileSize(bytes) {
 								}
 								for (i = 0; i < data.length; i++) {
 									data[i].id =  data[i].Projectid;
-									data[i].name = data[i].projectname+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
 								}
 								return {
 									results: data,
@@ -1298,7 +1298,7 @@ function formatFileSize(bytes) {
 								success: function (data) {
 									 for (i = 0; i < data.length; i++) {
 										if (data[i].Projectid == strproject) {
-											var option = new Option(data[i].projectname+ ' ' + data[i].projectowner+ ' ' + data[i].projectstatus,data[i].Projectid, true, true);
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
 											ddltarget_project.append(option).trigger('update');
 
 											ddltarget_project.trigger({
@@ -1323,8 +1323,8 @@ function formatFileSize(bytes) {
 					if (item.text != "") {
 						var textValue = item.text;
 					}
-					else if (item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus) {
-						var textValue = item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
 					} 
 					
 					return textValue;
@@ -1334,7 +1334,7 @@ function formatFileSize(bytes) {
 						return item.text;
 					}
 
-					var textValue = item.projectname+ ' ' + item.projectowner+ ' ' + item.projectstatus;
+					var textValue = item.projectname+ ' ' + item.projectno;
 					return textValue;
 
 				 }

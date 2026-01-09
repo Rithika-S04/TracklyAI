@@ -11,8 +11,8 @@
 ,phase Varchar
 ,milestone Varchar
 ,requirement Varchar
-,requirementdescription text
 ,linkedrequirement Varchar
+,epicno Varchar
 ,epicname Varchar
 ,epicdescription text
 ,epicpriority Varchar
@@ -34,19 +34,19 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:10*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
 			  		 
               RETURN QUERY
 			  SELECT  
 				 Epic.tenantid
 ,tenant.businessname as _tenantname
 ,Epic.Epicid
-,CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) as project
+,CAST(_Project.projectname AS VARCHAR) as project
 ,CAST(__Phase.phasename||' '||__Phase.status AS VARCHAR) as phase
 ,CAST(___Milestone.milestonename||' '||___Milestone.milestonestatus AS VARCHAR) as milestone
 ,CAST(____Requirement.requirementtitle||' '||____Requirement.requirementno AS VARCHAR) as requirement
-,Epic.requirementdescription
 ,Epic.linkedrequirement
+,Epic.epicno
 ,Epic.epicname
 ,Epic.epicdescription
 ,Epic.epicpriority

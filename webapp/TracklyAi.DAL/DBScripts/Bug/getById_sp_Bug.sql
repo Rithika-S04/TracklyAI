@@ -7,8 +7,6 @@
 			  RETURNS TABLE(
                 issueno Varchar
 ,project uuid
-,modules uuid
-,modulename Varchar
 ,issuetitle Varchar
 ,issuedescription text
 ,issuescreenshort Varchar
@@ -33,14 +31,12 @@
             )
             AS $BODY$
             BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:09*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:35*/
                
               RETURN QUERY
 			  SELECT 
 				 Bug.issueno
 ,Bug.project
-,Bug.modules
-,Bug.modulename
 ,Bug.issuetitle
 ,Bug.issuedescription
 ,Bug.issuescreenshort

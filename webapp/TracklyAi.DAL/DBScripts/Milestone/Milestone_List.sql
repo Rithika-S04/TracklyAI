@@ -23,7 +23,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:47:35*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:24:58*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -69,7 +69,7 @@ AND (pvar_milestonename is null or pvar_milestonename ='0' or LENGTH(CAST(pvar_m
  AND exists  (SELECT *  FROM regexp_split_to_table(lower(Milestone.assignedto) , ',')  WHERE regexp_split_to_table IN (SELECT regexp_split_to_table FROM regexp_split_to_table(lower(pvar_assignedto), ',')))
 AND (pvar_priority is null or pvar_priority ='0' or LENGTH(CAST(pvar_priority as Varchar))=0 or CAST(Milestone.priority as VARCHAR)=pvar_priority)
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Milestone.milestoneno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Milestone.milestonename AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Milestone.milestonedescription AS VARCHAR) ilike pvar_searchterm)
@@ -87,7 +87,7 @@ AND (pvar_priority is null or pvar_priority ='0' or LENGTH(CAST(pvar_priority as
 ,tenant.businessname as _tenantName
 ,Milestone.Milestoneid
 ,Milestone.project
-,CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) as project_master
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project_master
 ,Milestone.milestoneno
 ,Milestone.milestonename
 ,Milestone.milestonedescription
@@ -110,7 +110,7 @@ AND (pvar_milestonename is null or pvar_milestonename ='0' or LENGTH(CAST(pvar_m
 AND (pvar_priority is null or pvar_priority ='0' or LENGTH(CAST(pvar_priority as Varchar))=0 or CAST(Milestone.priority as VARCHAR)=pvar_priority)
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Milestone.milestoneno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Milestone.milestonename AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Milestone.milestonedescription AS VARCHAR) ilike pvar_searchterm)
@@ -124,7 +124,7 @@ AND (pvar_priority is null or pvar_priority ='0' or LENGTH(CAST(pvar_priority as
                     ORDER BY 
                     CASE WHEN local_sortorder_array[1] = 'asc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
 WHEN 'milestoneno' THEN Milestone.milestoneno::TEXT
 WHEN 'milestoneno' THEN Milestone.milestoneno::TEXT
 WHEN 'milestonename' THEN Milestone.milestonename::TEXT
@@ -155,7 +155,7 @@ WHEN 'milestoneduedate' THEN Milestone.milestoneduedate
                     END ASC,
                     CASE WHEN local_sortorder_array[1] = 'desc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectowner||' '||_Project.projectstatus::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
 WHEN 'milestoneno' THEN Milestone.milestoneno::TEXT
 WHEN 'milestoneno' THEN Milestone.milestoneno::TEXT
 WHEN 'milestonename' THEN Milestone.milestonename::TEXT

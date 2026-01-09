@@ -26,7 +26,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:39*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:23:07*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -61,9 +61,8 @@
                     FROM  Task 
  LEFT OUTER JOIN tenant ON Task.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Task.project=_Project.Projectid
-LEFT OUTER JOIN Modules __Modules ON Task.projectmodule=__Modules.Modulesid
-LEFT OUTER JOIN TaskType ___TaskType ON Task.tasktype=___TaskType.TaskTypeid
-LEFT OUTER JOIN users ____users ON Task.owner=____users.usersid
+LEFT OUTER JOIN Story __Story ON Task.story=__Story.Storyid
+LEFT OUTER JOIN users ___users ON Task.owner=___users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Task.tenantid as varchar), '') = Any(lvar_tenantid)) AND Task.isdeleted=false
  AND(pvar_startdate_automatonfrom IS NULL OR pvar_startdate_automatonfrom = '' OR Task.startdate >= CAST(pvar_startdate_automatonfrom AS TIMESTAMP(3))) 
@@ -73,16 +72,14 @@ LEFT OUTER JOIN users ____users ON Task.owner=____users.usersid
 AND (pvar_priority is null or pvar_priority ='0' or LENGTH(CAST(pvar_priority as Varchar))=0 or CAST(Task.priority as VARCHAR)=pvar_priority)
 AND (pvar_taskstatus is null or pvar_taskstatus ='0' or LENGTH(CAST(pvar_taskstatus as Varchar))=0 or CAST(Task.taskstatus as VARCHAR)=pvar_taskstatus)
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Task.tasknumber AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Task.projectdescription AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Modules.modulename AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Task.moduledescription AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___TaskType.tasktypename AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__Story.storyno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Task.taskno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Task.tasktype AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.taskname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.taskdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.attachment AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(____users.username||' '||____users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Task.startdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Task.duedate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.priority AS VARCHAR) ilike pvar_searchterm)
@@ -103,20 +100,17 @@ AND (pvar_taskstatus is null or pvar_taskstatus ='0' or LENGTH(CAST(pvar_tasksta
                     Task.tenantid
 ,tenant.businessname as _tenantName
 ,Task.Taskid
-,Task.tasknumber
 ,Task.project
-,CAST(_Project.projectname AS VARCHAR) as project_master
-,Task.projectdescription
-,Task.projectmodule
-,CAST(__Modules.modulename AS VARCHAR) as projectmodule_master
-,Task.moduledescription
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project_master
+,Task.story
+,CAST(__Story.storyno AS VARCHAR) as story_master
+,Task.taskno
 ,Task.tasktype
-,CAST(___TaskType.tasktypename AS VARCHAR) as tasktype_master
 ,Task.taskname
 ,Task.taskdescription
 ,Task.attachment
 ,Task.owner
-,CAST(____users.username||' '||____users.userrole AS VARCHAR) as owner_master
+,CAST(___users.username||' '||___users.userrole AS VARCHAR) as owner_master
 ,CAST(COALESCE(to_char(Task.startdate,'dd/MM/yyyy'),'') AS Varchar) as startdate
 ,CAST(COALESCE(to_char(Task.duedate,'dd/MM/yyyy'),'') AS Varchar) as duedate
 ,Task.priority
@@ -188,9 +182,8 @@ AND COALESCE(Task_checklist.isdeleted,false) = false
                     FROM  Task 
  LEFT OUTER JOIN tenant ON Task.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Task.project=_Project.Projectid
-LEFT OUTER JOIN Modules __Modules ON Task.projectmodule=__Modules.Modulesid
-LEFT OUTER JOIN TaskType ___TaskType ON Task.tasktype=___TaskType.TaskTypeid
-LEFT OUTER JOIN users ____users ON Task.owner=____users.usersid
+LEFT OUTER JOIN Story __Story ON Task.story=__Story.Storyid
+LEFT OUTER JOIN users ___users ON Task.owner=___users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Task.tenantid as varchar), '') = Any(lvar_tenantid)) AND Task.isdeleted=false
  AND(pvar_startdate_automatonfrom IS NULL OR pvar_startdate_automatonfrom = '' OR Task.startdate >= CAST(pvar_startdate_automatonfrom AS TIMESTAMP(3))) 
@@ -201,16 +194,14 @@ AND (pvar_priority is null or pvar_priority ='0' or LENGTH(CAST(pvar_priority as
 AND (pvar_taskstatus is null or pvar_taskstatus ='0' or LENGTH(CAST(pvar_taskstatus as Varchar))=0 or CAST(Task.taskstatus as VARCHAR)=pvar_taskstatus)
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Task.tasknumber AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Task.projectdescription AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Modules.modulename AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Task.moduledescription AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___TaskType.tasktypename AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__Story.storyno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Task.taskno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Task.tasktype AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.taskname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.taskdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.attachment AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(____users.username||' '||____users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Task.startdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Task.duedate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Task.priority AS VARCHAR) ilike pvar_searchterm)
@@ -228,20 +219,17 @@ AND (pvar_taskstatus is null or pvar_taskstatus ='0' or LENGTH(CAST(pvar_tasksta
                     ORDER BY 
                     CASE WHEN local_sortorder_array[1] = 'asc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'tasknumber' THEN Task.tasknumber::TEXT
-WHEN 'tasknumber' THEN Task.tasknumber::TEXT
-WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'projectdescription' THEN Task.projectdescription::TEXT
-WHEN 'projectdescription' THEN Task.projectdescription::TEXT
-WHEN 'projectmodule' THEN __Modules.modulename::TEXT
-WHEN 'moduledescription' THEN Task.moduledescription::TEXT
-WHEN 'tasktype' THEN ___TaskType.tasktypename::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
+WHEN 'story' THEN __Story.storyno::TEXT
+WHEN 'taskno' THEN Task.taskno::TEXT
+WHEN 'taskno' THEN Task.taskno::TEXT
+WHEN 'tasktype' THEN Task.tasktype::TEXT
 WHEN 'taskname' THEN Task.taskname::TEXT
 WHEN 'taskdescription' THEN Task.taskdescription::TEXT
 WHEN 'taskdescription' THEN Task.taskdescription::TEXT
 WHEN 'attachment' THEN Task.attachment::TEXT
 WHEN 'attachment' THEN Task.attachment::TEXT
-WHEN 'owner' THEN ____users.username||' '||____users.userrole::TEXT
+WHEN 'owner' THEN ___users.username||' '||___users.userrole::TEXT
 WHEN 'priority' THEN Task.priority::TEXT
 WHEN 'remindertype' THEN Task.remindertype::TEXT
 WHEN 'reminderwhen' THEN Task.reminderwhen::TEXT
@@ -293,20 +281,17 @@ WHEN 'duedate' THEN Task.duedate
                     END ASC,
                     CASE WHEN local_sortorder_array[1] = 'desc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'tasknumber' THEN Task.tasknumber::TEXT
-WHEN 'tasknumber' THEN Task.tasknumber::TEXT
-WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'projectdescription' THEN Task.projectdescription::TEXT
-WHEN 'projectdescription' THEN Task.projectdescription::TEXT
-WHEN 'projectmodule' THEN __Modules.modulename::TEXT
-WHEN 'moduledescription' THEN Task.moduledescription::TEXT
-WHEN 'tasktype' THEN ___TaskType.tasktypename::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
+WHEN 'story' THEN __Story.storyno::TEXT
+WHEN 'taskno' THEN Task.taskno::TEXT
+WHEN 'taskno' THEN Task.taskno::TEXT
+WHEN 'tasktype' THEN Task.tasktype::TEXT
 WHEN 'taskname' THEN Task.taskname::TEXT
 WHEN 'taskdescription' THEN Task.taskdescription::TEXT
 WHEN 'taskdescription' THEN Task.taskdescription::TEXT
 WHEN 'attachment' THEN Task.attachment::TEXT
 WHEN 'attachment' THEN Task.attachment::TEXT
-WHEN 'owner' THEN ____users.username||' '||____users.userrole::TEXT
+WHEN 'owner' THEN ___users.username||' '||___users.userrole::TEXT
 WHEN 'priority' THEN Task.priority::TEXT
 WHEN 'remindertype' THEN Task.remindertype::TEXT
 WHEN 'reminderwhen' THEN Task.reminderwhen::TEXT

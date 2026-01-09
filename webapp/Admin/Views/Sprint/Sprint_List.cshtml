@@ -1,10 +1,10 @@
 
-			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:22 -->
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:53:52 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
 			@inject IConfiguration Configuration
-			 @using Admin;   
+			@using Admin;
 			@model TracklyAi.Models.SprintModel
 @{
 ViewData["Title"] = @Resource.sprintlist;
@@ -63,7 +63,7 @@ Info :  @TempData["message"]
 		  <div class="card-body tab-content pt-0">
 			
 			<div class="tab-pane active" id="cma_card_tab">
-				  <div  class="dataTables_wrapper dicover-engae-wrap" style="min-height:0px">
+				<div  class="dataTables_wrapper dicover-engae-wrap" style="min-height:0px">
 		   
 					<div class="dataTables__top" id="cma_card_tab_action_container">
 
@@ -88,6 +88,7 @@ Info :  @TempData["message"]
 							<tr>
 							 
 							<th>@Resource.sprint_project</th>
+<th>@Resource.sprint_sprintno</th>
 <th>@Resource.sprint_sprintname</th>
 <th>@Resource.sprint_sprintstartdate</th>
 <th>@Resource.sprint_sprintenddate</th>
@@ -97,6 +98,9 @@ Info :  @TempData["message"]
 <th>@Resource.sprint_teammember</th>
 <th>@Resource.sprint_retrospectivenote</th>
 <th>@Resource.sprint_sprintreviewdate</th>
+<th>@Resource.sprint_epic</th>
+<th>@Resource.sprint_story</th>
+<th>@Resource.sprint_task</th>
 
 							<th class="all">Action</th>
 
@@ -121,8 +125,11 @@ Info :  @TempData["message"]
  
   <link href="~/components/starrr/starrr.css" rel="stylesheet" />
 
-  
+   <script src="~/js/dtpager.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-scrollTo/2.1.3/jquery.scrollTo.min.js"></script>
 <script type="text/javascript">
+	var currentCardPageNumber = -1;
 	var arr_selected_for_verification = [];
  function fill_Sprint()
  {
@@ -130,134 +137,52 @@ Info :  @TempData["message"]
 	 var sendFilterData = {
 															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
 															
+															 "pagesize": pageSize,
+															"pagenumber": (currentPageNumber - 1)
+								
 														}
-var Sprintdata;
-	 $.ajax({
-type: "GET",
-url: "@Url.Action("get_Sprint_List", "Sprint")",
-	data: sendFilterData,
-	contentType: "application/json; charset=utf-8",
-	 dataType: "Json",
-	 async: false,
-	success: function(data) {
-	var resultSet = data;
-	Sprintdata = data;
-if (Sprintdata.length > 0)
-{
-$("#SprintContainer").empty()
-}
-else
-{
-$("#SprintContainer").empty()
-$("#SprintContainer").append('<div class="col-md-3 col-sm-6 col-xs-12">No Data</div>'); return;
-}
-	 $.each(resultSet, function(key, obj) {
-$('body').on('click', 'a.img' + obj.sprintid + '', function(e) {
-e.preventDefault();
-$('.img' + obj.sprintid + '').colorbox({rel: '.img' + obj.sprintid, width: "90%", height: "80%" });
-$.colorbox({open: true });
-});
-var SprintContainer = '<div class="col-md-3 col-sm-6 col-xs-12">' + 
-'<div class="card image-card image-top without-image-card">';
-SprintContainer = SprintContainer +'<div class="card-head">';
-SprintContainer = SprintContainer +'<header id="header' + obj.sprintid + '">' + (obj.sprintname? obj.sprintname:"")+'</header>';
-var Actions=getAuthoController("Sprint")
-											
-											if(Actions !=undefined)
-											{
-var hasValidActions = false;
-var SprintContainerTemp='';
-											
-												for (var index = 0; index < Actions.length; ++index) {
-														var entry = Actions[index];
-														
-														if(entry.viewname !="bulkdelete" &&  entry.viewname !="compare" && entry.viewname !="bulkaction" && entry.viewname !="upload" && entry.viewname !="versionhistory" && entry.viewname !="list" && entry.viewname !="list_verify_approved" && entry.viewname !="list_verify" && entry.viewname !="post" && entry.viewname !="getall" && entry.viewname !="get" && entry.viewname !="create" && entry.viewname !="check_user" && entry.viewname !="change_password"){
-															var URL = "@Url.Action("entry.viewname", "Sprint")?Sprintid=" + obj.sprintid
-															URL = URL.replace("entry.viewname", entry.actionmethodname);
-															
-																if(entry.viewname=="delete")
-																{
-																	SprintContainerTemp+='<li><a href="' + URL + '" class="dropdown-item deleteRecordFromTable">'+entry.actiondisplayname+'</a></li>' 	
-																
-																
-																}
-																else
-																{
-																	SprintContainerTemp+='<li><a href="' + URL + '" class="dropdown-item">'+entry.actiondisplayname+'</a></li>' 
-																}
-														
-														}	
+ 
 
-												}
-if (hasValidActions) {
-SprintContainer+='<div class="tools cma_card_action_tools"><div class="btn-group">'+
-														'<a href="#" class="btn btn-icon-toggle dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="md md-more-vert"></i></a>';
-														 
-												SprintContainer+='<ul class="dropdown-menu animation-dock pull-right menu-card-styling" role="menu" style="text-align: left;">'+
-								SprintContainerTmp +
-	 '</ul></div></div>';
-													}
-										
-else {
-				SprintContainer += '-';
-			}
-															
-											}
-											else
-											{
-
-												SprintContainer = SprintContainer + '-';
-											}
-											
-SprintContainer = SprintContainer +'</div>';
-SprintContainer = SprintContainer +'<div class="card-body"><div class="scroll">' +
-'<b>Project : </b>' + (obj.project_master? obj.project_master:"-")  +'</br>' +
-'<b>Sprint Name : </b>' + (obj.sprintname? obj.sprintname:"-")  +'</br>' +
-'<b>Sprint Start Date : </b>' + (obj.sprintstartdate? obj.sprintstartdate:"-")  +'</br>' +
-'<b>Sprint End Date : </b>' + (obj.sprintenddate? obj.sprintenddate:"-")  +'</br>' +
-'<b>Sprint Goal : </b>' + (obj.sprintgoal? obj.sprintgoal:"-")  +'</br>' +
-'<b>Sprint Velocity : </b>' + (obj.sprintvelocity? obj.sprintvelocity:"-")  +'</br>' +
-'<b>Sprint Status : </b>' + (obj.sprintstatus? obj.sprintstatus:"-")  +'</br>' +
-'<b>Team Members : </b>' + (obj.teammember? obj.teammember:"-")  +'</br>' +
-'<b>Retrospective Notes : </b>' + (obj.retrospectivenote? obj.retrospectivenote:"-")  +'</br>' +
-'<b>Sprint Review Date : </b>' + (obj.sprintreviewdate? obj.sprintreviewdate:"-")  +'</br>' +
-'</div>' +
-'</div>' +
-'</div>' +
- '</div>'
-$("#SprintContainer").append(SprintContainer)
-$("#header"+ obj.sprintid).html((obj.project_master? obj.project_master:"-"));
-
-	});
-	},
-	error: function () {
-$("#SprintContainer").empty()
-	$("#SprintContainer").append('No Data');
-	}
-	});
-
-
+	
+		 dataTableId="#tblSprint";
+		 reachedEOF = false;
+		 totalRecordsCount = 0;
+		 currentPageNumber = 1;
+		 fetchingDataFromApi = false;
+	
+		var pagerControlsTemplate = "<div id='pager_container' class='dataTables_paginate'>"
+			+ "<button type='button' id='pager_btn_previous' onClick='pager_gotoPreviousPage(this);' class='paginate_button previous'>Previous</button>"
+			+ "<span>Page <input type='number' id='pager_txt_currentpage' min='1' max='^MAXPAGE^' maxlength='10' size='10' onFocus='this.oldValue=this.value;' onChange='pager_gotoPage(this);'/> of <span id='pager_lbl_pagecount'></span></span>"
+			+ "<select id='pager_ddl_pagesize' onChange='pager_pageSizeChanged(this);'>"
+			+ "<option value='50' selected>50 rows</option>"
+			+ "<option value='100'>100 rows</option>"
+			+ "<option value='200'>200 rows</option>"
+			+ "<option value='500'>500 rows</option>"
+			+ "<option value='^Everything^'>Everything</option>"
+			+ "</select>"
+			+ "<button type='button' id='pager_btn_next' onClick='pager_gotoNextPage(this);' class='paginate_button next'>Next</button>"
+			+ "</div>";
 
 	var table=$("#tblSprint").DataTable({
-columnDefs: [{ 
+	columnDefs: [{ 
 	 targets: -1,
 	 title: '<i class="fa fa-pencil fa-lg"></i>'
-  }], 
-		destroy:true,
+  }],
+	paging:false,
+	destroy:true,
+	serverSide: true,
+	filter: true,
 	"orderMulti": false,
-"order": [],
-"aaSorting": [],
+	searchDelay: 2000,
+	autoWidth: false,
+	"order": [],"aaSorting": [],
 	autoWidth: !1,responsive:!0,
-	lengthMenu: [
-	[15, 30, 45, -1],
-	["15 Rows", "30 Rows", "45 Rows", "Everything"]
-	],
 	language: {
 	searchPlaceholder: "Search for records..."
 	},
 	 language: { search: '<i class="fa fa-search"></i>', searchPlaceholder: "Search for records..." },
-	dom: "Bfrtip",
-	   sDom: '<"dataTables__top"lfB>rt<"dataTables__bottom"ip><"clear">',
+	dom: "Bfrtip", sDom: '<"dataTables__top"lfB>rt<"dataTables__bottom"ip><"clear">',
+  
 	buttons: [{
 	extend: "excelHtml5",
 	title: "List Of Sprint Data"
@@ -269,14 +194,15 @@ columnDefs: [{
 	title: "List Of Sprint Data"
 	}],
  initComplete: function(a, b) {
-	   
-		 $(this).closest(".dataTables_wrapper").find(".dt-buttons").hide();
+
+
+
+	  $(this).closest(".dataTables_wrapper").find(".dt-buttons").hide();
 	  
 		if ($('#btnFilter').length && !$(this).closest(".dataTables_wrapper").find(".automatonShowFilter").length) {
-	 $(this).closest(".dataTables_wrapper").find(".dataTables_length").prepend(`
+	 $(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(`
 		<i class="automatonShowFilter actions__item mdi material-icons">filter_alt</i>
 	  `);
-
 		 if ($("#cma_card_tab_action_container i.automatonShowFilter").length === 0) {
 			$("#cma_card_tab_action_container").prepend(`
 				<i class="automatonShowFilter actions__item mdi material-icons">filter_alt</i>
@@ -288,98 +214,13 @@ var Actions=getAutho("Sprint","create")
 		if(Actions != undefined){
 			var create_URL = "@Url.Action("entry.viewname", "Sprint")"
 			create_URL = create_URL.replace("entry.viewname", Actions.actionmethodname);
-
+			
 if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
-			  $(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(`   
+			$(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(`   
+
 	   
-		
 		<div class="dataTables_buttons actions">
 		<div class="input-group prefix">
-							<span class="input-group-addon">
-							<i class="material-icons">search</i>
-							</span>
-							<input type="text" class="form-control dt-global-search" placeholder="Search..." />
-						</div>
-		  <div class="dropdown actions__item cma_top_icon">
-			<i data-toggle="dropdown" class="material-icons">share</i>
-			<ul class="dropdown-menu dropdown-menu-right">
-			  <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
-			  <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
-			 
-			</ul>
-		  </div>
-		  <div class="dropdown actions__item cma_top_icon">
-									<i data-toggle="dropdown" class="material-icons">settings</i>
-									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
-									<li>
-																<label> @Resource.sprint_project
- <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_sprintname
- <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_sprintstartdate
- <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_sprintenddate
- <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_sprintgoal
- <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_sprintvelocity
- <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_sprintstatus
- <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_teammember
- <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_retrospectivenote
- <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.sprint_sprintreviewdate
- <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
-															  </li>
-   
-									</ul>
-									</div>
-		 <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>
-		</div>
-	  `.replace("create_URL", create_URL))
-}
-
-		$("#cma_card_tab_action_container .card-lst").remove();
-		$("#cma_card_tab_action_container_action_btn").empty()
-		$("#cma_card_tab_action_container_action_btn").append(' <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>'.replace("create_URL", create_URL))
-	   
-
-
-			if ($(this).hasClass('make-active')) {
-		$('tbody', $(this)).children('tr').first().addClass('active-row');
-		setTimeout(() => {
-		  $('.active-row td:visible:last').addClass('last-active-td');
-		}, 200);
-	  }
-	  $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
-		table.search(this.value).draw();
-	  });
-		}else{
-if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
-			$(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(` 
-		
-		<div class="dataTables_buttons actions">
-<div class="input-group prefix">
 							<span class="input-group-addon">
 							<i class="material-icons">search</i>
 							</span>
@@ -401,40 +242,159 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_sprintname
+																<label> @Resource.sprint_sprintno
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_sprintstartdate
+																<label> @Resource.sprint_sprintname
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_sprintenddate
+																<label> @Resource.sprint_sprintstartdate
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_sprintgoal
+																<label> @Resource.sprint_sprintenddate
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_sprintvelocity
+																<label> @Resource.sprint_sprintgoal
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_sprintstatus
+																<label> @Resource.sprint_sprintvelocity
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_teammember
+																<label> @Resource.sprint_sprintstatus
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_retrospectivenote
+																<label> @Resource.sprint_teammember
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.sprint_sprintreviewdate
+																<label> @Resource.sprint_retrospectivenote
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintreviewdate
+ <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_epic
+ <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_story
+ <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_task
+ <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
+															  </li>
+   
+									</ul>
+									</div>
+
+		 <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>
+		</div>
+	  `.replace("create_URL", create_URL))
+}
+	$("#cma_card_tab_action_container .card-lst").remove();
+	$("#cma_card_tab_action_container_action_btn").empty()
+	$("#cma_card_tab_action_container_action_btn").append(' <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>'.replace("create_URL", create_URL))
+	   
+
+if ($(this).hasClass('make-active')) {
+		$('tbody', $(this)).children('tr').first().addClass('active-row');
+		setTimeout(() => {
+		  $('.active-row td:visible:last').addClass('last-active-td');
+		}, 200);
+	  }
+	  $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
+		table.search(this.value).draw();
+	  });
+
+		}
+			else{
+if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
+			$(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(` 
+		
+		
+		<div class="dataTables_buttons actions">
+		 <div class="input-group prefix">
+							<span class="input-group-addon">
+							<i class="material-icons">search</i>
+							</span>
+							<input type="text" class="form-control dt-global-search" placeholder="Search..." />
+						</div>
+		  <div class="dropdown actions__item cma_top_icon">
+			<i data-toggle="dropdown" class="material-icons">share</i>
+			<ul class="dropdown-menu dropdown-menu-right">
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
+			 
+			</ul>
+		  </div>
+		 <div class="dropdown actions__item cma_top_icon">
+									<i data-toggle="dropdown" class="material-icons">settings</i>
+									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
+									<li>
+																<label> @Resource.sprint_project
+ <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintno
+ <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintname
+ <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintstartdate
+ <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintenddate
+ <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintgoal
+ <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintvelocity
+ <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintstatus
+ <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_teammember
+ <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_retrospectivenote
+ <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_sprintreviewdate
+ <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_epic
+ <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_story
+ <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.sprint_task
+ <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
 															  </li>
    
 									</ul>
@@ -453,13 +413,20 @@ if ($(this).hasClass('make-active')) {
 	  });
 
 		}
+if (!$(pagerContainerId).length) {
+		$(dataTableId + '_info').parent().append(
+					pagerControlsTemplate.replace('^Everything^', totalRecordsCount).replace('^MAXPAGE^', pager_getPageCount())
+				);
+}
+				//$(dataTableId + '_info').hide();
+				$(pagerContainerId + ' #pager_lbl_pagecount').text(pager_getPageCount());
+				pager_setCurrentPageNumber(1);
+				pager_onPageChanged();
 
-  
- 
-		 
+			
 
 	}
-	  ,columns: [
+	 ,columns: [
 		 
 		{data: 'project_master',
 mRender: function (data, type, row) {
@@ -479,6 +446,7 @@ return row['project_master']
 }
 }
 }},
+{data: 'sprintno'},
 {data: 'sprintname'},
 {data: 'sprintstartdate'},
 {data: 'sprintenddate'},
@@ -488,6 +456,9 @@ return row['project_master']
 {data: 'teammember'},
 {data: 'retrospectivenote'},
 {data: 'sprintreviewdate'},
+{data: 'epic'},
+{data: 'story'},
+{data: 'task'},
 
 		{
 					"sName": "sprintid",
@@ -558,11 +529,99 @@ return row['project_master']
 
 					}
 					}
+	
 
 	 ],
-	data:Sprintdata
-	})
-		  
+
+		ajax: function (data, callback, settings) {
+		fetchingDataFromApi = true;
+		sendFilterData.searchterm = data.search.value; 
+		sendFilterData.pagesize = pageSize;    
+		sendFilterData.pagenumber =  (currentPageNumber - 1);   
+		var sortParams = [];
+		for (var i = 0; i < data.order.length; i++) {
+			var colIndex = data.order[i].column;
+			var sortDirection = data.order[i].dir;
+			var columnName = data.columns[colIndex].data;
+
+			var sortParam = {};
+			sortParam["col"] = columnName;
+			sortParam["dir"] = sortDirection;
+
+			sortParams.push(sortParam);
+		}
+		sendFilterData.sortFieldsJson =  JSON.stringify(sortParams);
+		$.ajax({
+		url: "@Url.Action("get_Sprint_List", "Sprint")",
+		type: 'GET',
+		dataType: 'json',
+		data: sendFilterData,
+
+		success: function(responsedata) {
+
+				 fetchingDataFromApi = false;
+				//to let grid say no data available and all other flows get through
+				if (responsedata.detail == null) {
+					responsedata.detail = [];
+				}
+				totalRecordsCount = responsedata.count;
+				if (responsedata.detail.length < pageSize) {
+					reachedEOF = true;
+				}
+		
+				setTimeout(function () {
+				callback({
+					data: responsedata.detail,
+					recordsTotal: responsedata.count
+				  });
+				}, 50);
+		},
+		error: function(jqXHR, textStatus, errorThrown) {
+			fetchingDataFromApi = false;
+
+			if (JSON.stringify(jqXHR.responseText) == "API Authorization failed") {
+					swal({
+					title: 'Failed!',
+					text: jqXHR.responseText,
+					type: 'error',
+					buttonsStyling: false,
+					confirmButtonClass: 'btn btn-primary',
+					 allowOutsideClick: false,
+						allowEscapeKey: false,
+						allowEnterKey: false
+					}).then(function() {
+					window.location = "@Url.Action("AuthorizationFailed", "users")"
+					})
+			}
+			else
+			{
+					swal({
+					title: 'Contact Administrator !',
+					text: jqXHR.responseText,
+					type: 'error',
+					buttonsStyling: false,
+					confirmButtonClass: 'btn btn-primary',
+						allowOutsideClick: false,
+						allowEscapeKey: false,
+						allowEnterKey: false
+					})
+			}
+		}
+		});
+		},
+		"infoCallback": function(settings, start, end, max, total, pre)
+		{
+				var startRowCount = (pageSize * currentPageNumber) - pageSize + 1;
+				var endRowCount = $(dataTableId).DataTable().rows().count() + startRowCount - 1;
+				var pagingInfo = 'Showing ' + startRowCount + ' to ' + endRowCount + ' of ' + totalRecordsCount + ' entries';
+
+				return pagingInfo;
+		}
+
+
+})
+	 
+	  
  $('body').on('click', '.ColVis_collection li', function(a) {
 	event.stopPropagation();
   });
@@ -575,27 +634,222 @@ return row['project_master']
 
  
 
-  $(".dataTables_filter input[type=search]").focus(function() {
-	$(this).closest(".dataTables_filter").addClass("dataTables_filter--toggled")
-  }), $(".dataTables_filter input[type=search]").blur(function() {
-	$(this).closest(".dataTables_filter").removeClass("dataTables_filter--toggled")
-  })
-
-
-
   
 	 
 
+
+
+
 }
+function fill_Sprint_cards()
+ {
+	 var Sprintdata;
+	 
+	 var sendFilterData = {
+															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
+															  
+															 "pagesize": pageSize,
+															"pagenumber":(++currentCardPageNumber).toString()
+								
+														}
+	 $.ajax({
+type: "GET",
+url: "@Url.Action("get_Sprint_List", "Sprint")",
+	data: sendFilterData,
+	contentType: "application/json; charset=utf-8",
+	 dataType: "Json",
+	 async: false,
+	success: function(data) {
+	var resultSet = data;
+	resultSet = data.detail;
+	Sprintdata = data.detail;
+	if(Sprintdata == null)
+	 return;
+if (Sprintdata != null)
+{
+if (currentCardPageNumber <= 0)
+$("#SprintContainer").empty()
+}
+	 $.each(resultSet, function(key, obj) {
+$('body').on('click', 'a.img' + obj.sprintid + '', function(e) {
+e.preventDefault();
+$('.img' + obj.sprintid + '').colorbox({rel: '.img' + obj.sprintid, width: "90%", height: "80%" });
+$.colorbox({open: true });
+});
+var SprintContainer = '<div class="col-md-3 col-sm-6 col-xs-12">' + 
+'<div class="card image-card image-top without-image-card">';
+SprintContainer = SprintContainer +'<div class="card-head">';
+SprintContainer = SprintContainer +'<header id="header' + obj.sprintid + '">' + (obj.sprintname? obj.sprintname:"")+'</header>';
+var Actions=getAuthoController("Sprint")
+											
+											if(Actions !=undefined)
+											{
+var hasValidActions = false;
+var SprintContainerTemp='';
+											
+												for (var index = 0; index < Actions.length; ++index) {
+														var entry = Actions[index];
+														
+														if(entry.viewname !="bulkdelete" &&  entry.viewname !="compare" && entry.viewname !="bulkaction" && entry.viewname !="upload" && entry.viewname !="versionhistory" && entry.viewname !="list" && entry.viewname !="list_verify_approved" && entry.viewname !="list_verify" && entry.viewname !="post" && entry.viewname !="getall" && entry.viewname !="get" && entry.viewname !="create" && entry.viewname !="check_user" && entry.viewname !="change_password"){
+															var URL = "@Url.Action("entry.viewname", "Sprint")?Sprintid=" + obj.sprintid
+															URL = URL.replace("entry.viewname", entry.actionmethodname);
+															
+																if(entry.viewname=="delete")
+																{
+																	SprintContainerTemp+='<li><a href="' + URL + '" class="dropdown-item deleteRecordFromTable">'+entry.actiondisplayname+'</a></li>' 	
+																
+																
+																}
+																else
+																{
+																	SprintContainerTemp+='<li><a href="' + URL + '" class="dropdown-item">'+entry.actiondisplayname+'</a></li>' 
+																}
+														
+														}	
+
+												}
+if (hasValidActions) {
+SprintContainer+='<div class="tools cma_card_action_tools"><div class="btn-group">'+
+														'<a href="#" class="btn btn-icon-toggle dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="md md-more-vert"></i></a>';
+														 
+												SprintContainer+='<ul class="dropdown-menu animation-dock pull-right menu-card-styling" role="menu" style="text-align: left;">'+
+								SprintContainerTmp +
+	 '</ul></div></div>';
+													}
+										
+else {
+				SprintContainer += '-';
+			}
+															
+											}
+											else
+											{
+
+												SprintContainer = SprintContainer + '-';
+											}
+											
+SprintContainer = SprintContainer +'</div>';
+SprintContainer = SprintContainer +'<div class="card-body"><div class="scroll">' +
+'<b>Project : </b>' + (obj.project_master? obj.project_master:"-")  +'</br>' +
+'<b>Sprint No : </b>' + (obj.sprintno? obj.sprintno:"-")  +'</br>' +
+'<b>Sprint Name : </b>' + (obj.sprintname? obj.sprintname:"-")  +'</br>' +
+'<b>Sprint Start Date : </b>' + (obj.sprintstartdate? obj.sprintstartdate:"-")  +'</br>' +
+'<b>Sprint End Date : </b>' + (obj.sprintenddate? obj.sprintenddate:"-")  +'</br>' +
+'<b>Sprint Goal : </b>' + (obj.sprintgoal? obj.sprintgoal:"-")  +'</br>' +
+'<b>Sprint Velocity : </b>' + (obj.sprintvelocity? obj.sprintvelocity:"-")  +'</br>' +
+'<b>Sprint Status : </b>' + (obj.sprintstatus? obj.sprintstatus:"-")  +'</br>' +
+'<b>Team Members : </b>' + (obj.teammember? obj.teammember:"-")  +'</br>' +
+'<b>Retrospective Notes : </b>' + (obj.retrospectivenote? obj.retrospectivenote:"-")  +'</br>' +
+'<b>Sprint Review Date : </b>' + (obj.sprintreviewdate? obj.sprintreviewdate:"-")  +'</br>' +
+'<b>Epic : </b>' + (obj.epic? obj.epic:"-")  +'</br>' +
+'<b>Story : </b>' + (obj.story? obj.story:"-")  +'</br>' +
+'<b>Task : </b>' + (obj.task? obj.task:"-")  +'</br>' +
+'</div>' +
+'</div>' +
+'</div>' +
+ '</div>'
+$("#SprintContainer").append(SprintContainer)
+$("#header"+ obj.sprintid).html((obj.project_master? obj.project_master:"-"));
+
+	});
+	},
+	error: function () {
+$("#SprintContainer").empty()
+	$("#SprintContainer").append('No Data');
+	}
+	});
+
+
+ 
+}
+ 
+   function fill_pagination(callback) {
+		if (reachedEOF || fetchingDataFromApi) {
+			return;
+		}
+		fetchingDataFromApi = true;
+			var sendFilterData = {
+															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
+															
+															 "pagesize": pageSize,
+															"pagenumber": (currentPageNumber - 1)
+								
+														}
+		var currentPage = $(dataTableId).DataTable().page();
+  
+		$.ajax({
+			url: "@Url.Action("get_Sprint_List", "Sprint")",
+			type: 'GET',
+			dataType: 'json',
+			data: sendFilterData,
+			success: function (responsedata) {
+				if (responsedata != null && responsedata.detail.length > 0) {
+					if (responsedata.detail.length < pageSize) {
+						reachedEOF = true;
+					}
+
+					api_response_data = responsedata.detail;
+					var table = $(dataTableId).DataTable();
+					table.rows().remove();
+					table.rows.add(responsedata.detail).draw();
+				}
+				else {
+					reachedEOF = true;
+				}
+				fetchingDataFromApi = false;
+				if (callback != undefined) {
+					callback();
+				}
+			},
+			error: function (jqXHR, textStatus, errorThrown) {
+				fetchingDataFromApi = false;
+				if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"") {
+					swal({
+						title: 'Failed!',
+						text: jqXHR.responseText,
+						type: 'error',
+						buttonsStyling: false,
+						confirmButtonClass: 'btn btn-primary',
+												allowOutsideClick: false,
+						allowEscapeKey: false,
+						allowEnterKey: false
+					}).then(function () {
+						window.location = "@Url.Action("AuthorizationFailed", "users")"
+					})
+				}
+				else {
+					swal({
+						title: 'Contact Administrator !',
+						text: jqXHR.responseText,
+						type: 'error',
+						buttonsStyling: false,
+						confirmButtonClass: 'btn btn-primary',
+					  allowOutsideClick: false,
+						allowEscapeKey: false,
+						allowEnterKey: false
+					})
+				}
+			}
+		});
+
+
+	}
 
 
 $(document).ready(function () {
-
- 
+  fill_Sprint_cards()
+	
 		 
  fill_Sprint()
-		 $(".cma_fill_tab").click(function(){
+			  
+$(".cma_fill_tab").click(function(){
+				$(document).scrollTo(0,100);
+				currentCardPageNumber = -1;
+			reachedRequestsEOF = false;
+			
 				fill_Sprint()
+				 fill_Sprint_cards()
+	
 		})
 		var Actions=getAutho("Sprint","list")
 		if(Actions == undefined){
@@ -607,6 +861,7 @@ $(document).ready(function () {
 
   $("body").on("click", "[data-table-action]", function(a) {
 	a.preventDefault();
+
 	var b = $(this).data("table-action");
    // console.log('dataTables_wrapper', $(this).closest(".dataTables_wrapper").find(".buttons-print"));
 	if ("excel" === b && $(this).closest(".dataTables_wrapper").find(".buttons-excel").trigger("click"), "csv" === b && $(this).closest(".dataTables_wrapper").find(".buttons-csv").trigger("click"), "print" === b && $(this).closest(".dataTables_wrapper").find(".buttons-print").trigger("click"), "fullscreen" === b) {
@@ -614,6 +869,13 @@ $(document).ready(function () {
 	  c.hasClass("card--fullscreen") ? (c.removeClass("card--fullscreen"), $("body").removeClass("data-table-toggled")) : (c.addClass("card--fullscreen"), $("body").addClass("data-table-toggled"))
 	}
   });
+
+$(window).scroll(function () {
+		if ($(window).scrollTop() + $(window).height() + 250 >= $(document).height()) {
+			fill_Sprint_cards();
+		}
+	});
+
 </script>
 
 
@@ -623,7 +885,10 @@ $(document).ready(function () {
 						$(document).ready(function () {
 
 							$("#tenantid").change(function(){
-																
+								$(document).scrollTo(0,100);
+								currentCardPageNumber = -1;
+								reachedRequestsEOF = false;
+								fill_Sprint_cards()								
 								fill_Sprint();
 								
 							})
@@ -632,7 +897,10 @@ $(document).ready(function () {
 							$("#btnFilter").click(function(){
 
 								$("#SprintContainer").empty()
-									
+								$(document).scrollTo(0,100);
+								currentCardPageNumber = -1;
+								reachedRequestsEOF = false;
+								fill_Sprint_cards()	
 								fill_Sprint();
 							})
 

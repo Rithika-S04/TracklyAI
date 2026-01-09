@@ -20,7 +20,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:23*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:27*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -55,25 +55,23 @@
                     FROM  Requirement 
  LEFT OUTER JOIN tenant ON Requirement.tenantid=tenant.tenantid
 INNER JOIN Project _Project ON Requirement.project=_Project.Projectid
-LEFT OUTER JOIN RequirementType __RequirementType ON Requirement.requirementtype=__RequirementType.RequirementTypeid
-LEFT OUTER JOIN RequirementSourceType ___RequirementSourceType ON Requirement.sourcetype=___RequirementSourceType.RequirementSourceTypeid
-INNER JOIN users ____users ON Requirement.submittedby=____users.usersid
-LEFT OUTER JOIN users _____users ON Requirement.primarystakeholder=_____users.usersid
-LEFT OUTER JOIN users ______users ON Requirement.businessowner=______users.usersid
-LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.usersid
+INNER JOIN users __users ON Requirement.submittedby=__users.usersid
+LEFT OUTER JOIN users ___users ON Requirement.primarystakeholder=___users.usersid
+LEFT OUTER JOIN users ____users ON Requirement.businessowner=____users.usersid
+LEFT OUTER JOIN users _____users ON Requirement.technicalowner=_____users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Requirement.tenantid as varchar), '') = Any(lvar_tenantid)) AND Requirement.isdeleted=false
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectdescription||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Requirement.parent AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__RequirementType.requirementtype AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.requirementtitle AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Requirement.requirementtype AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.requirementdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.detailedspecification AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___RequirementSourceType.sourcetype AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Requirement.linkedrequirement AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Requirement.sourcetype AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.sourcedetail AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(____users.username||' '||____users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__users.username||' '||__users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Requirement.submitteddate,'dd/MM/yyyy HH24:MI'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.prioritylevel AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.businessvalue AS VARCHAR) ilike pvar_searchterm)
@@ -83,9 +81,9 @@ LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.us
  OR ((pvar_searchterm is null) or CAST(Requirement.complexity AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.estimatedefforthour AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.stakeholder AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(____users.username||' '||____users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(_____users.username||' '||_____users.userrole AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(______users.username||' '||______users.userrole AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_______users.username||' '||_______users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.rishlevel AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.riskdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.constraintsin AS VARCHAR) ilike pvar_searchterm)
@@ -99,19 +97,17 @@ LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.us
 ,tenant.businessname as _tenantName
 ,Requirement.Requirementid
 ,Requirement.project
-,CAST(_Project.projectname||' '||_Project.projectdescription||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) as project_master
-,Requirement.parent
-,Requirement.requirementtype
-,CAST(__RequirementType.requirementtype AS VARCHAR) as requirementtype_master
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project_master
 ,Requirement.requirementno
 ,Requirement.requirementtitle
+,Requirement.requirementtype
 ,Requirement.requirementdescription
 ,Requirement.detailedspecification
+,Requirement.linkedrequirement
 ,Requirement.sourcetype
-,CAST(___RequirementSourceType.sourcetype AS VARCHAR) as sourcetype_master
 ,Requirement.sourcedetail
 ,Requirement.submittedby
-,CAST(____users.username||' '||____users.userrole AS VARCHAR) as submittedby_master
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as submittedby_master
 ,CAST(COALESCE(to_char(Requirement.submitteddate,'dd/MM/yyyy HH24:MI'),'') AS Varchar) as submitteddate
 ,Requirement.prioritylevel
 ,Requirement.businessvalue
@@ -122,11 +118,11 @@ LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.us
 ,Requirement.estimatedefforthour
 ,Requirement.stakeholder
 ,Requirement.primarystakeholder
-,CAST(_____users.username||' '||_____users.userrole AS VARCHAR) as primarystakeholder_master
+,CAST(___users.username||' '||___users.userrole AS VARCHAR) as primarystakeholder_master
 ,Requirement.businessowner
-,CAST(______users.username||' '||______users.userrole AS VARCHAR) as businessowner_master
+,CAST(____users.username||' '||____users.userrole AS VARCHAR) as businessowner_master
 ,Requirement.technicalowner
-,CAST(_______users.username||' '||_______users.userrole AS VARCHAR) as technicalowner_master
+,CAST(_____users.username||' '||_____users.userrole AS VARCHAR) as technicalowner_master
 ,Requirement.rishlevel
 ,Requirement.riskdescription
 ,Requirement.constraintsin
@@ -149,26 +145,24 @@ AND COALESCE(Requirement_referenceslink.isdeleted,false) = false
                     FROM  Requirement 
  LEFT OUTER JOIN tenant ON Requirement.tenantid=tenant.tenantid
 INNER JOIN Project _Project ON Requirement.project=_Project.Projectid
-LEFT OUTER JOIN RequirementType __RequirementType ON Requirement.requirementtype=__RequirementType.RequirementTypeid
-LEFT OUTER JOIN RequirementSourceType ___RequirementSourceType ON Requirement.sourcetype=___RequirementSourceType.RequirementSourceTypeid
-INNER JOIN users ____users ON Requirement.submittedby=____users.usersid
-LEFT OUTER JOIN users _____users ON Requirement.primarystakeholder=_____users.usersid
-LEFT OUTER JOIN users ______users ON Requirement.businessowner=______users.usersid
-LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.usersid
+INNER JOIN users __users ON Requirement.submittedby=__users.usersid
+LEFT OUTER JOIN users ___users ON Requirement.primarystakeholder=___users.usersid
+LEFT OUTER JOIN users ____users ON Requirement.businessowner=____users.usersid
+LEFT OUTER JOIN users _____users ON Requirement.technicalowner=_____users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Requirement.tenantid as varchar), '') = Any(lvar_tenantid)) AND Requirement.isdeleted=false
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectdescription||' '||_Project.projectowner||' '||_Project.projectstatus AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Requirement.parent AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__RequirementType.requirementtype AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.requirementtitle AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Requirement.requirementtype AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.requirementdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.detailedspecification AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___RequirementSourceType.sourcetype AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Requirement.linkedrequirement AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Requirement.sourcetype AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.sourcedetail AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(____users.username||' '||____users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__users.username||' '||__users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Requirement.submitteddate,'dd/MM/yyyy HH24:MI'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.prioritylevel AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.businessvalue AS VARCHAR) ilike pvar_searchterm)
@@ -178,9 +172,9 @@ LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.us
  OR ((pvar_searchterm is null) or CAST(Requirement.complexity AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.estimatedefforthour AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.stakeholder AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(____users.username||' '||____users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(_____users.username||' '||_____users.userrole AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(______users.username||' '||______users.userrole AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_______users.username||' '||_______users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.rishlevel AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.riskdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Requirement.constraintsin AS VARCHAR) ilike pvar_searchterm)
@@ -190,20 +184,20 @@ LEFT OUTER JOIN users _______users ON Requirement.technicalowner=_______users.us
                     ORDER BY 
                     CASE WHEN local_sortorder_array[1] = 'asc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectdescription||' '||_Project.projectowner||' '||_Project.projectstatus::TEXT
-WHEN 'parent' THEN Requirement.parent::TEXT
-WHEN 'parent' THEN Requirement.parent::TEXT
-WHEN 'requirementtype' THEN __RequirementType.requirementtype::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
 WHEN 'requirementno' THEN Requirement.requirementno::TEXT
 WHEN 'requirementno' THEN Requirement.requirementno::TEXT
 WHEN 'requirementtitle' THEN Requirement.requirementtitle::TEXT
+WHEN 'requirementtype' THEN Requirement.requirementtype::TEXT
 WHEN 'requirementdescription' THEN Requirement.requirementdescription::TEXT
 WHEN 'requirementdescription' THEN Requirement.requirementdescription::TEXT
 WHEN 'detailedspecification' THEN Requirement.detailedspecification::TEXT
 WHEN 'detailedspecification' THEN Requirement.detailedspecification::TEXT
-WHEN 'sourcetype' THEN ___RequirementSourceType.sourcetype::TEXT
+WHEN 'linkedrequirement' THEN Requirement.linkedrequirement::TEXT
+WHEN 'linkedrequirement' THEN Requirement.linkedrequirement::TEXT
+WHEN 'sourcetype' THEN Requirement.sourcetype::TEXT
 WHEN 'sourcedetail' THEN Requirement.sourcedetail::TEXT
-WHEN 'submittedby' THEN ____users.username||' '||____users.userrole::TEXT
+WHEN 'submittedby' THEN __users.username||' '||__users.userrole::TEXT
 WHEN 'prioritylevel' THEN Requirement.prioritylevel::TEXT
 WHEN 'businessvalue' THEN Requirement.businessvalue::TEXT
 WHEN 'businessimpact' THEN Requirement.businessimpact::TEXT
@@ -213,9 +207,9 @@ WHEN 'complexity' THEN Requirement.complexity::TEXT
 WHEN 'estimatedefforthour' THEN Requirement.estimatedefforthour::TEXT
 WHEN 'stakeholder' THEN Requirement.stakeholder::TEXT
 WHEN 'stakeholder' THEN Requirement.stakeholder::TEXT
-WHEN 'primarystakeholder' THEN _____users.username||' '||_____users.userrole::TEXT
-WHEN 'businessowner' THEN ______users.username||' '||______users.userrole::TEXT
-WHEN 'technicalowner' THEN _______users.username||' '||_______users.userrole::TEXT
+WHEN 'primarystakeholder' THEN ___users.username||' '||___users.userrole::TEXT
+WHEN 'businessowner' THEN ____users.username||' '||____users.userrole::TEXT
+WHEN 'technicalowner' THEN _____users.username||' '||_____users.userrole::TEXT
 WHEN 'rishlevel' THEN Requirement.rishlevel::TEXT
 WHEN 'riskdescription' THEN Requirement.riskdescription::TEXT
 WHEN 'constraintsin' THEN Requirement.constraintsin::TEXT
@@ -250,20 +244,20 @@ WHEN 'estimatedefforthour' THEN Requirement.estimatedefforthour::NUMERIC
                     END ASC,
                     CASE WHEN local_sortorder_array[1] = 'desc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectdescription||' '||_Project.projectowner||' '||_Project.projectstatus::TEXT
-WHEN 'parent' THEN Requirement.parent::TEXT
-WHEN 'parent' THEN Requirement.parent::TEXT
-WHEN 'requirementtype' THEN __RequirementType.requirementtype::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
 WHEN 'requirementno' THEN Requirement.requirementno::TEXT
 WHEN 'requirementno' THEN Requirement.requirementno::TEXT
 WHEN 'requirementtitle' THEN Requirement.requirementtitle::TEXT
+WHEN 'requirementtype' THEN Requirement.requirementtype::TEXT
 WHEN 'requirementdescription' THEN Requirement.requirementdescription::TEXT
 WHEN 'requirementdescription' THEN Requirement.requirementdescription::TEXT
 WHEN 'detailedspecification' THEN Requirement.detailedspecification::TEXT
 WHEN 'detailedspecification' THEN Requirement.detailedspecification::TEXT
-WHEN 'sourcetype' THEN ___RequirementSourceType.sourcetype::TEXT
+WHEN 'linkedrequirement' THEN Requirement.linkedrequirement::TEXT
+WHEN 'linkedrequirement' THEN Requirement.linkedrequirement::TEXT
+WHEN 'sourcetype' THEN Requirement.sourcetype::TEXT
 WHEN 'sourcedetail' THEN Requirement.sourcedetail::TEXT
-WHEN 'submittedby' THEN ____users.username||' '||____users.userrole::TEXT
+WHEN 'submittedby' THEN __users.username||' '||__users.userrole::TEXT
 WHEN 'prioritylevel' THEN Requirement.prioritylevel::TEXT
 WHEN 'businessvalue' THEN Requirement.businessvalue::TEXT
 WHEN 'businessimpact' THEN Requirement.businessimpact::TEXT
@@ -273,9 +267,9 @@ WHEN 'complexity' THEN Requirement.complexity::TEXT
 WHEN 'estimatedefforthour' THEN Requirement.estimatedefforthour::TEXT
 WHEN 'stakeholder' THEN Requirement.stakeholder::TEXT
 WHEN 'stakeholder' THEN Requirement.stakeholder::TEXT
-WHEN 'primarystakeholder' THEN _____users.username||' '||_____users.userrole::TEXT
-WHEN 'businessowner' THEN ______users.username||' '||______users.userrole::TEXT
-WHEN 'technicalowner' THEN _______users.username||' '||_______users.userrole::TEXT
+WHEN 'primarystakeholder' THEN ___users.username||' '||___users.userrole::TEXT
+WHEN 'businessowner' THEN ____users.username||' '||____users.userrole::TEXT
+WHEN 'technicalowner' THEN _____users.username||' '||_____users.userrole::TEXT
 WHEN 'rishlevel' THEN Requirement.rishlevel::TEXT
 WHEN 'riskdescription' THEN Requirement.riskdescription::TEXT
 WHEN 'constraintsin' THEN Requirement.constraintsin::TEXT

@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:48:18
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:53:48
 				
                 
                 
@@ -97,6 +97,9 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 								return "Session Expired";
 					
 					model.teammember = collection["teammember"];
+model.epic = collection["epic"];
+model.story = collection["story"];
+model.task = collection["task"];
 
 			 	    
 					 if (ModelState.IsValid)
@@ -221,6 +224,9 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					else
 					return "Session Expired";
 							model.teammember = collection["teammember"];
+model.epic = collection["epic"];
+model.story = collection["story"];
+model.task = collection["task"];
 
                             
                             
@@ -327,20 +333,20 @@ public virtual async Task<IActionResult> Remove_Sprint(string Sprintid)
                                             return View();
                                         }
 
-			public virtual IActionResult Sprint_List()
-			{
-				return View();
-			}
-				
-			[HttpGet()]
-			public virtual async Task<string> get_Sprint_List(string tenantid
-)
-			{
-				
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Sprint/Sprint_List?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
-);
-			}
-			  
+			        public virtual IActionResult Sprint_List()
+			        {
+				        return View();
+			        }
+			        	
+			        [HttpGet()]
+			        public virtual async Task<string> get_Sprint_List(string tenantid
+, int? pagesize=100 , int? pagenumber=0,string searchterm="",string sortFieldsJson="")
+			        {
+				        
+				        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Sprint/Sprint_List?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
++ "&pagesize=" + pagesize + "&pagenumber="+ pagenumber + "&searchterm="+ searchterm + "&sort_fields=" + sortFieldsJson);
+			        }
+			          
 											[HttpGet()]
 											public virtual async Task<string> get_all_Project(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
 											{
@@ -353,6 +359,27 @@ public virtual async Task<IActionResult> Remove_Sprint(string Sprintid)
 											{
 											 
 											return await ApiClient.Get_ApiValues(getHttpClient(), "api/users/get_all_users?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+											}
+											 
+											[HttpGet()]
+											public virtual async Task<string> get_all_Epic(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
+											{
+											 
+											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Epic/get_all_Epic?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+											}
+											 
+											[HttpGet()]
+											public virtual async Task<string> get_all_Story(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
+											{
+											 
+											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Story/get_all_Story?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+											}
+											 
+											[HttpGet()]
+											public virtual async Task<string> get_all_Task(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
+											{
+											 
+											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/get_all_Task?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 											}
 											
 

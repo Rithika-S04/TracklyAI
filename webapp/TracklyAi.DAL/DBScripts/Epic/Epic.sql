@@ -7,8 +7,8 @@ Epicid uuid  PRIMARY KEY
 ,phase uuid REFERENCES Phase(Phaseid) NULL
 ,milestone uuid REFERENCES Milestone(Milestoneid) NULL
 ,requirement uuid REFERENCES Requirement(Requirementid) NULL
-,requirementdescription text NULL
 ,linkedrequirement Varchar(1080) DEFAULT '' NULL
+,epicno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
 ,epicname Varchar(128) NOT NULL
 ,epicdescription text NULL
 ,epicpriority Varchar(1080) NOT NULL
@@ -16,7 +16,7 @@ Epicid uuid  PRIMARY KEY
 ,epicowner uuid REFERENCES users(usersid) NULL
 ,epicstartdate date NULL
 ,epicduedate date NULL
-,UNIQUE(tenantid,epicname)
+,UNIQUE(tenantid,epicno,epicname)
 
 ,createduser uuid NOT NULL
 ,createddate  Timestamp(3) NOT NULL DEFAULT NOW()

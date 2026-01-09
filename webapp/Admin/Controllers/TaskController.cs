@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:41
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:35
 				
                 
                 
@@ -245,7 +245,7 @@ var dependent_model = (from x in model.supportdetails.OfType<Task_supportdetails
 
                 
                                      
-                                    return View(model);
+                                    return View("Add_Task", model);
                                 }
                                 else
                                 {
@@ -424,13 +424,14 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
                                             return View();
                                         }
 
-			        public virtual IActionResult Custom_Task_List()
+			        public virtual IActionResult Task_List()
 			        {
 				        return View();
 			        }
 			        	
 			        [HttpGet()]
-			        public virtual async Task<string> get_Custom_Task_List(string tenantid
+			        public virtual async Task<string> get_Task_List(string tenantid
+,string project
 ,string startdate_automatonfrom
 ,string startdate_automatonto
 ,string duedate_automatonfrom
@@ -440,7 +441,7 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
 , int? pagesize=100 , int? pagenumber=0,string searchterm="",string sortFieldsJson="")
 			        {
 				        
-				        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/Custom_Task_List?tenantid="+tenantid+"&startdate_automatonfrom="+startdate_automatonfrom+"&startdate_automatonto="+startdate_automatonto+"&duedate_automatonfrom="+duedate_automatonfrom+"&duedate_automatonto="+duedate_automatonto+"&priority="+priority+"&taskstatus="+taskstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
+				        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/Task_List?tenantid="+tenantid+"&project="+project+"&startdate_automatonfrom="+startdate_automatonfrom+"&startdate_automatonto="+startdate_automatonto+"&duedate_automatonfrom="+duedate_automatonfrom+"&duedate_automatonto="+duedate_automatonto+"&priority="+priority+"&taskstatus="+taskstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
 + "&pagesize=" + pagesize + "&pagenumber="+ pagenumber + "&searchterm="+ searchterm + "&sort_fields=" + sortFieldsJson);
 			        }
 			          
@@ -452,17 +453,10 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
 											}
 											 
 											[HttpGet()]
-											public virtual async Task<string> get_all_Modules(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
+											public virtual async Task<string> get_all_Story(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
 											{
 											 
-											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Modules/get_all_Modules?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-											}
-											 
-											[HttpGet()]
-											public virtual async Task<string> get_all_TaskType(string tenantid)
-											{
-											 
-											return await ApiClient.Get_ApiValues(getHttpClient(), "api/TaskType/get_all_TaskType?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Story/get_all_Story?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 											}
 											 
 											[HttpGet()]
@@ -482,49 +476,8 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
 
 			 
 			[HttpGet()]
-			public virtual async Task<string> count_of_Task_taskstatus(string tenantid
-,string startdate_automatonfrom
-,string startdate_automatonto
-,string duedate_automatonfrom
-,string duedate_automatonto
-,string priority
-,string taskstatus
-)
-			{
-				
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/count_of_Task_taskstatus?tenantid="+tenantid+"&startdate_automatonfrom="+startdate_automatonfrom+"&startdate_automatonto="+startdate_automatonto+"&duedate_automatonfrom="+duedate_automatonfrom+"&duedate_automatonto="+duedate_automatonto+"&priority="+priority+"&taskstatus="+taskstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
-);
-			}
-			 
-
-			        public virtual IActionResult Task_List()
-			        {
-				        return View();
-			        }
-			        	
-			        [HttpGet()]
-			        public virtual async Task<string> get_Task_List(string tenantid
-,string project
-,string projectmodule
-,string startdate_automatonfrom
-,string startdate_automatonto
-,string duedate_automatonfrom
-,string duedate_automatonto
-,string priority
-,string taskstatus
-, int? pagesize=100 , int? pagenumber=0,string searchterm="",string sortFieldsJson="")
-			        {
-				        
-				        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/Task_List?tenantid="+tenantid+"&project="+project+"&projectmodule="+projectmodule+"&startdate_automatonfrom="+startdate_automatonfrom+"&startdate_automatonto="+startdate_automatonto+"&duedate_automatonfrom="+duedate_automatonfrom+"&duedate_automatonto="+duedate_automatonto+"&priority="+priority+"&taskstatus="+taskstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
-+ "&pagesize=" + pagesize + "&pagenumber="+ pagenumber + "&searchterm="+ searchterm + "&sort_fields=" + sortFieldsJson);
-			        }
-			         
-
-			 
-			[HttpGet()]
 			public virtual async Task<string> count_of_Task_project(string tenantid
 ,string project
-,string projectmodule
 ,string startdate_automatonfrom
 ,string startdate_automatonto
 ,string duedate_automatonfrom
@@ -534,7 +487,7 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
 )
 			{
 				
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/count_of_Task_project?tenantid="+tenantid+"&project="+project+"&projectmodule="+projectmodule+"&startdate_automatonfrom="+startdate_automatonfrom+"&startdate_automatonto="+startdate_automatonto+"&duedate_automatonfrom="+duedate_automatonfrom+"&duedate_automatonto="+duedate_automatonto+"&priority="+priority+"&taskstatus="+taskstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
+				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/count_of_Task_project?tenantid="+tenantid+"&project="+project+"&startdate_automatonfrom="+startdate_automatonfrom+"&startdate_automatonto="+startdate_automatonto+"&duedate_automatonfrom="+duedate_automatonfrom+"&duedate_automatonto="+duedate_automatonto+"&priority="+priority+"&taskstatus="+taskstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
 );
 			}
 			 
@@ -552,17 +505,11 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
                         return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_project?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
                     }
 [HttpGet()]
-                    public virtual async Task<string> lookup_Task_projectmodule(String tenantid,String project,string searchterm, int? pagesize, int? pagenumber)
+                    public virtual async Task<string> lookup_Task_story(String tenantid,String project,string searchterm, int? pagesize, int? pagenumber)
                     {
                         
-                        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_projectmodule?tenantid="+tenantid+"&project="+project+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+                        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_story?tenantid="+tenantid+"&project="+project+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
                     }
-[HttpGet()]
-			    public virtual async Task<string> lookup_Task_tasktype()
-			    {
-                    
-				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_tasktype?loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-			    }
 [HttpGet()]
 			    public virtual async Task<string> lookup_Task_owner(String tenantid)
 			    {
@@ -580,11 +527,6 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
                         public virtual async Task<string> lookup_Task_bugdetails_bug(String tenantid,string searchterm, int? pagesize, int? pagenumber)
                         {
                         return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_bugdetails_bug?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-                        }
-[HttpGet()]
-                        public virtual async Task<string> lookup_Task_bugdetails_modules(String tenantid,string searchterm, int? pagesize, int? pagenumber)
-                        {
-                        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_bugdetails_modules?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
                         }
 [HttpGet()]
                         public virtual async Task<string> lookup_Task_bugdetails_reportedby(String tenantid)
@@ -608,9 +550,9 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
                         }
 
 [HttpGet()]
-			    public virtual async Task<string> lookup_Task_support(String tenantid,String projectmodule,String project)
+			    public virtual async Task<string> lookup_Task_support(String tenantid,String project)
 			    {
-				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_support?tenantid="+tenantid+"&projectmodule="+projectmodule+"&project="+project+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_support?tenantid="+tenantid+"&project="+project+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 			    } 
                             [HttpGet()]
                             public virtual async Task<string> get_all_SupportRequest(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
@@ -620,9 +562,9 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
                             }
                             
 [HttpGet()]
-			    public virtual async Task<string> lookup_Task_bug(String tenantid,String reportedby,String modules,String project)
+			    public virtual async Task<string> lookup_Task_bug(String tenantid,String reportedby,String project)
 			    {
-				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_bug?tenantid="+tenantid+"&reportedby="+reportedby+"&modules="+modules+"&project="+project+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_Task_bug?tenantid="+tenantid+"&reportedby="+reportedby+"&project="+project+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 			    } 
                             [HttpGet()]
                             public virtual async Task<string> get_all_Bug(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
@@ -632,16 +574,6 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
                             }
                             
 
-[HttpGet()]
-			public virtual async Task<string> lookup_change_Task_projectmodule(string Modulesid)
-			{
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_change_Task_projectmodule?Modulesid="+Modulesid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-			}
-[HttpGet()]
-			public virtual async Task<string> lookup_change_Task_project(string Projectid)
-			{
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_change_Task_project?Projectid="+Projectid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-			}
 
 [HttpGet()]
 			public virtual async Task<string> lookup_change_supportdetails_Task_project(string Projectid)
@@ -652,11 +584,6 @@ public virtual async Task<IActionResult> Remove_Task(string Taskid)
 			public virtual async Task<string> lookup_change_supportdetails_Task_support(string SupportRequestid)
 			{
 				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_change_supportdetails_Task_support?SupportRequestid="+SupportRequestid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-			}
-[HttpGet()]
-			public virtual async Task<string> lookup_change_bugdetails_Task_modules(string Modulesid)
-			{
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Task/lookup_change_bugdetails_Task_modules?Modulesid="+Modulesid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 			}
 [HttpGet()]
 			public virtual async Task<string> lookup_change_bugdetails_Task_bug(string Bugid)

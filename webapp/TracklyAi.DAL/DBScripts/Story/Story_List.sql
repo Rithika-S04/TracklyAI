@@ -20,7 +20,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:48*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:02*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -60,11 +60,12 @@ LEFT OUTER JOIN Requirement ___Requirement ON Story.requirement=___Requirement.R
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Story.tenantid as varchar), '') = Any(lvar_tenantid)) AND Story.isdeleted=false
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Epic.epicname AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__Epic.epicname||' '||__Epic.epicno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(___Requirement.requirementtitle||' '||___Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.storyno AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Story.description AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Story.storytitle AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Story.storydescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.userstorystatement AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.storystatus AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.storytype AS VARCHAR) ilike pvar_searchterm)
@@ -81,13 +82,14 @@ LEFT OUTER JOIN Requirement ___Requirement ON Story.requirement=___Requirement.R
 ,tenant.businessname as _tenantName
 ,Story.Storyid
 ,Story.project
-,CAST(_Project.projectname AS VARCHAR) as project_master
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project_master
 ,Story.epic
-,CAST(__Epic.epicname AS VARCHAR) as epic_master
+,CAST(__Epic.epicname||' '||__Epic.epicno AS VARCHAR) as epic_master
 ,Story.requirement
 ,CAST(___Requirement.requirementtitle||' '||___Requirement.requirementno AS VARCHAR) as requirement_master
 ,Story.storyno
-,Story.description
+,Story.storytitle
+,Story.storydescription
 ,Story.userstorystatement
 ,Story.storystatus
 ,Story.storytype
@@ -108,11 +110,12 @@ LEFT OUTER JOIN Requirement ___Requirement ON Story.requirement=___Requirement.R
                     WHERE (lvar_tenantid is null or COALESCE(cast(Story.tenantid as varchar), '') = Any(lvar_tenantid)) AND Story.isdeleted=false
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Epic.epicname AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__Epic.epicname||' '||__Epic.epicno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(___Requirement.requirementtitle||' '||___Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.storyno AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(Story.description AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Story.storytitle AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Story.storydescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.userstorystatement AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.storystatus AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Story.storytype AS VARCHAR) ilike pvar_searchterm)
@@ -125,12 +128,13 @@ LEFT OUTER JOIN Requirement ___Requirement ON Story.requirement=___Requirement.R
                     ORDER BY 
                     CASE WHEN local_sortorder_array[1] = 'asc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'epic' THEN __Epic.epicname::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
+WHEN 'epic' THEN __Epic.epicname||' '||__Epic.epicno::TEXT
 WHEN 'requirement' THEN ___Requirement.requirementtitle||' '||___Requirement.requirementno::TEXT
 WHEN 'storyno' THEN Story.storyno::TEXT
-WHEN 'description' THEN Story.description::TEXT
-WHEN 'description' THEN Story.description::TEXT
+WHEN 'storytitle' THEN Story.storytitle::TEXT
+WHEN 'storydescription' THEN Story.storydescription::TEXT
+WHEN 'storydescription' THEN Story.storydescription::TEXT
 WHEN 'userstorystatement' THEN Story.userstorystatement::TEXT
 WHEN 'userstorystatement' THEN Story.userstorystatement::TEXT
 WHEN 'storystatus' THEN Story.storystatus::TEXT
@@ -168,12 +172,13 @@ WHEN 'estimatedhours' THEN Story.estimatedhours::NUMERIC
                     END ASC,
                     CASE WHEN local_sortorder_array[1] = 'desc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'epic' THEN __Epic.epicname::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
+WHEN 'epic' THEN __Epic.epicname||' '||__Epic.epicno::TEXT
 WHEN 'requirement' THEN ___Requirement.requirementtitle||' '||___Requirement.requirementno::TEXT
 WHEN 'storyno' THEN Story.storyno::TEXT
-WHEN 'description' THEN Story.description::TEXT
-WHEN 'description' THEN Story.description::TEXT
+WHEN 'storytitle' THEN Story.storytitle::TEXT
+WHEN 'storydescription' THEN Story.storydescription::TEXT
+WHEN 'storydescription' THEN Story.storydescription::TEXT
 WHEN 'userstorystatement' THEN Story.userstorystatement::TEXT
 WHEN 'userstorystatement' THEN Story.userstorystatement::TEXT
 WHEN 'storystatus' THEN Story.storystatus::TEXT

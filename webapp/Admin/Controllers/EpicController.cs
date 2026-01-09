@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:35
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:04
 				
                 
                 
@@ -349,20 +349,6 @@ public virtual async Task<IActionResult> Remove_Epic(string Epicid)
 											}
 											 
 											[HttpGet()]
-											public virtual async Task<string> get_all_Phase(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
-											{
-											 
-											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Phase/get_all_Phase?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-											}
-											 
-											[HttpGet()]
-											public virtual async Task<string> get_all_Milestone(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
-											{
-											 
-											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Milestone/get_all_Milestone?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-											}
-											 
-											[HttpGet()]
 											public virtual async Task<string> get_all_Requirement(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
 											{
 											 
@@ -388,18 +374,6 @@ public virtual async Task<IActionResult> Remove_Epic(string Epicid)
                     {
                         
                         return await ApiClient.Get_ApiValues(getHttpClient(), "api/Epic/lookup_Epic_project?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-                    }
-[HttpGet()]
-                    public virtual async Task<string> lookup_Epic_phase(String tenantid,String project,string searchterm, int? pagesize, int? pagenumber)
-                    {
-                        
-                        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Epic/lookup_Epic_phase?tenantid="+tenantid+"&project="+project+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-                    }
-[HttpGet()]
-                    public virtual async Task<string> lookup_Epic_milestone(String tenantid,String project,string searchterm, int? pagesize, int? pagenumber)
-                    {
-                        
-                        return await ApiClient.Get_ApiValues(getHttpClient(), "api/Epic/lookup_Epic_milestone?tenantid="+tenantid+"&project="+project+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
                     }
 [HttpGet()]
                     public virtual async Task<string> lookup_Epic_requirement(String tenantid,String project,string searchterm, int? pagesize, int? pagenumber)

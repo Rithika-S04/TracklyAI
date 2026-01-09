@@ -11,7 +11,8 @@
 ,epic Varchar
 ,requirement Varchar
 ,storyno uuid
-,description text
+,storytitle Varchar
+,storydescription text
 ,userstorystatement text
 ,storystatus Varchar
 ,storytype Varchar
@@ -34,18 +35,19 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:48*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:02*/
 			  		 
               RETURN QUERY
 			  SELECT  
 				 Story.tenantid
 ,tenant.businessname as _tenantname
 ,Story.Storyid
-,CAST(_Project.projectname AS VARCHAR) as project
-,CAST(__Epic.epicname AS VARCHAR) as epic
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project
+,CAST(__Epic.epicname||' '||__Epic.epicno AS VARCHAR) as epic
 ,CAST(___Requirement.requirementtitle||' '||___Requirement.requirementno AS VARCHAR) as requirement
 ,Story.storyno
-,Story.description
+,Story.storytitle
+,Story.storydescription
 ,Story.userstorystatement
 ,Story.storystatus
 ,Story.storytype

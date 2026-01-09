@@ -6,10 +6,6 @@
 ,
 pvar_project  uuid
 ,
-pvar_phase  uuid
-,
-pvar_milestone  uuid
-,
 pvar_requirement  uuid
 ,
 pvar_linkedrequirement Varchar(256)
@@ -39,7 +35,7 @@ pvar_epicduedate date
               DECLARE lv_viewactionroles Varchar(128);lvar_curday_epicno Varchar(10);lvar_val_epicno int;
               BEGIN
 
-				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
+				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:02*/
 		
 
 			  
@@ -118,8 +114,6 @@ IF(pvar_linkedrequirement is not null AND pvar_linkedrequirement!='0' AND LENGTH
 
 			  INSERT INTO Epic(
 				 project
-,phase
-,milestone
 ,requirement
 ,linkedrequirement
 ,epicno
@@ -138,8 +132,6 @@ IF(pvar_linkedrequirement is not null AND pvar_linkedrequirement!='0' AND LENGTH
 			  )
 			  VALUES (
  				 pvar_project
-,pvar_phase
-,pvar_milestone
 ,pvar_requirement
 ,coalesce(pvar_linkedrequirement,'')
 ,pvar_epicno

@@ -13,7 +13,8 @@
 ,epic uuid
 ,requirement uuid
 ,storyno uuid
-,description text
+,storytitle Varchar
+,storydescription text
 ,userstorystatement text
 ,storystatus Varchar
 ,storytype Varchar
@@ -35,7 +36,7 @@
                 declare lvar_tenantid varchar[];
                 declare lstr_usersid varchar;
                BEGIN
-              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:48*/
+              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:02*/
                
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -70,7 +71,8 @@
 ,Story.epic
 ,Story.requirement
 ,Story.storyno
-,Story.description
+,Story.storytitle
+,Story.storydescription
 ,Story.userstorystatement
 ,Story.storystatus
 ,Story.storytype
@@ -90,7 +92,7 @@
                  
 			   AND Story.isdeleted=false
 			  
-		        AND (((pvar_searchterm is null) or COALESCE(Story.Storyid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Story.description,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Story.userstorystatement,'') ilike pvar_searchterm)) 
+		        AND (((pvar_searchterm is null) or COALESCE(Story.Storyid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Story.storytitle,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Story.storydescription,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Story.userstorystatement,'') ilike pvar_searchterm)) 
                 limit pvar_pagesize offset pvar_pagenumber * pvar_pagesize;
 			 
 

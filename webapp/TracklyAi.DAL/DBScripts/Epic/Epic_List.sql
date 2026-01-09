@@ -20,7 +20,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:02*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -55,24 +55,20 @@
                     FROM  Epic 
  LEFT OUTER JOIN tenant ON Epic.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Epic.project=_Project.Projectid
-LEFT OUTER JOIN Phase __Phase ON Epic.phase=__Phase.Phaseid
-LEFT OUTER JOIN Milestone ___Milestone ON Epic.milestone=___Milestone.Milestoneid
-LEFT OUTER JOIN Requirement ____Requirement ON Epic.requirement=____Requirement.Requirementid
-LEFT OUTER JOIN users _____users ON Epic.epicowner=_____users.usersid
+LEFT OUTER JOIN Requirement __Requirement ON Epic.requirement=__Requirement.Requirementid
+LEFT OUTER JOIN users ___users ON Epic.epicowner=___users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Epic.tenantid as varchar), '') = Any(lvar_tenantid)) AND Epic.isdeleted=false
  AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Phase.phasename||' '||__Phase.status AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___Milestone.milestonename||' '||___Milestone.milestonestatus AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(____Requirement.requirementtitle||' '||____Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__Requirement.requirementtitle||' '||__Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.linkedrequirement AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicpriority AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicstatus AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_____users.username||' '||_____users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Epic.epicstartdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Epic.epicduedate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
 ))                   
@@ -83,13 +79,9 @@ LEFT OUTER JOIN users _____users ON Epic.epicowner=_____users.usersid
 ,tenant.businessname as _tenantName
 ,Epic.Epicid
 ,Epic.project
-,CAST(_Project.projectname AS VARCHAR) as project_master
-,Epic.phase
-,CAST(__Phase.phasename||' '||__Phase.status AS VARCHAR) as phase_master
-,Epic.milestone
-,CAST(___Milestone.milestonename||' '||___Milestone.milestonestatus AS VARCHAR) as milestone_master
+,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project_master
 ,Epic.requirement
-,CAST(____Requirement.requirementtitle||' '||____Requirement.requirementno AS VARCHAR) as requirement_master
+,CAST(__Requirement.requirementtitle||' '||__Requirement.requirementno AS VARCHAR) as requirement_master
 ,Epic.linkedrequirement
 ,Epic.epicno
 ,Epic.epicname
@@ -97,7 +89,7 @@ LEFT OUTER JOIN users _____users ON Epic.epicowner=_____users.usersid
 ,Epic.epicpriority
 ,Epic.epicstatus
 ,Epic.epicowner
-,CAST(_____users.username||' '||_____users.userrole AS VARCHAR) as epicowner_master
+,CAST(___users.username||' '||___users.userrole AS VARCHAR) as epicowner_master
 ,CAST(COALESCE(to_char(Epic.epicstartdate,'dd/MM/yyyy'),'') AS Varchar) as epicstartdate
 ,CAST(COALESCE(to_char(Epic.epicduedate,'dd/MM/yyyy'),'') AS Varchar) as epicduedate
 
@@ -106,35 +98,29 @@ LEFT OUTER JOIN users _____users ON Epic.epicowner=_____users.usersid
                     FROM  Epic 
  LEFT OUTER JOIN tenant ON Epic.tenantid=tenant.tenantid
 LEFT OUTER JOIN Project _Project ON Epic.project=_Project.Projectid
-LEFT OUTER JOIN Phase __Phase ON Epic.phase=__Phase.Phaseid
-LEFT OUTER JOIN Milestone ___Milestone ON Epic.milestone=___Milestone.Milestoneid
-LEFT OUTER JOIN Requirement ____Requirement ON Epic.requirement=____Requirement.Requirementid
-LEFT OUTER JOIN users _____users ON Epic.epicowner=_____users.usersid
+LEFT OUTER JOIN Requirement __Requirement ON Epic.requirement=__Requirement.Requirementid
+LEFT OUTER JOIN users ___users ON Epic.epicowner=___users.usersid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Epic.tenantid as varchar), '') = Any(lvar_tenantid)) AND Epic.isdeleted=false
 
                      AND ( ((pvar_searchterm is null) or COALESCE(tenant.businessname::varchar,'') ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_Project.projectname AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__Phase.phasename||' '||__Phase.status AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___Milestone.milestonename||' '||___Milestone.milestonestatus AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(____Requirement.requirementtitle||' '||____Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__Requirement.requirementtitle||' '||__Requirement.requirementno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.linkedrequirement AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicdescription AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicpriority AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Epic.epicstatus AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_____users.username||' '||_____users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___users.username||' '||___users.userrole AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Epic.epicstartdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Epic.epicduedate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
 ) 
                     ORDER BY 
                     CASE WHEN local_sortorder_array[1] = 'asc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'phase' THEN __Phase.phasename||' '||__Phase.status::TEXT
-WHEN 'milestone' THEN ___Milestone.milestonename||' '||___Milestone.milestonestatus::TEXT
-WHEN 'requirement' THEN ____Requirement.requirementtitle||' '||____Requirement.requirementno::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
+WHEN 'requirement' THEN __Requirement.requirementtitle||' '||__Requirement.requirementno::TEXT
 WHEN 'linkedrequirement' THEN Epic.linkedrequirement::TEXT
 WHEN 'linkedrequirement' THEN Epic.linkedrequirement::TEXT
 WHEN 'epicno' THEN Epic.epicno::TEXT
@@ -144,7 +130,7 @@ WHEN 'epicdescription' THEN Epic.epicdescription::TEXT
 WHEN 'epicdescription' THEN Epic.epicdescription::TEXT
 WHEN 'epicpriority' THEN Epic.epicpriority::TEXT
 WHEN 'epicstatus' THEN Epic.epicstatus::TEXT
-WHEN 'epicowner' THEN _____users.username||' '||_____users.userrole::TEXT
+WHEN 'epicowner' THEN ___users.username||' '||___users.userrole::TEXT
 		
                     ELSE NULL
                     END
@@ -164,10 +150,8 @@ WHEN 'epicduedate' THEN Epic.epicduedate
                     END ASC,
                     CASE WHEN local_sortorder_array[1] = 'desc' THEN
                     CASE local_sortcolumn_array[1]
-                      WHEN 'project' THEN _Project.projectname::TEXT
-WHEN 'phase' THEN __Phase.phasename||' '||__Phase.status::TEXT
-WHEN 'milestone' THEN ___Milestone.milestonename||' '||___Milestone.milestonestatus::TEXT
-WHEN 'requirement' THEN ____Requirement.requirementtitle||' '||____Requirement.requirementno::TEXT
+                      WHEN 'project' THEN _Project.projectname||' '||_Project.projectno::TEXT
+WHEN 'requirement' THEN __Requirement.requirementtitle||' '||__Requirement.requirementno::TEXT
 WHEN 'linkedrequirement' THEN Epic.linkedrequirement::TEXT
 WHEN 'linkedrequirement' THEN Epic.linkedrequirement::TEXT
 WHEN 'epicno' THEN Epic.epicno::TEXT
@@ -177,7 +161,7 @@ WHEN 'epicdescription' THEN Epic.epicdescription::TEXT
 WHEN 'epicdescription' THEN Epic.epicdescription::TEXT
 WHEN 'epicpriority' THEN Epic.epicpriority::TEXT
 WHEN 'epicstatus' THEN Epic.epicstatus::TEXT
-WHEN 'epicowner' THEN _____users.username||' '||_____users.userrole::TEXT
+WHEN 'epicowner' THEN ___users.username||' '||___users.userrole::TEXT
 			
                     ELSE NULL
                     END

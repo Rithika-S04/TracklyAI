@@ -12,7 +12,9 @@ pvar_requirement  uuid
 ,
 pvar_storyno uuid
 ,
-pvar_description text
+pvar_storytitle Varchar(128)
+,
+pvar_storydescription text
 ,
 pvar_userstorystatement text
 ,
@@ -39,7 +41,7 @@ pvar_startdate date
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:48*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:02*/
 			  IF "Check_Authorization"(pvar_modifieduser, 'Story', 'edit') THEN
 
 
@@ -88,7 +90,8 @@ SELECT *,NOW(),pvar_modifieduser::uuid,'Modified' FROM Story
 ,epic=pvar_epic
 ,requirement=pvar_requirement
 ,storyno=pvar_storyno
-,description=pvar_description
+,storytitle=pvar_storytitle
+,storydescription=pvar_storydescription
 ,userstorystatement=pvar_userstorystatement
 ,storystatus=pvar_storystatus
 ,storytype=pvar_storytype

@@ -100,6 +100,8 @@
     <value>Add Project</value>
   </data><data name="addprojectcategory" xml:space="preserve">
     <value>Add Project Category</value>
+  </data><data name="addprojectteam" xml:space="preserve">
+    <value>Add Project Team</value>
   </data><data name="addprojecttype" xml:space="preserve">
     <value>Add Project Type</value>
   </data><data name="addquerytool" xml:space="preserve">
@@ -384,6 +386,8 @@
     <value>Detail Project</value>
   </data><data name="detailprojectcategory" xml:space="preserve">
     <value>Detail Project Category</value>
+  </data><data name="detailprojectteam" xml:space="preserve">
+    <value>Detail Project Team</value>
   </data><data name="detailprojecttype" xml:space="preserve">
     <value>Detail Project Type</value>
   </data><data name="detailquerytool" xml:space="preserve">
@@ -458,10 +462,6 @@
     <value>Epic Status</value>
   </data><data name="epic_linkedrequirement" xml:space="preserve">
     <value>Linked Requirement </value>
-  </data><data name="epic_milestone" xml:space="preserve">
-    <value>Milestone </value>
-  </data><data name="epic_phase" xml:space="preserve">
-    <value>Phase</value>
   </data><data name="epic_project" xml:space="preserve">
     <value>Project</value>
   </data><data name="epic_requirement" xml:space="preserve">
@@ -816,6 +816,20 @@
     <value>Project Planning</value>
   </data><data name="projectplanning" xml:space="preserve">
     <value>ProjectPlanning</value>
+  </data><data name="projectteam" xml:space="preserve">
+    <value>Project Team</value>
+  </data><data name="projectteam" xml:space="preserve">
+    <value>ProjectTeam</value>
+  </data><data name="projectteam_project" xml:space="preserve">
+    <value>Project</value>
+  </data><data name="projectteam_teammembername" xml:space="preserve">
+    <value>Team Member Name</value>
+  </data><data name="projectteam_teammemberstatus" xml:space="preserve">
+    <value>Team Member Status</value>
+  </data><data name="projectteamdetails" xml:space="preserve">
+    <value>Project Team Details</value>
+  </data><data name="projectteamlist" xml:space="preserve">
+    <value>Project Team List</value>
   </data><data name="projecttype" xml:space="preserve">
     <value>Project Type</value>
   </data><data name="projecttype" xml:space="preserve">
@@ -960,6 +974,8 @@
     <value>Remove Project</value>
   </data><data name="removeprojectcategory" xml:space="preserve">
     <value>Remove Project Category</value>
+  </data><data name="removeprojectteam" xml:space="preserve">
+    <value>Remove Project Team</value>
   </data><data name="removeprojecttype" xml:space="preserve">
     <value>Remove Project Type</value>
   </data><data name="removequerytool" xml:space="preserve">
@@ -1154,8 +1170,6 @@
     <value>Status</value>
   </data><data name="story" xml:space="preserve">
     <value>Story</value>
-  </data><data name="story_description" xml:space="preserve">
-    <value>Description</value>
   </data><data name="story_duedate" xml:space="preserve">
     <value>Due Date</value>
   </data><data name="story_epic" xml:space="preserve">
@@ -1170,12 +1184,16 @@
     <value>Requirement</value>
   </data><data name="story_startdate" xml:space="preserve">
     <value>Start Date</value>
+  </data><data name="story_storydescription" xml:space="preserve">
+    <value>Story Description</value>
   </data><data name="story_storyno" xml:space="preserve">
     <value>Story No</value>
   </data><data name="story_storypoints" xml:space="preserve">
     <value>Story Points</value>
   </data><data name="story_storystatus" xml:space="preserve">
     <value>Story Status</value>
+  </data><data name="story_storytitle" xml:space="preserve">
+    <value>Story Title</value>
   </data><data name="story_storytype" xml:space="preserve">
     <value>Story Type</value>
   </data><data name="story_userstorystatement" xml:space="preserve">
@@ -1478,6 +1496,8 @@
     <value>Update Project</value>
   </data><data name="updateprojectcategory" xml:space="preserve">
     <value>Update Project Category</value>
+  </data><data name="updateprojectteam" xml:space="preserve">
+    <value>Update Project Team</value>
   </data><data name="updateprojecttype" xml:space="preserve">
     <value>Update Project Type</value>
   </data><data name="updatequerytool" xml:space="preserve">

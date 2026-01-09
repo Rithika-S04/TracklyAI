@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:02
 			public class EpicModel
 			{
 
@@ -14,10 +14,6 @@ public System.Guid ?tenantid { get; set; }
 public String viewertenantids { get; set; }
 
 public Guid? project	{ get; set; }
-
-public Guid? phase	{ get; set; }
-
-public Guid? milestone	{ get; set; }
 
 public Guid? requirement	{ get; set; }
 
@@ -75,8 +71,6 @@ public bool isdeleted	{ get; set; }
                                         {
 
 
-
-
 RuleFor(m => m.epicno)
 .MaximumLength(256).WithMessage("The allowed length of Epic No is 256 characters or fewer")
 ;
@@ -106,8 +100,6 @@ RuleFor(m => m.epicduedate)
 When(model => model.craftmyapp_actionmethodname == "Update_Epic", () =>
                                     {
                                         {
-
-
 
 
 RuleFor(m => m.epicno)

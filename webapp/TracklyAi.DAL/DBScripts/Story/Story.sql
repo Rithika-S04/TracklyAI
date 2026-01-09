@@ -7,7 +7,8 @@ Storyid uuid  PRIMARY KEY
 ,epic uuid REFERENCES Epic(Epicid) NOT NULL
 ,requirement uuid REFERENCES Requirement(Requirementid) NULL
 ,storyno uuid NULL
-,description text NULL
+,storytitle Varchar(128) NULL
+,storydescription text NULL
 ,userstorystatement text NOT NULL
 ,storystatus Varchar(1080) NULL
 ,storytype Varchar(1080) NULL

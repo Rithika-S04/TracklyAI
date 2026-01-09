@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:48
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:02
 			public class StoryModel
 			{
 
@@ -22,7 +22,10 @@ public Guid? requirement	{ get; set; }
 public Guid? storyno	{ get; set; }
 
 [xssFilter]
-public string? description{ get; set; }
+public string? storytitle{ get; set; }
+
+[xssFilter]
+public string? storydescription{ get; set; }
 
 [xssFilter]
 public string userstorystatement{ get; set; }
@@ -79,6 +82,7 @@ RuleFor(m => m.epic)
 
 
 
+
 RuleFor(m => m.userstorystatement)
 .NotEmpty().WithMessage("User Story Statement is required")
 .MaximumLength(1024).WithMessage("The allowed length of User Story Statement is 1024 characters or fewer")
@@ -116,6 +120,7 @@ When(model => model.craftmyapp_actionmethodname == "Update_Story", () =>
 RuleFor(m => m.epic)
 .NotEmpty().WithMessage("Epic is required")
 ;
+
 
 
 

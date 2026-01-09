@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:49
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:03
 			    public class StoryDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -32,7 +32,7 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Story\"(@pvar_storyid,@pvar_tenantid,@pvar_project,@pvar_epic,@pvar_requirement,@pvar_storyno,@pvar_description,@pvar_userstorystatement,@pvar_storystatus,@pvar_storytype,@pvar_priority,@pvar_storypoints,@pvar_estimatedhours,@pvar_duedate,@pvar_startdate,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Story\"(@pvar_storyid,@pvar_tenantid,@pvar_project,@pvar_epic,@pvar_requirement,@pvar_storyno,@pvar_storytitle,@pvar_storydescription,@pvar_userstorystatement,@pvar_storystatus,@pvar_storytype,@pvar_priority,@pvar_storypoints,@pvar_estimatedhours,@pvar_duedate,@pvar_startdate,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
@@ -47,7 +47,9 @@ dbCommand.Parameters.AddWithValue("pvar_requirement",NpgsqlDbType.Uuid,(object)m
 
 dbCommand.Parameters.AddWithValue("pvar_storyno",NpgsqlDbType.Uuid,(object)model.storyno??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_description",NpgsqlDbType.Varchar,(object)model.description??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_storytitle",NpgsqlDbType.Varchar,(object)model.storytitle??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_storydescription",NpgsqlDbType.Varchar,(object)model.storydescription??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_userstorystatement",NpgsqlDbType.Varchar,(object)model.userstorystatement??DBNull.Value);
 
@@ -141,7 +143,7 @@ public virtual StoryModel getById_Story(string Storyid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Story\"(@pvar_storyid,@pvar_tenantid,@pvar_project,@pvar_epic,@pvar_requirement,@pvar_storyno,@pvar_description,@pvar_userstorystatement,@pvar_storystatus,@pvar_storytype,@pvar_priority,@pvar_storypoints,@pvar_estimatedhours,@pvar_duedate,@pvar_startdate,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Story\"(@pvar_storyid,@pvar_tenantid,@pvar_project,@pvar_epic,@pvar_requirement,@pvar_storyno,@pvar_storytitle,@pvar_storydescription,@pvar_userstorystatement,@pvar_storystatus,@pvar_storytype,@pvar_priority,@pvar_storypoints,@pvar_estimatedhours,@pvar_duedate,@pvar_startdate,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
 															dbCommand.Parameters.AddWithValue("pvar_storyid",NpgsqlDbType.Uuid,(object)model.Storyid??DBNull.Value);
@@ -155,7 +157,9 @@ dbCommand.Parameters.AddWithValue("pvar_requirement",NpgsqlDbType.Uuid,(object)m
 
 dbCommand.Parameters.AddWithValue("pvar_storyno",NpgsqlDbType.Uuid,(object)model.storyno??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_description",NpgsqlDbType.Varchar,(object)model.description??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_storytitle",NpgsqlDbType.Varchar,(object)model.storytitle??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_storydescription",NpgsqlDbType.Varchar,(object)model.storydescription??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_userstorystatement",NpgsqlDbType.Varchar,(object)model.userstorystatement??DBNull.Value);
 

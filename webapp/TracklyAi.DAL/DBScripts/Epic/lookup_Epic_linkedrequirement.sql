@@ -3,7 +3,7 @@
 								(
                                 pvar_tenantid Varchar=null
 ,pvar_project Varchar(50)=null
-,pvar_parent Varchar(50)=null
+,pvar_linkedrequirement Varchar(50)=null
 
                                 ,pvar_searchterm character varying='',
 		pvar_pagesize integer=50,
@@ -16,7 +16,7 @@
 						 		AS $BODY$
                                 declare lvar_tenantid varchar[];declare lstr_usersid varchar;
 								BEGIN
-								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:32*/
+								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:01*/
 							    
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -50,7 +50,7 @@
 								FROM Requirement
 								 WHERE COALESCE(cast(Requirement.tenantid as varchar),'') = Any(lvar_tenantid) AND Requirement.isdeleted=false
 AND (pvar_project IS NOT NULL AND CAST( Requirement.project AS Varchar) = pvar_project)
-AND (pvar_parent IS NOT NULL AND CAST( Requirement.parent AS Varchar) = pvar_parent)
+AND (pvar_linkedrequirement IS NOT NULL AND CAST( Requirement.linkedrequirement AS Varchar) = pvar_linkedrequirement)
  AND  ((pvar_searchterm is null)  or Requirement.requirementtitle::varchar ilike pvar_searchterm or Requirement.requirementno::varchar ilike pvar_searchterm or  CAST(Requirement.Requirementid AS Varchar) ilike pvar_searchterm)
  ORDER BY Requirement.requirementno ASC
                                  limit pvar_pagesize

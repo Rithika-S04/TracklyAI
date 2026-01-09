@@ -1,5 +1,5 @@
 
-					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:54 -->
+					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:08 -->
 					@using Microsoft.AspNetCore.Http
 					@inject IHttpContextAccessor HttpContextAccessor
 					@using Microsoft.Extensions.Configuration
@@ -76,7 +76,8 @@
 <th>@Resource.story_epic</th>
 <th>@Resource.story_requirement</th>
 <th>@Resource.story_storyno</th>
-<th>@Resource.story_description</th>
+<th>@Resource.story_storytitle</th>
+<th>@Resource.story_storydescription</th>
 <th>@Resource.story_userstorystatement</th>
 <th>@Resource.story_storystatus</th>
 <th>@Resource.story_storytype</th>
@@ -243,40 +244,44 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_description
+																<label> @Resource.story_storytitle
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_userstorystatement
+																<label> @Resource.story_storydescription
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_storystatus
+																<label> @Resource.story_userstorystatement
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_storytype
+																<label> @Resource.story_storystatus
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_priority
+																<label> @Resource.story_storytype
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_storypoints
+																<label> @Resource.story_priority
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_estimatedhours
+																<label> @Resource.story_storypoints
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_duedate
+																<label> @Resource.story_estimatedhours
  <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_startdate
+																<label> @Resource.story_duedate
  <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.story_startdate
+ <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
 															  </li>
    
 									</ul>
@@ -342,40 +347,44 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_description
+																<label> @Resource.story_storytitle
  <input type="checkbox" class="colvis_switch" data-column="4" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_userstorystatement
+																<label> @Resource.story_storydescription
  <input type="checkbox" class="colvis_switch" data-column="5" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_storystatus
+																<label> @Resource.story_userstorystatement
  <input type="checkbox" class="colvis_switch" data-column="6" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_storytype
+																<label> @Resource.story_storystatus
  <input type="checkbox" class="colvis_switch" data-column="7" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_priority
+																<label> @Resource.story_storytype
  <input type="checkbox" class="colvis_switch" data-column="8" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_storypoints
+																<label> @Resource.story_priority
  <input type="checkbox" class="colvis_switch" data-column="9" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_estimatedhours
+																<label> @Resource.story_storypoints
  <input type="checkbox" class="colvis_switch" data-column="10" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_duedate
+																<label> @Resource.story_estimatedhours
  <input type="checkbox" class="colvis_switch" data-column="11" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.story_startdate
+																<label> @Resource.story_duedate
  <input type="checkbox" class="colvis_switch" data-column="12" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.story_startdate
+ <input type="checkbox" class="colvis_switch" data-column="13" checked /></label>
 															  </li>
    
 									</ul>
@@ -464,7 +473,8 @@ return row['requirement_master']
 }
 }},
 {data: 'storyno'},
-{data: 'description'},
+{data: 'storytitle'},
+{data: 'storydescription'},
 {data: 'userstorystatement'},
 {data: 'storystatus'},
 {data: 'storytype'},

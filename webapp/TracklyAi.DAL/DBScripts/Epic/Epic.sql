@@ -4,8 +4,6 @@ Epicid uuid  PRIMARY KEY
 ,tenantid uuid NULL
 ,viewertenantids Jsonb  NULL
 ,project uuid REFERENCES Project(Projectid) NULL
-,phase uuid REFERENCES Phase(Phaseid) NULL
-,milestone uuid REFERENCES Milestone(Milestoneid) NULL
 ,requirement uuid REFERENCES Requirement(Requirementid) NULL
 ,linkedrequirement Varchar(1080) DEFAULT '' NULL
 ,epicno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL

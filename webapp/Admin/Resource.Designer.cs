@@ -183,6 +183,12 @@ public static string addprojectcategory {
                                 }
                             }
                             
+public static string addprojectteam {
+                                get {
+                                    return ResourceManager.GetString("addprojectteam", resourceCulture);
+                                }
+                            }
+                            
 public static string addprojecttype {
                                 get {
                                     return ResourceManager.GetString("addprojecttype", resourceCulture);
@@ -1023,6 +1029,12 @@ public static string detailprojectcategory {
                                 }
                             }
                             
+public static string detailprojectteam {
+                                get {
+                                    return ResourceManager.GetString("detailprojectteam", resourceCulture);
+                                }
+                            }
+                            
 public static string detailprojecttype {
                                 get {
                                     return ResourceManager.GetString("detailprojecttype", resourceCulture);
@@ -1236,18 +1248,6 @@ public static string epic_epicstatus {
 public static string epic_linkedrequirement {
                                 get {
                                     return ResourceManager.GetString("epic_linkedrequirement", resourceCulture);
-                                }
-                            }
-                            
-public static string epic_milestone {
-                                get {
-                                    return ResourceManager.GetString("epic_milestone", resourceCulture);
-                                }
-                            }
-                            
-public static string epic_phase {
-                                get {
-                                    return ResourceManager.GetString("epic_phase", resourceCulture);
                                 }
                             }
                             
@@ -2277,6 +2277,42 @@ public static string projectplanning {
                                 }
                             }
                             
+public static string projectteam {
+                                get {
+                                    return ResourceManager.GetString("projectteam", resourceCulture);
+                                }
+                            }
+                            
+public static string projectteam_project {
+                                get {
+                                    return ResourceManager.GetString("projectteam_project", resourceCulture);
+                                }
+                            }
+                            
+public static string projectteam_teammembername {
+                                get {
+                                    return ResourceManager.GetString("projectteam_teammembername", resourceCulture);
+                                }
+                            }
+                            
+public static string projectteam_teammemberstatus {
+                                get {
+                                    return ResourceManager.GetString("projectteam_teammemberstatus", resourceCulture);
+                                }
+                            }
+                            
+public static string projectteamdetails {
+                                get {
+                                    return ResourceManager.GetString("projectteamdetails", resourceCulture);
+                                }
+                            }
+                            
+public static string projectteamlist {
+                                get {
+                                    return ResourceManager.GetString("projectteamlist", resourceCulture);
+                                }
+                            }
+                            
 public static string projecttype {
                                 get {
                                     return ResourceManager.GetString("projecttype", resourceCulture);
@@ -2694,6 +2730,12 @@ public static string removeproject {
 public static string removeprojectcategory {
                                 get {
                                     return ResourceManager.GetString("removeprojectcategory", resourceCulture);
+                                }
+                            }
+                            
+public static string removeprojectteam {
+                                get {
+                                    return ResourceManager.GetString("removeprojectteam", resourceCulture);
                                 }
                             }
                             
@@ -3273,12 +3315,6 @@ public static string story {
                                 }
                             }
                             
-public static string story_description {
-                                get {
-                                    return ResourceManager.GetString("story_description", resourceCulture);
-                                }
-                            }
-                            
 public static string story_duedate {
                                 get {
                                     return ResourceManager.GetString("story_duedate", resourceCulture);
@@ -3321,6 +3357,12 @@ public static string story_startdate {
                                 }
                             }
                             
+public static string story_storydescription {
+                                get {
+                                    return ResourceManager.GetString("story_storydescription", resourceCulture);
+                                }
+                            }
+                            
 public static string story_storyno {
                                 get {
                                     return ResourceManager.GetString("story_storyno", resourceCulture);
@@ -3336,6 +3378,12 @@ public static string story_storypoints {
 public static string story_storystatus {
                                 get {
                                     return ResourceManager.GetString("story_storystatus", resourceCulture);
+                                }
+                            }
+                            
+public static string story_storytitle {
+                                get {
+                                    return ResourceManager.GetString("story_storytitle", resourceCulture);
                                 }
                             }
                             
@@ -4224,6 +4272,12 @@ public static string updateproject {
 public static string updateprojectcategory {
                                 get {
                                     return ResourceManager.GetString("updateprojectcategory", resourceCulture);
+                                }
+                            }
+                            
+public static string updateprojectteam {
+                                get {
+                                    return ResourceManager.GetString("updateprojectteam", resourceCulture);
                                 }
                             }
                             

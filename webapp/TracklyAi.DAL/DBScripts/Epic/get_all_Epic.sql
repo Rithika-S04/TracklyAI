@@ -10,8 +10,6 @@
               )
 			 RETURNS TABLE(
                 project uuid
-,phase uuid
-,milestone uuid
 ,requirement uuid
 ,linkedrequirement Varchar
 ,epicno Varchar
@@ -35,7 +33,7 @@
                 declare lvar_tenantid varchar[];
                 declare lstr_usersid varchar;
                BEGIN
-              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:33*/
+              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:02*/
                
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -67,8 +65,6 @@
 			  SELECT 
 
 				 Epic.project
-,Epic.phase
-,Epic.milestone
 ,Epic.requirement
 ,Epic.linkedrequirement
 ,Epic.epicno

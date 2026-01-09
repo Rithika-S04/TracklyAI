@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:34
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:03
 				public class EpicController : BaseController
 				{
 				    public EpicController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -388,64 +388,6 @@ namespace TracklyAiWebApi.Controllers
 									catch (Exception ex)
 									{
 										 _logger.LogError(ex,"An exception occurred in - lookup_Epic_project, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtEpic;
-							}
-[HttpGet()]
-							[ActionName("lookup_Epic_phase")]
-							public virtual System.Data.DataTable lookup_Epic_phase(String tenantid,String project,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
-							{
-									DataTable dtEpic = new DataTable();
-									try
-									{   
-                                        tenantid=pvar_tenantid;
-                                        int? pageSize = null;
-            if (!string.IsNullOrEmpty(pagesize))
-            {
-                pageSize = int.Parse(pagesize);
-            }
-
-            int? pageNumber = null;
-            if (!string.IsNullOrEmpty(pagenumber))
-            {
-                pageNumber = int.Parse(pagenumber);
-                pageNumber--;//0 based index for page numbers
-            }
-										dtEpic = objEpicDAL.lookup_Epic_phase(tenantid,project,searchterm,pageSize, pageNumber);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_Epic_phase, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-             
-									}
-									return dtEpic;
-							}
-[HttpGet()]
-							[ActionName("lookup_Epic_milestone")]
-							public virtual System.Data.DataTable lookup_Epic_milestone(String tenantid,String project,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
-							{
-									DataTable dtEpic = new DataTable();
-									try
-									{   
-                                        tenantid=pvar_tenantid;
-                                        int? pageSize = null;
-            if (!string.IsNullOrEmpty(pagesize))
-            {
-                pageSize = int.Parse(pagesize);
-            }
-
-            int? pageNumber = null;
-            if (!string.IsNullOrEmpty(pagenumber))
-            {
-                pageNumber = int.Parse(pagenumber);
-                pageNumber--;//0 based index for page numbers
-            }
-										dtEpic = objEpicDAL.lookup_Epic_milestone(tenantid,project,searchterm,pageSize, pageNumber);
-									}
-									catch (Exception ex)
-									{
-										 _logger.LogError(ex,"An exception occurred in - lookup_Epic_milestone, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
              
 									}
 									return dtEpic;

@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:29:39 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:07 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -81,28 +81,6 @@
 									</div>
 									@Html.ValidationMessageFor(model => model.project)
 									<div id="project-error" class="help-block" style="display: none" role="alert"></div>
-								</div>
-							</div>
-<div class="col-sm-3 col-xs-12 p-2 phase_craftmyapp_container">
-								<div>
-									<div class="form-group form-group--float-above my-3" > 
-										<label for="phase">@Resource.epic_phase</label>
-										<select name="phase" id="phase" class="form-control  "></select>
-
-									</div>
-									@Html.ValidationMessageFor(model => model.phase)
-									<div id="phase-error" class="help-block" style="display: none" role="alert"></div>
-								</div>
-							</div>
-<div class="col-sm-3 col-xs-12 p-2 milestone_craftmyapp_container">
-								<div>
-									<div class="form-group form-group--float-above my-3" > 
-										<label for="milestone">@Resource.epic_milestone</label>
-										<select name="milestone" id="milestone" class="form-control  "></select>
-
-									</div>
-									@Html.ValidationMessageFor(model => model.milestone)
-									<div id="milestone-error" class="help-block" style="display: none" role="alert"></div>
 								</div>
 							</div>
 <div class="col-sm-3 col-xs-12 p-2 requirement_craftmyapp_container">
@@ -1030,7 +1008,7 @@ function formatFileSize(bytes) {
 								}
 								for (i = 0; i < data.length; i++) {
 									data[i].id =  data[i].Projectid;
-									data[i].name = data[i].projectname;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
 								}
 								return {
 									results: data,
@@ -1062,7 +1040,7 @@ function formatFileSize(bytes) {
 								success: function (data) {
 									 for (i = 0; i < data.length; i++) {
 										if (data[i].Projectid == strproject) {
-											var option = new Option(data[i].projectname,data[i].Projectid, true, true);
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
 											ddltarget_project.append(option).trigger('update');
 
 											ddltarget_project.trigger({
@@ -1087,8 +1065,8 @@ function formatFileSize(bytes) {
 					if (item.text != "") {
 						var textValue = item.text;
 					}
-					else if (item.projectname) {
-						var textValue = item.projectname
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
 					} 
 					
 					return textValue;
@@ -1098,7 +1076,7 @@ function formatFileSize(bytes) {
 						return item.text;
 					}
 
-					var textValue = item.projectname;
+					var textValue = item.projectname+ ' ' + item.projectno;
 					return textValue;
 
 				 }
@@ -1113,298 +1091,6 @@ function formatFileSize(bytes) {
 								}, 3000)
 							
 							
-
-
-						})
-						
-						</script>
-
-					<script>
-					var strphase;
-					</script>
-						@if (Model != null)
-						{
-							if(Model.phase != null && Model.phase.ToString() != "")
-							{
-							<script>
-								 strphase="@Model.phase"
-							</script>
-							}
-						}
-					<script>
-					
-
-					function lookup_Epic_phase(tenantid,project) {
-
-					var ddltarget_phase = $('#phase');
-					ddltarget_phase.empty();;
-					ddltarget_phase.select2({
-						ajax: {
-							url: '@Url.Action("lookup_Epic_phase")',
-							dataType: 'json',
-							data: function (params) {
-
-								return {
-									"tenantid":tenantid,
-"project":project,
-
-									'searchterm': params.term || ''
-									,'pagesize': typeaheadpagesize
-									,'pagenumber': params.page || 1
-
-								};
-							},
-							delay: 500,
-							processResults: function (data, params) {
-								
-								if (data.length > 0) {
-									data = data.filter(item => item.phasename !== null);
-									data.sort((a, b) =>
-										String(a.phasename).toLowerCase().localeCompare(String(b.phasename).toLowerCase()) 
-									);
-								}
-								for (i = 0; i < data.length; i++) {
-									data[i].id =  data[i].Phaseid;
-									data[i].name = data[i].phasename+ ' ' + data[i].status;
-								}
-								return {
-									results: data,
-									pagination: {
-										more: data != null && data.length == typeaheadpagesize
-									}
-								};
-							}
-						},
-						placeholder: 'Choose',
-						minimumResultsForSearch: typeaheadpagesize,
-						templateResult: formatSelectOption_lookup_Epic_phase,
-						 templateSelection: formatSelectSelected_lookup_Epic_phase
-
-					});
-
-							  var sendFilterData = {
-									"tenantid":tenantid,
-"project":project,
-
-									'searchterm': strphase || ''
-									,'pagesize': typeaheadpagesize
-									,'pagenumber': 1
-
-								};
-								$.ajax({
-								url: '@Url.Action("lookup_Epic_phase")',
-								dataType: 'json',
-								data: sendFilterData,
-								success: function (data) {
-									 for (i = 0; i < data.length; i++) {
-										if (data[i].Phaseid == strphase) {
-											var option = new Option(data[i].phasename+ ' ' + data[i].status,data[i].Phaseid, true, true);
-											ddltarget_phase.append(option).trigger('update');
-
-											ddltarget_phase.trigger({
-												type: 'select2:select',
-												params: {
-													data: data
-												}
-											});
-										}
-									}
-								}
-							});
-
-
-				}
-
-				function formatSelectSelected_lookup_Epic_phase(item) {
-					 
-					if (!item) {
-						return 'Choose';
-					}
-					if (item.text != "") {
-						var textValue = item.text;
-					}
-					else if (item.phasename+ ' ' + item.status) {
-						var textValue = item.phasename+ ' ' + item.status
-					} 
-					
-					return textValue;
-				}
-				function formatSelectOption_lookup_Epic_phase(item) {
-					if (item.loading) {
-						return item.text;
-					}
-
-					var textValue = item.phasename+ ' ' + item.status;
-					return textValue;
-
-				 }
-
-
- 
-</script>
-<script>
-						$(document).ready(function(){
-						setTimeout(function () {
-									lookup_Epic_phase(str_tenantid,strproject)
-								}, 3000)
-							
-							$("#project").change(function(){
-									 
-										 
-									  
-									 
-										lookup_Epic_phase($("#tenantid").val(),$("#project").val()) 
-									   
-								   
-
-
-									})
-
-
-						})
-						
-						</script>
-
-					<script>
-					var strmilestone;
-					</script>
-						@if (Model != null)
-						{
-							if(Model.milestone != null && Model.milestone.ToString() != "")
-							{
-							<script>
-								 strmilestone="@Model.milestone"
-							</script>
-							}
-						}
-					<script>
-					
-
-					function lookup_Epic_milestone(tenantid,project) {
-
-					var ddltarget_milestone = $('#milestone');
-					ddltarget_milestone.empty();;
-					ddltarget_milestone.select2({
-						ajax: {
-							url: '@Url.Action("lookup_Epic_milestone")',
-							dataType: 'json',
-							data: function (params) {
-
-								return {
-									"tenantid":tenantid,
-"project":project,
-
-									'searchterm': params.term || ''
-									,'pagesize': typeaheadpagesize
-									,'pagenumber': params.page || 1
-
-								};
-							},
-							delay: 500,
-							processResults: function (data, params) {
-								
-								if (data.length > 0) {
-									data = data.filter(item => item.milestonename !== null);
-									data.sort((a, b) =>
-										String(a.milestonename).toLowerCase().localeCompare(String(b.milestonename).toLowerCase()) 
-									);
-								}
-								for (i = 0; i < data.length; i++) {
-									data[i].id =  data[i].Milestoneid;
-									data[i].name = data[i].milestonename+ ' ' + data[i].milestonestatus;
-								}
-								return {
-									results: data,
-									pagination: {
-										more: data != null && data.length == typeaheadpagesize
-									}
-								};
-							}
-						},
-						placeholder: 'Choose',
-						minimumResultsForSearch: typeaheadpagesize,
-						templateResult: formatSelectOption_lookup_Epic_milestone,
-						 templateSelection: formatSelectSelected_lookup_Epic_milestone
-
-					});
-
-							  var sendFilterData = {
-									"tenantid":tenantid,
-"project":project,
-
-									'searchterm': strmilestone || ''
-									,'pagesize': typeaheadpagesize
-									,'pagenumber': 1
-
-								};
-								$.ajax({
-								url: '@Url.Action("lookup_Epic_milestone")',
-								dataType: 'json',
-								data: sendFilterData,
-								success: function (data) {
-									 for (i = 0; i < data.length; i++) {
-										if (data[i].Milestoneid == strmilestone) {
-											var option = new Option(data[i].milestonename+ ' ' + data[i].milestonestatus,data[i].Milestoneid, true, true);
-											ddltarget_milestone.append(option).trigger('update');
-
-											ddltarget_milestone.trigger({
-												type: 'select2:select',
-												params: {
-													data: data
-												}
-											});
-										}
-									}
-								}
-							});
-
-
-				}
-
-				function formatSelectSelected_lookup_Epic_milestone(item) {
-					 
-					if (!item) {
-						return 'Choose';
-					}
-					if (item.text != "") {
-						var textValue = item.text;
-					}
-					else if (item.milestonename+ ' ' + item.milestonestatus) {
-						var textValue = item.milestonename+ ' ' + item.milestonestatus
-					} 
-					
-					return textValue;
-				}
-				function formatSelectOption_lookup_Epic_milestone(item) {
-					if (item.loading) {
-						return item.text;
-					}
-
-					var textValue = item.milestonename+ ' ' + item.milestonestatus;
-					return textValue;
-
-				 }
-
-
- 
-</script>
-<script>
-						$(document).ready(function(){
-						setTimeout(function () {
-									lookup_Epic_milestone(str_tenantid,strproject)
-								}, 3000)
-							
-							$("#project").change(function(){
-									 
-										 
-									  
-									 
-										lookup_Epic_milestone($("#tenantid").val(),$("#project").val()) 
-									   
-								   
-
-
-									})
 
 
 						})
@@ -1820,8 +1506,6 @@ allowEnterKey: false
 						 
 						$("#tenantid").change(function(){
 								 lookup_Epic_project($("#tenantid").val())
-lookup_Epic_phase($("#tenantid").val(),$("#project").val())
-lookup_Epic_milestone($("#tenantid").val(),$("#project").val())
 lookup_Epic_requirement($("#tenantid").val(),$("#project").val())
 lookup_Epic_linkedrequirement($("#tenantid").val(),$("#project").val(),$("#requirement").val())
 lookup_Epic_epicowner($("#tenantid").val())

@@ -12,7 +12,9 @@ pvar_requirement  uuid
 ,
 pvar_storyno uuid
 ,
-pvar_description text
+pvar_storytitle Varchar(128)
+,
+pvar_storydescription text
 ,
 pvar_userstorystatement text
 ,
@@ -39,7 +41,7 @@ pvar_startdate date
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:24:48*/
+				/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:45:02*/
 		
 
 			  
@@ -90,7 +92,8 @@ IF(pvar_storytype is not null AND pvar_storytype!='0' AND LENGTH(pvar_storytype)
 ,epic
 ,requirement
 ,storyno
-,description
+,storytitle
+,storydescription
 ,userstorystatement
 ,storystatus
 ,storytype
@@ -110,7 +113,8 @@ IF(pvar_storytype is not null AND pvar_storytype!='0' AND LENGTH(pvar_storytype)
 ,pvar_epic
 ,pvar_requirement
 ,pvar_storyno
-,pvar_description
+,pvar_storytitle
+,pvar_storydescription
 ,pvar_userstorystatement
 ,pvar_storystatus
 ,pvar_storytype

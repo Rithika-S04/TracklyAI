@@ -267,6 +267,12 @@ public static string addtasktype {
                                 }
                             }
                             
+public static string addtestimage {
+                                get {
+                                    return ResourceManager.GetString("addtestimage", resourceCulture);
+                                }
+                            }
+                            
 public static string adduom {
                                 get {
                                     return ResourceManager.GetString("adduom", resourceCulture);
@@ -1104,6 +1110,12 @@ public static string detailtaskcategory {
 public static string detailtasktype {
                                 get {
                                     return ResourceManager.GetString("detailtasktype", resourceCulture);
+                                }
+                            }
+                            
+public static string detailtestimage {
+                                get {
+                                    return ResourceManager.GetString("detailtestimage", resourceCulture);
                                 }
                             }
                             
@@ -2811,6 +2823,12 @@ public static string removetasktype {
                                 }
                             }
                             
+public static string removetestimage {
+                                get {
+                                    return ResourceManager.GetString("removetestimage", resourceCulture);
+                                }
+                            }
+                            
 public static string removeuom {
                                 get {
                                     return ResourceManager.GetString("removeuom", resourceCulture);
@@ -4065,6 +4083,54 @@ public static string testexecution {
                                 }
                             }
                             
+public static string testimage {
+                                get {
+                                    return ResourceManager.GetString("testimage", resourceCulture);
+                                }
+                            }
+                            
+public static string testimage_testany {
+                                get {
+                                    return ResourceManager.GetString("testimage_testany", resourceCulture);
+                                }
+                            }
+                            
+public static string testimage_testaudio {
+                                get {
+                                    return ResourceManager.GetString("testimage_testaudio", resourceCulture);
+                                }
+                            }
+                            
+public static string testimage_testcamere {
+                                get {
+                                    return ResourceManager.GetString("testimage_testcamere", resourceCulture);
+                                }
+                            }
+                            
+public static string testimage_testdocumet {
+                                get {
+                                    return ResourceManager.GetString("testimage_testdocumet", resourceCulture);
+                                }
+                            }
+                            
+public static string testimage_testimage {
+                                get {
+                                    return ResourceManager.GetString("testimage_testimage", resourceCulture);
+                                }
+                            }
+                            
+public static string testimage_testvideo {
+                                get {
+                                    return ResourceManager.GetString("testimage_testvideo", resourceCulture);
+                                }
+                            }
+                            
+public static string testimagelist {
+                                get {
+                                    return ResourceManager.GetString("testimagelist", resourceCulture);
+                                }
+                            }
+                            
 public static string testing {
                                 get {
                                     return ResourceManager.GetString("testing", resourceCulture);
@@ -4356,6 +4422,12 @@ public static string updatetaskcategory {
 public static string updatetasktype {
                                 get {
                                     return ResourceManager.GetString("updatetasktype", resourceCulture);
+                                }
+                            }
+                            
+public static string updatetestimage {
+                                get {
+                                    return ResourceManager.GetString("updatetestimage", resourceCulture);
                                 }
                             }
                             

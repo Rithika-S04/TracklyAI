@@ -1273,13 +1273,7 @@
 		   	font-size: 20px;
 		   }
 
-		   .left-panel-closed .form-container-left .gui-controls>li>a>.title {
-		   	display: none;
-		   }
 
-		   .left-panel-closed .form-container-left .gui-controls>li>ul>li>a>.title {
-		   	display: none;
-		   }
 
 		   .left-panel-closed .form-container-left {
 		   	width: 75px;
@@ -4147,183 +4141,9 @@
 		   /*filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#251f70', endColorstr='#05a087',GradientType=0 );*/
 		   /* IE6-9 */
 		   /*}*/
-		   .nano.has-scrollbar .gui-controls {
-		   	background: transparent;
-		   }
 
-		   .nano.has-scrollbar .gui-controls li {
-		   	background-color: var(--background-color) !important
-		   }
 
-		   /*.nano {
-    background: #251f70;*/
-		   /* Old browsers */
-		   /*background: -moz-linear-gradient(top, #251f70 0%, #05a087 100%);*/
-		   /* FF3.6-15 */
-		   /*background: -webkit-linear-gradient(top, #251f70 0%,#05a087 100%);*/
-		   /* Chrome10-25,Safari5.1-6 */
-		   /*background: linear-gradient(to bottom, #251f70 0%,#05a087 100%);*/
-		   /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-		   /*filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#251f70', endColorstr='#05a087',GradientType=0 );*/
-		   /* IE6-9 */
-		   /*}*/
-		   #menubar {
-		   	background: var(--sidebar) !important;
-		   	box-shadow: 0px 5px 18px 0px #0000000D;
-		   	width: 260px !important;
-		   	/* Force width */
-		   	transition: width 0.3s ease-in-out;
-		   }
 
-		   /* Ensure content is pushed */
-		   div#base {
-		   	padding-left: 260px !important;
-		   	transition: padding-left 0.3s ease-in-out;
-		   }
-
-		   /* Fix for header if it needs to offset */
-		   .header-fixed #header {
-		   	/* padding-left: 260px; */
-		   	/* Optional: if header should start after sidebar */
-		   }
-
-		   .menubar-fixed-panel {
-		   	width: 260px !important;
-		   	background: #1570EF !important;
-		   	/* Match sidebar bg */
-		   }
-
-		   .header-nav-profile .dropdown.open .profile-info {
-		   	color: var(--sidebarsubmenucolor) !important;
-		   }
-
-		   .nano .gui-controls {
-		   	background: transparent;
-		   }
-
-		   .nano .gui-controls li {
-		   	background: transparent !important;
-		   }
-
-		   #dropdown_container .menu-dropdown ul li a,
-		   .gui-controls>li.open>.menu-dropdown ul li a {
-		   	background: var(--background-color) !important;
-		   	color: var(--sidebarsubmenucolor) !important;
-		   }
-
-		   .gui-controls>li ul>li>a:active,
-		   .gui-controls>li ul>li>a.active {
-		   	background-color: transparent !important;
-		   	color: #ffffff !important;
-		   }
-
-		   .gui-controls>li.open>.menu-dropdown ul li a:hover {
-		   	background-color: transparent !important;
-		   	color: #ffffff !important;
-		   }
-
-		   .image-card.project-card {
-		   	background: #FFFFFF;
-		   	box-shadow: 0px 2px 9px rgb(0 0 0 / 24%) !important;
-		   	border-radius: 5px;
-		   	border: 0;
-		   	padding: 15px;
-		   }
-
-		   .project-card-header .card-header-title-time h4 {
-		   	font-family: var(--font-family) !important;
-		   	font-style: normal;
-		   	font-weight: 600;
-		   	font-size: 18px;
-		   	line-height: 21px;
-		   	color: #191C25;
-		   }
-
-		   .card-header-title-time .date-content {
-		   	font-family: var(--font-family) !important;
-		   	font-style: normal;
-		   	font-weight: 400;
-		   	font-size: 16px;
-		   	line-height: 19px;
-		   	color: #363840;
-		   }
-
-		   header.project-card-header {
-		   	padding: 0px !important;
-		   }
-
-		   p.project-sub-title .status-warn {
-		   	font-family: var(--font-family) !important;
-		   	font-style: normal;
-		   	font-weight: 700;
-		   	font-size: 15px;
-		   	line-height: 18px;
-		   	color: #203374;
-		   }
-
-		   .project-card-content .request-info {
-		   	font-family: var(--font-family) !important;
-		   	font-style: normal;
-		   	font-weight: 400;
-		   	font-size: 15px;
-		   	line-height: 26px;
-		   	color: #5D5C5F;
-		   	width: 100%;
-		   }
-
-		   .project-card .card-head {
-		   	border-bottom: 1px solid rgb(213, 213, 235);
-		   	margin-bottom: 10px;
-		   	padding-bottom: 7px;
-		   }
-
-		   p.project-sub-title span.statusmessageapproved {
-		   	font-family: var(--font-family) !important;
-		   	font-style: normal;
-		   	font-weight: 500;
-		   	font-size: 12px;
-		   	line-height: 23px;
-		   	color: #069F87;
-		   	background: #E8F7EF;
-		   	border-radius: 2px;
-		   	padding: 10px;
-		   }
-
-		   .avg-session-item .avg_freight_text a {
-		   	font-family: var(--font-family) !important;
-		   	font-style: normal;
-		   	font-weight: 500;
-		   	font-size: 16px;
-		   	line-height: 23px;
-		   	color: #203374;
-		   }
-
-		   .card-footer {
-		   	padding: 8px;
-		   	border-top: 1px solid rgb(213, 213, 235) !important;
-		   	font-family: var(--font-family) !important;
-		   	font-style: normal;
-		   	font-weight: 400;
-		   	font-size: 12px;
-		   	line-height: 26px;
-		   	color: #5D5C5F;
-		   }
-
-		   .avg-session-footer .statusmessageapproved {
-		   	color: #0aa89e;
-		   	font-size: 12px;
-		   }
-
-		   .image-card.project-card .card-body {
-		   	padding: 0px !important
-		   }
-
-		   .gui-controls>li {
-		   	background-color: transparent !important;
-		   	width: 100% !important;
-		   	display: block !important;
-		   	margin: 0 !important;
-		   }
 
 		   .card.tabs-enclosed .nav li span {
 		   	font-family: var(--font-family) !important;
@@ -5977,25 +5797,7 @@
 		   }
 
 		   /**/
-		   .nano.has-scrollbar .gui-controls li:first-child {
-		   	background-color: var(--background-color) !important;
-		   	border-right: 1px solid #EBF1F6;
-		   }
 
-		   .nano.has-scrollbar .gui-controls li .menu-dropdown ul li:first-child {
-		   	background: transparent !important;
-		   	border: 0px;
-		   }
-
-		   .nano .gui-controls li .menu-dropdown ul li:first-child {
-		   	background: transparent !important;
-		   	border: 0px;
-		   }
-
-		   .nano .gui-controls li:first-child {
-		   	background: #fff !important;
-		   	border-right: 1px solid #EBF1F6;
-		   }
 
 		   #cma_common_title {
 		   	font-size: 23px !important;
@@ -9522,59 +9324,7 @@
 		   	background: #04927B;
 		   }
 
-		   .gui-controls>li>a.active::before {
-		   	left: 4px !important;
-		   	background: rgba(255, 255, 255, 0.7) !important;
-		   }
 
-		   .nano .gui-controls li a {
-		   	display: flex;
-		   	flex-direction: column;
-		   	align-items: center;
-		   	align-self: center;
-		   	justify-content: center;
-		   	width: 100%;
-		   }
-
-		   .nano .gui-controls li a img {
-		   	padding-bottom: 5px;
-		   }
-
-		   .nano .gui-controls li a span {
-		   	color: var(--sidebarcolor) !important;
-		   }
-
-		   .nano .gui-controls li>a.active:hover,
-		   .nano .gui-controls li>a.active:hover .title {
-		   	color: var(--sidebarcolor) !important;
-		   }
-
-		   .nano .gui-controls li>a.active:hover .title {
-		   	color: var(--sidebarcolor) !important;
-		   }
-
-		   .vendor-list-col div.scroll {
-		   	height: 300px;
-		   }
-
-		   .vendor-list-col .tlt {
-		   	margin-bottom: 4px;
-		   }
-
-		   .gui-controls>li>a.active>.title {
-		   	padding-left: 0px !important;
-		   }
-
-		   .gui-controls>li>a.active img {
-		   	background: #04927B;
-		   	padding: 10px;
-		   	border-radius: 5px;
-		   	margin-bottom: 5px;
-		   }
-
-		   .gui-controls>li>a.active::before {
-		   	background: transparent !important;
-		   }
 
 		   .uploaded_files button {
 		   	color: #203374 !important;
@@ -9614,11 +9364,7 @@
 		   	top: 5px;
 		   }
 
-		   .gui-controls>li>a.active {
-		   	border-top: var(--border-0) !important;
-		   	border-bottom: var(--border-0) !important;
-		   	border-radius: var(--border-radius-0) !important;
-		   }
+
 
 
 		   /*Added Vendor Invoice*/
@@ -11674,9 +11420,7 @@
 		   	}
 		   }
 
-		   .gui-controls>li.next-menu-active {
-		   	border-bottom-right-radius: 0px !important;
-		   }
+
 
 		   span.profile-info {
 		   	display: flex;
@@ -12791,9 +12535,7 @@
 		   	background: transparent;
 		   }
 
-		   #menubar.sidemenu-opened .nano {
-		   	width: calc(100% + 241px);
-		   }
+
 
 		   .fa-external-link:before {
 		   	content: "\f08e";
@@ -12902,12 +12644,7 @@
 		   	color: orange !important;
 		   }
 
-		   .gui-controls>li:first-child {
-		   	background-color: white !important;
-		   	/*border-right: 1px solid #C4C4C4 !important;*/
-		   	border-bottom: var(--border-0) !important;
-		   	height: 67px;
-		   }
+
 
 		   .page_footer figure img {
 		   	height: 52px;
@@ -13097,9 +12834,7 @@
 		   	padding-top: 0px !important;
 		   }
 
-		   .menubar-toggle>.fa {
-		   	color: #000;
-		   }
+
 
 		   @media only screen and (min-width: 320px) and (max-width: 499px) {
 		   	.cma_dependent_band .detele-common-icon .btn {
@@ -13281,20 +13016,7 @@
 		   		/* Internet Explorer/Edge */
 		   	}
 
-		   	.nano .gui-controls li:first-child {
-		   		border-right: 0px solid #EBF1F6 !important;
-		   	}
 
-		   	.filter-item option {
-		   		background-color: #fff !important;
-		   		padding: 0px !important;
-		   		margin: 0px !important;
-		   	}
-
-		   	.nano .gui-controls li:first-child {
-		   		background: var(--background-color) !important;
-		   		border-right: 1px solid #EBF1F6;
-		   	}
 		   }
 
 		   .tab-card .nav-tabs::after {
@@ -13813,22 +13535,7 @@
 		   	margin-top: var(--margin-top-0);
 		   }
 
-		   .gui-controls>li.open>.menu-dropdown ul li a:hover {
-		   	background-color: var(--background-color) !important;
-		   	color: var(--sidebarsubmenucolor) !important;
-		   }
 
-		   .dropdown-item {
-		   	color: var(--labelcolor) !important;
-		   }
-
-		   #dropdown_container .menu-dropdown,
-		   .gui-controls>li.open>.menu-dropdown {
-		   	background: var(--sidebarsubmenubgcolor) !important;
-		   	padding: var(--padding-10);
-		   	border-radius: var(--border-radius-10) !important;
-		   	/* color: red !important; */
-		   }
 
 		   .login-card .text-center .button-common:hover {
 		   	font-size: var(--font-14) !important;
@@ -13862,18 +13569,7 @@
 		   	color: var(--colorwhite) !important;
 		   }
 
-		   .gui-controls>li>a>i {
-		   	color: var(--sidebarcolor) !important;
-		   }
 
-		   .gui-controls>li>a.active i {
-		   	background-color: var(--sidebariconbg) !important;
-		   	padding: var(--padding-10);
-		   	color: var(--sidebaricon) !important;
-		   	gap: 0px;
-		   	border-radius: var(--border-radius-4);
-		   	border: 0px 1px 0px 0px;
-		   }
 
 		   .dataTables_wrapper table thead tr th {
 		   	background: var(--tableheader) !important;
@@ -13954,18 +13650,7 @@
 		   	border-bottom: 0px solid #0aa89e;
 		   }
 
-		   .gui-controls li.active>a .title {
-		   	color: var(--sidebaractivecolor) !important;
-		   }
 
-		   .gui-controls li.active>a .title:hover {
-		   	color: var(--sidebaractivecolor) !important;
-		   }
-
-		   .nano .gui-controls li>a.active:hover,
-		   .nano .gui-controls li>a.active:hover .title {
-		   	color: var(--sidebaractivecolor) !important;
-		   }
 
 
 
@@ -14057,18 +13742,7 @@
 		   	margin-bottom: 10px !important;
 		   }
 
-		   .gui-controls>li>a.logo-item.navigatestartupurl {
-		   	padding-top: 0px !important;
-		   	margin: 0px !important;
-		   	background-color: transparent !important;
-		   	/* Make transparent to blend */
-		   	border-radius: 0px;
-		   	padding: 10px 0px !important;
-		   	margin: 0px !important;
-		   	box-shadow: none;
-		   	display: flex;
-		   	justify-content: center;
-		   }
+
 
 		   .logo-item>img {
 		   	height: 61px;
@@ -14384,13 +14058,7 @@
 		   	margin-bottom: 14px;
 		   }
 
-		   #main-menu #dropdown_container .menu-dropdown ul li a,
-		   .gui-controls>li.open>.menu-dropdown ul li a {
-		   	width: 220px;
-		   	white-space: nowrap;
-		   	overflow: hidden;
-		   	text-overflow: ellipsis;
-		   }
+
 
 		   .sent_message button img {
 		   	width: 36px !important;
@@ -14593,216 +14261,253 @@
 		   }
 
 		   /* ============================================== */
-		   /* SIDEBAR STYLES - Collapsible with Scroll */
+		   /* UNTITLED UI SIDEBAR DESIGN                    */
 		   /* ============================================== */
 
-		   /* 1. Base Sizing - Default EXPANDED (260px) */
-		   #menubar,
-		   .menubar-fixed-panel {
+		   /* Sidebar Container */
+		   #menubar {
+		   	position: fixed !important;
+		   	left: 0 !important;
+		   	top: 0 !important;
 		   	width: 260px !important;
 		   	min-width: 260px !important;
 		   	max-width: 260px !important;
-		   	z-index: 1000;
-		   	transition: width 0.3s ease-in-out;
+		   	height: 100vh !important;
+		   	background: #1570EF !important;
+		   	z-index: 1000 !important;
+		   	display: flex !important;
+		   	flex-direction: column !important;
+		   	box-shadow: none !important;
+		   	border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
 		   }
 
-		   /* Scroll Container */
+		   /* Inner Panels */
+		   .menubar-fixed-panel,
 		   .menubar-scroll-panel,
-		   .nano,
-		   .nano-content {
-		   	width: 260px !important;
-		   	min-width: 260px !important;
-		   	max-width: 260px !important;
-		   	overflow-y: auto !important;
-		   	/* Enable vertical scroll */
-		   	overflow-x: hidden !important;
-		   	height: calc(100vh - 67px) !important;
-		   	/* Full height minus logo area */
-		   	transition: width 0.3s ease-in-out;
-		   }
-
-		   .gui-controls {
+		   #menubar .nano,
+		   #menubar .nano-content {
 		   	width: 100% !important;
-		   	min-width: unset !important;
-		   	max-width: unset !important;
+		   	min-width: 100% !important;
+		   	background: transparent !important;
 		   }
 
-		   /* Content Offset - Default EXPANDED */
-		   #base {
-		   	padding-left: 260px !important;
-		   	transition: padding-left 0.3s ease-in-out;
+		   /* Logo Area */
+		   .sidebar-header {
+		   	padding: 20px;
+		   	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 		   }
 
-		   /* Header Alignment - Default EXPANDED Offset */
-		   .header-fixed #header {
-		   	width: calc(100% - 260px) !important;
-		   	margin-left: 260px !important;
-		   	transition: width 0.3s ease-in-out, margin-left 0.3s ease-in-out;
+		   .sidebar-header .logo-link {
+		   	display: flex;
+		   	align-items: center;
+		   	gap: 12px;
+		   	text-decoration: none;
 		   }
 
-		   /* 2. COLLAPSED State (Triggered by body class) */
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .menubar-fixed-panel,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .menubar-scroll-panel,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .nano,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .nano-content {
-		   	width: 64px !important;
-		   	min-width: 64px !important;
-		   	max-width: 64px !important;
+		   .sidebar-header .sidebar-logo {
+		   	height: 32px;
+		   	width: auto;
+		   	filter: brightness(0) invert(1);
 		   }
 
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #base {
-		   	padding-left: 64px !important;
+		   .sidebar-header .brand-text {
+		   	color: #ffffff;
+		   	font-size: 20px;
+		   	font-weight: 600;
+		   	letter-spacing: -0.5px;
 		   }
 
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .header-fixed #header {
-		   	width: calc(100% - 64px) !important;
-		   	margin-left: 64px !important;
+		   /* Scrollable Menu Area */
+		   .menubar-scroll-panel {
+		   	flex: 1;
+		   	overflow-y: auto;
+		   	overflow-x: hidden;
+		   	padding: 16px 12px;
 		   }
 
-		   /* In Collapsed State: Hide Text, Center Icons */
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .gui-controls>li>a,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .mainSideMenu .nav-link {
-		   	justify-content: center !important;
-		   	padding: 12px 0 !important;
-		   }
-
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .gui-controls>li>a>i,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .mainSideMenu .nav-link>i {
-		   	margin-right: 0 !important;
-		   }
-
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .gui-controls>li>a>span,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .mainSideMenu .nav-link>span,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .mainSideMenu .nav-link .arrow,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) .mainSideMenu .submenu {
-		   	display: none !important;
-		   	opacity: 0 !important;
-		   }
-
-		   /* 3. EXPANDED State (When hovering on collapsed sidebar) */
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .menubar-scroll-panel,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .nano,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .nano-content {
-		   	width: 260px !important;
-		   	min-width: 260px !important;
-		   	max-width: 260px !important;
-		   }
-
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .gui-controls>li>a,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .mainSideMenu .nav-link {
-		   	justify-content: flex-start !important;
-		   	padding: 12px 16px !important;
-		   }
-
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .gui-controls>li>a>i,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .mainSideMenu .nav-link>i {
-		   	margin-right: 12px !important;
-		   }
-
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .gui-controls>li>a>span,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .mainSideMenu .nav-link>span,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .mainSideMenu .nav-link .arrow,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .mainSideMenu .submenu.open,
-		   body:not(.menubar-visible):not(.menubar-pin):not(.menubar-open) #menubar:hover .mainSideMenu .has-submenu.open .submenu {
-		   	display: inline-block !important;
-		   	opacity: 1 !important;
-		   }
-
-		   /* 4. Ensure Side Menu Items are Always Full Width & Aligned */
-		   .gui-controls>li>a,
-		   .mainSideMenu .nav-link {
-		   	display: flex !important;
-		   	flex-direction: row !important;
-		   	align-items: center !important;
-		   	justify-content: flex-start !important;
-		   	padding: 12px 16px !important;
-		   	height: auto !important;
-		   	white-space: nowrap !important;
-		   	overflow: hidden !important;
-		   	text-overflow: ellipsis !important;
-		   }
-
-		   .gui-controls>li>a>i,
-		   .mainSideMenu .nav-link>i {
-		   	width: 24px !important;
-		   	min-width: 24px !important;
-		   	font-size: 18px !important;
-		   	margin-right: 12px !important;
-		   	display: inline-block !important;
-		   	text-align: center !important;
-		   }
-
-		   /* Always Show Text in Expanded Mode */
-		   .gui-controls>li>a>span,
-		   .mainSideMenu .nav-link>span,
-		   .mainSideMenu .nav-link .arrow {
-		   	display: inline-block !important;
-		   	opacity: 1 !important;
-		   	visibility: visible !important;
-		   	font-size: 14px !important;
-		   }
-
-		   /* Logo Alignment */
-		   .gui-controls>li:first-child {
-		   	height: auto !important;
-		   	min-height: 50px;
+		   /* Menu List */
+		   #main-menu,
+		   .gui-controls,
+		   .mainSideMenu {
+		   	list-style: none !important;
+		   	margin: 0 !important;
+		   	padding: 0 !important;
 		   	width: 100% !important;
-		   	display: flex !important;
-		   	justify-content: center !important;
-		   	padding: 10px 0 !important;
+		   	min-width: 100% !important;
+		   	max-width: 100% !important;
 		   }
 
-		   /* Submenu Display */
-		   .mainSideMenu .submenu {
-		   	display: none;
-		   	list-style: none;
-		   	padding-left: 0;
-		   	margin: 0;
-		   	background: rgba(0, 0, 0, 0.1);
-		   }
-
-		   .mainSideMenu .has-submenu.open>.submenu,
-		   .mainSideMenu .has-submenu.active>.submenu {
+		   /* Menu Items */
+		   #main-menu>li,
+		   .gui-controls>li,
+		   .mainSideMenu>li {
+		   	margin-bottom: 4px !important;
+		   	width: 100% !important;
 		   	display: block !important;
 		   }
 
-		   /* Custom Scrollbar for Sidebar */
-		   .nano-content::-webkit-scrollbar,
+		   /* Menu Links */
+		   #main-menu>li>a,
+		   .gui-controls>li>a,
+		   .mainSideMenu>li>a,
+		   .mainSideMenu .nav-link {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	width: 100% !important;
+		   	padding: 12px 16px;
+		   	border-radius: 8px;
+		   	color: rgba(255, 255, 255, 0.85);
+		   	text-decoration: none;
+		   	transition: all 0.2s ease;
+		   	background: transparent;
+		   }
+
+		   /* Menu Hover */
+		   #main-menu>li>a:hover,
+		   .gui-controls>li>a:hover {
+		   	background: rgba(255, 255, 255, 0.1);
+		   	color: #ffffff;
+		   }
+
+		   /* Active State */
+		   #main-menu>li>a.active,
+		   .gui-controls>li>a.active {
+		   	background: rgba(255, 255, 255, 0.15);
+		   	color: #ffffff;
+		   	font-weight: 600;
+		   }
+
+		   /* Menu Icons (img) */
+		   #main-menu>li>a img,
+		   .gui-controls>li>a img {
+		   	width: 20px;
+		   	height: 20px;
+		   	margin-right: 12px;
+		   	filter: brightness(0) invert(1);
+		   	opacity: 0.9;
+		   	flex-shrink: 0;
+		   }
+
+		   /* Menu Icons (i/font icons) */
+		   #main-menu>li>a i,
+		   .gui-controls>li>a i {
+		   	font-size: 20px;
+		   	width: 20px;
+		   	margin-right: 12px;
+		   	color: rgba(255, 255, 255, 0.9);
+		   	text-align: center;
+		   	flex-shrink: 0;
+		   }
+
+		   /* Menu Text */
+		   #main-menu>li>a span,
+		   #main-menu>li>a .title,
+		   .gui-controls>li>a span,
+		   .gui-controls>li>a .title {
+		   	font-size: 14px !important;
+		   	font-weight: 500 !important;
+		   	color: rgba(255, 255, 255, 0.9) !important;
+		   	white-space: nowrap !important;
+		   	display: inline-block !important;
+		   	opacity: 1 !important;
+		   	visibility: visible !important;
+		   	max-width: none !important;
+		   	width: auto !important;
+		   }
+
+		   /* Logo Item */
+		   #main-menu>li:first-child>a,
+		   .gui-controls>li:first-child>a.logo-item {
+		   	padding: 10px;
+		   	justify-content: center;
+		   	background: transparent;
+		   }
+
+		   #main-menu>li:first-child>a:hover,
+		   .gui-controls>li:first-child>a.logo-item:hover {
+		   	background: transparent;
+		   }
+
+		   /* Dropdown/Submenu */
+		   .menu-dropdown {
+		   	background: rgba(0, 0, 0, 0.15);
+		   	border-radius: 8px;
+		   	margin-top: 4px;
+		   	padding: 8px;
+		   }
+
+		   .menu-dropdown ul {
+		   	list-style: none;
+		   	margin: 0;
+		   	padding: 0;
+		   }
+
+		   .menu-dropdown ul li a {
+		   	display: block;
+		   	padding: 8px 12px;
+		   	color: rgba(255, 255, 255, 0.8);
+		   	font-size: 13px;
+		   	border-radius: 6px;
+		   	text-decoration: none;
+		   }
+
+		   .menu-dropdown ul li a:hover {
+		   	background: rgba(255, 255, 255, 0.1);
+		   	color: #ffffff;
+		   }
+
+		   /* Scrollbar Styling */
 		   .menubar-scroll-panel::-webkit-scrollbar {
 		   	width: 6px;
 		   }
 
-		   .nano-content::-webkit-scrollbar-thumb,
 		   .menubar-scroll-panel::-webkit-scrollbar-thumb {
 		   	background: rgba(255, 255, 255, 0.3);
 		   	border-radius: 3px;
 		   }
 
-		   .nano-content::-webkit-scrollbar-track,
 		   .menubar-scroll-panel::-webkit-scrollbar-track {
 		   	background: transparent;
 		   }
 
-/* ============================================== */
-/* TOGGLE VISIBILITY & SIDEBAR BACKGROUND FIX */
-/* ============================================== */
+		   /* ============================================== */
+		   /* LAYOUT OFFSETS                                */
+		   /* ============================================== */
 
-/* Show the Toggle Button */
-.menubar-toggle {
-    display: inline-block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
+		   /* Main Content Offset */
+		   #base {
+		   	padding-left: 260px;
+		   	transition: padding-left 0.3s ease;
+		   }
 
-/* Ensure Sidebar Always Has Blue Background */
-#menubar, .mainSideMenu, .gui-controls, .nano, .nano-content, .menubar-scroll-panel, .menubar-fixed-panel {
-    background: #1570EF !important;
-}
+		   /* Header Offset */
+		   .header-fixed #header {
+		   	left: 260px;
+		   	width: calc(100% - 260px);
+		   	transition: left 0.3s ease, width 0.3s ease;
+		   }
 
-/* Submenus slightly darker */
-.mainSideMenu .submenu {
-    background: rgba(0, 0, 0, 0.15) !important;
-}
+		   /* ============================================== */
+		   /* RESPONSIVE (Optional Mobile Collapse)         */
+		   /* ============================================== */
 
+		   @media (max-width: 991px) {
+		   	#menubar {
+		   		transform: translateX(-260px);
+		   		transition: transform 0.3s ease;
+		   	}
+
+		   	#menubar.open,
+		   	body.menubar-visible #menubar {
+		   		transform: translateX(0);
+		   	}
+
+		   	#base {
+		   		padding-left: 0;
+		   	}
+
+		   	.header-fixed #header {
+		   		left: 0;
+		   		width: 100%;
+		   	}
+		   }

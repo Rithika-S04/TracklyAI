@@ -325,6 +325,7 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
     
     // Also handle via jQuery if available (for framework compatibility)
     $(document).ready(function() {
+        // Sidebar toggle button handler
         $(document).on('click', '.menubar-toggle', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -332,10 +333,25 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
             
             if ($('body').hasClass('sidebar-expanded')) {
                 localStorage.setItem('sidebarExpanded', 'true');
+                
+                // Restore active menu's submenu when sidebar expands (with small delay for DOM update)
+                setTimeout(function() {
+                    // Find any li with active or open class that has a submenu
+                    $('#main-menu > li').each(function() {
+                        var $li = $(this);
+                        var $submenu = $li.find('> ul, > .submenu');
+                        if ($submenu.length > 0 && ($li.hasClass('active') || $li.hasClass('open'))) {
+                            $li.addClass('open');
+                            $submenu.show(); // Simply show the submenu
+                        }
+                    });
+                }, 150);
             } else {
                 localStorage.setItem('sidebarExpanded', 'false');
             }
         });
+        
+        // SUBMENU TOGGLE - Removed, handled by existing handler in script below (at line ~848)
     });
 </script>
   <script src="~/js/spin.min.js"></script>
@@ -820,11 +836,23 @@ allowEnterKey: false
     $('body').on('click', '.mainSideMenu .has-submenu > .nav-link', function(e) {
         e.preventDefault();
         var $li = $(this).parent();
+        var $submenu = $li.find('> .submenu');
+        
+        // Check if menu is currently shown (either open or active)
+        var isShown = $li.hasClass('open') || ($li.hasClass('active') && $submenu.is(':visible'));
         
         // Accordion behavior: close other open menus
-        $li.siblings('.has-submenu.open').removeClass('open');
+        $li.siblings('.has-submenu').removeClass('open').find('> .submenu').slideUp(200);
         
-        $li.toggleClass('open');
+        if (isShown) {
+            // Close this menu
+            $li.removeClass('open');
+            $submenu.slideUp(200);
+        } else {
+            // Open this menu
+            $li.addClass('open');
+            $submenu.slideDown(200);
+        }
     });
 
     // First calculate the footer height

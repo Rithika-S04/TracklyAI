@@ -4885,9 +4885,20 @@
 		   	background: rgba(0, 0, 0, 0.1);
 		   }
 
+		   /* Show submenu when parent li has open or active class */
+		   .mainSideMenu li.open>.submenu,
+		   .mainSideMenu li.active>.submenu,
 		   .mainSideMenu .nav-item.open .submenu,
-		   .mainSideMenu .nav-item.active .submenu {
+		   .mainSideMenu .nav-item.active .submenu,
+		   .gui-controls li.open>.submenu,
+		   .gui-controls li.active>.submenu {
 		   	display: block;
+		   }
+
+		   /* Rotate arrow when open */
+		   .mainSideMenu li.open>.nav-link .arrow i,
+		   .gui-controls li.open>.nav-link .arrow i {
+		   	transform: rotate(90deg);
 		   }
 
 		   .mainSideMenu .submenu li {

@@ -246,7 +246,7 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
     <div id="menubar" class="menubar">
       <div class="menubar-fixed-panel">
         <div>
-          <a class="btn btn-icon-toggle btn-default menubar-toggle" data-toggle="menubar" href="javascript:void(0);">
+          <a class="btn btn-icon-toggle btn-default menubar-toggle" href="javascript:void(0);" onclick="document.body.classList.toggle('sidebar-expanded'); localStorage.setItem('sidebarExpanded', document.body.classList.contains('sidebar-expanded')); return false;">
             <i class="fa fa-bars"></i>
           </a>
         </div>
@@ -293,6 +293,51 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
                 }
 			}
      </script>
+
+<!-- Sidebar Toggle Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the toggle button
+        var toggleBtn = document.querySelector('.menubar-toggle');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation(); // Stop event from bubbling up
+                
+                // Toggle the sidebar-expanded class on body
+                document.body.classList.toggle('sidebar-expanded');
+                
+                // Store preference in localStorage
+                if (document.body.classList.contains('sidebar-expanded')) {
+                    localStorage.setItem('sidebarExpanded', 'true');
+                } else {
+                    localStorage.setItem('sidebarExpanded', 'false');
+                }
+            });
+        }
+        
+        // Restore sidebar state from localStorage
+        var savedState = localStorage.getItem('sidebarExpanded');
+        if (savedState === 'true') {
+            document.body.classList.add('sidebar-expanded');
+        }
+    });
+    
+    // Also handle via jQuery if available (for framework compatibility)
+    $(document).ready(function() {
+        $(document).on('click', '.menubar-toggle', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('body').toggleClass('sidebar-expanded');
+            
+            if ($('body').hasClass('sidebar-expanded')) {
+                localStorage.setItem('sidebarExpanded', 'true');
+            } else {
+                localStorage.setItem('sidebarExpanded', 'false');
+            }
+        });
+    });
+</script>
   <script src="~/js/spin.min.js"></script>
   <script src="~/js/jquery.autosize.min.js"></script>
   <script src="~/js/moment.min.js"></script>

@@ -14273,59 +14273,76 @@
 		   	min-width: 260px !important;
 		   	max-width: 260px !important;
 		   	height: 100vh !important;
-		   	background: #1570EF !important;
+		   	background: var(--sidebar) !important;
 		   	z-index: 1000 !important;
 		   	display: flex !important;
 		   	flex-direction: column !important;
-		   	box-shadow: none !important;
-		   	border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+		   	box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1) !important;
+		   	border-right: none !important;
+		   	border: none !important;
+		   	transition: width 0.3s ease !important;
+		   	overflow: hidden !important;
 		   }
 
-		   /* Inner Panels */
+		   /* REMOVE any orange/colored borders */
+		   #menubar::before,
+		   #menubar::after {
+		   	display: none !important;
+		   	border: none !important;
+		   }
+
+		   /* Inner Panels - FULL WIDTH */
 		   .menubar-fixed-panel,
 		   .menubar-scroll-panel,
 		   #menubar .nano,
 		   #menubar .nano-content {
 		   	width: 100% !important;
 		   	min-width: 100% !important;
+		   	max-width: 100% !important;
 		   	background: transparent !important;
+		   	border: none !important;
 		   }
 
-		   /* Logo Area */
-		   .sidebar-header {
-		   	padding: 20px;
-		   	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		   /* Fixed Panel (Toggle area) */
+		   .menubar-fixed-panel {
+		   	height: 60px !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: center !important;
+		   	background: rgba(0, 0, 0, 0.1) !important;
+		   	border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+		   	padding: 0 !important;
+		   	flex-shrink: 0 !important;
 		   }
 
-		   .sidebar-header .logo-link {
-		   	display: flex;
-		   	align-items: center;
-		   	gap: 12px;
-		   	text-decoration: none;
+		   /* Ensure ALL children in fixed panel have transparent background */
+		   .menubar-fixed-panel *,
+		   .menubar-fixed-panel>div,
+		   .menubar-fixed-panel .btn,
+		   .menubar-fixed-panel .btn-icon-toggle,
+		   .menubar-fixed-panel .btn-default {
+		   	background: transparent !important;
+		   	background-color: transparent !important;
+		   	border: none !important;
+		   	box-shadow: none !important;
 		   }
 
-		   .sidebar-header .sidebar-logo {
-		   	height: 32px;
-		   	width: auto;
-		   	filter: brightness(0) invert(1);
-		   }
-
-		   .sidebar-header .brand-text {
-		   	color: #ffffff;
-		   	font-size: 20px;
-		   	font-weight: 600;
-		   	letter-spacing: -0.5px;
+		   /* Toggle button styling in fixed panel */
+		   .menubar-fixed-panel .menubar-toggle {
+		   	background: transparent !important;
+		   	color: #ffffff !important;
+		   	border: none !important;
 		   }
 
 		   /* Scrollable Menu Area */
 		   .menubar-scroll-panel {
-		   	flex: 1;
-		   	overflow-y: auto;
-		   	overflow-x: hidden;
-		   	padding: 16px 12px;
+		   	flex: 1 !important;
+		   	overflow-y: auto !important;
+		   	overflow-x: hidden !important;
+		   	padding: 12px 8px !important;
 		   }
 
-		   /* Menu List */
+		   /* Menu List - Reset all defaults */
 		   #main-menu,
 		   .gui-controls,
 		   .mainSideMenu {
@@ -14333,20 +14350,20 @@
 		   	margin: 0 !important;
 		   	padding: 0 !important;
 		   	width: 100% !important;
-		   	min-width: 100% !important;
-		   	max-width: 100% !important;
+		   	background: transparent !important;
 		   }
 
 		   /* Menu Items */
 		   #main-menu>li,
 		   .gui-controls>li,
 		   .mainSideMenu>li {
-		   	margin-bottom: 4px !important;
+		   	margin: 2px 0 !important;
 		   	width: 100% !important;
 		   	display: block !important;
+		   	list-style: none !important;
 		   }
 
-		   /* Menu Links */
+		   /* Menu Links - Base styling */
 		   #main-menu>li>a,
 		   .gui-controls>li>a,
 		   .mainSideMenu>li>a,
@@ -14354,106 +14371,164 @@
 		   	display: flex !important;
 		   	align-items: center !important;
 		   	width: 100% !important;
-		   	padding: 12px 16px;
-		   	border-radius: 8px;
-		   	color: rgba(255, 255, 255, 0.85);
-		   	text-decoration: none;
-		   	transition: all 0.2s ease;
-		   	background: transparent;
+		   	min-height: 44px !important;
+		   	padding: 10px 16px !important;
+		   	border-radius: 8px !important;
+		   	color: rgba(255, 255, 255, 0.9) !important;
+		   	text-decoration: none !important;
+		   	transition: all 0.2s ease !important;
+		   	background: transparent !important;
+		   	border: none !important;
+		   	box-sizing: border-box !important;
 		   }
 
 		   /* Menu Hover */
 		   #main-menu>li>a:hover,
-		   .gui-controls>li>a:hover {
-		   	background: rgba(255, 255, 255, 0.1);
-		   	color: #ffffff;
+		   .gui-controls>li>a:hover,
+		   .mainSideMenu>li>a:hover,
+		   .mainSideMenu .nav-link:hover {
+		   	background: rgba(255, 255, 255, 0.1) !important;
+		   	color: #ffffff !important;
 		   }
 
-		   /* Active State */
+		   /* Active State - Modern left accent bar */
 		   #main-menu>li>a.active,
-		   .gui-controls>li>a.active {
-		   	background: rgba(255, 255, 255, 0.15);
-		   	color: #ffffff;
-		   	font-weight: 600;
+		   .gui-controls>li>a.active,
+		   .mainSideMenu>li>a.active,
+		   .mainSideMenu .nav-link.active,
+		   #main-menu>li.active>a,
+		   .gui-controls>li.active>a,
+		   .mainSideMenu>li.active>a {
+		   	background: rgba(255, 255, 255, 0.15) !important;
+		   	color: #ffffff !important;
+		   	font-weight: 600 !important;
+		   	position: relative !important;
 		   }
 
-		   /* Menu Icons (img) */
+		   #main-menu>li>a.active::before,
+		   .gui-controls>li>a.active::before,
+		   .mainSideMenu>li>a.active::before,
+		   .mainSideMenu .nav-link.active::before {
+		   	content: '' !important;
+		   	position: absolute !important;
+		   	left: 0 !important;
+		   	top: 50% !important;
+		   	transform: translateY(-50%) !important;
+		   	width: 3px !important;
+		   	height: 24px !important;
+		   	background: #ffffff !important;
+		   	border-radius: 0 3px 3px 0 !important;
+		   }
+
+		   /* Menu Icons - FIXED SIZING */
 		   #main-menu>li>a img,
-		   .gui-controls>li>a img {
-		   	width: 20px;
-		   	height: 20px;
-		   	margin-right: 12px;
-		   	filter: brightness(0) invert(1);
-		   	opacity: 0.9;
-		   	flex-shrink: 0;
+		   .gui-controls>li>a img,
+		   .mainSideMenu>li>a img,
+		   .mainSideMenu .nav-link img {
+		   	width: 22px !important;
+		   	height: 22px !important;
+		   	min-width: 22px !important;
+		   	flex-shrink: 0 !important;
+		   	filter: brightness(0) invert(1) !important;
+		   	opacity: 0.9 !important;
 		   }
 
-		   /* Menu Icons (i/font icons) */
+		   /* Menu Icons (font icons) - FIXED SIZING */
 		   #main-menu>li>a i,
-		   .gui-controls>li>a i {
-		   	font-size: 20px;
-		   	width: 20px;
-		   	margin-right: 12px;
-		   	color: rgba(255, 255, 255, 0.9);
-		   	text-align: center;
-		   	flex-shrink: 0;
+		   .gui-controls>li>a i,
+		   .mainSideMenu>li>a i,
+		   .mainSideMenu .nav-link i {
+		   	font-size: 18px !important;
+		   	width: 22px !important;
+		   	min-width: 22px !important;
+		   	height: 22px !important;
+		   	line-height: 22px !important;
+		   	flex-shrink: 0 !important;
+		   	color: rgba(255, 255, 255, 0.9) !important;
+		   	text-align: center !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: center !important;
 		   }
 
 		   /* Menu Text */
 		   #main-menu>li>a span,
 		   #main-menu>li>a .title,
 		   .gui-controls>li>a span,
-		   .gui-controls>li>a .title {
+		   .gui-controls>li>a .title,
+		   .mainSideMenu>li>a span,
+		   .mainSideMenu>li>a .title,
+		   .mainSideMenu .nav-link span,
+		   .mainSideMenu .nav-link .title {
 		   	font-size: 14px !important;
 		   	font-weight: 500 !important;
 		   	color: rgba(255, 255, 255, 0.9) !important;
 		   	white-space: nowrap !important;
-		   	display: inline-block !important;
-		   	opacity: 1 !important;
-		   	visibility: visible !important;
-		   	max-width: none !important;
-		   	width: auto !important;
+		   	overflow: hidden !important;
+		   	text-overflow: ellipsis !important;
+		   	flex: 1 !important;
 		   }
 
-		   /* Logo Item */
+		   /* Dropdown Arrows */
+		   .mainSideMenu .arrow,
+		   .gui-controls .arrow,
+		   #main-menu .arrow {
+		   	font-size: 10px !important;
+		   	margin-left: auto !important;
+		   	opacity: 0.6 !important;
+		   	transition: transform 0.2s ease !important;
+		   	flex-shrink: 0 !important;
+		   }
+
+		   /* Logo Item - Hide ugly styling */
 		   #main-menu>li:first-child>a,
-		   .gui-controls>li:first-child>a.logo-item {
-		   	padding: 10px;
-		   	justify-content: center;
-		   	background: transparent;
+		   .gui-controls>li:first-child>a.logo-item,
+		   .mainSideMenu>li:first-child>a.logo-item {
+		   	display: none !important;
 		   }
 
-		   #main-menu>li:first-child>a:hover,
-		   .gui-controls>li:first-child>a.logo-item:hover {
-		   	background: transparent;
+
+		   /* Dropdown/Submenu - Override white background */
+		   .menu-dropdown,
+		   #menubar .submenu,
+		   #menubar ul.submenu,
+		   #menubar .gui-controls .submenu,
+		   #menubar .has-dropdown>ul,
+		   #menubar li.has-dropdown>ul {
+		   	background: rgba(0, 0, 0, 0.2) !important;
+		   	border-radius: 8px !important;
+		   	margin-top: 4px !important;
+		   	padding: 8px !important;
+		   	border: none !important;
+		   	box-shadow: none !important;
 		   }
 
-		   /* Dropdown/Submenu */
-		   .menu-dropdown {
-		   	background: rgba(0, 0, 0, 0.15);
-		   	border-radius: 8px;
-		   	margin-top: 4px;
-		   	padding: 8px;
+		   .menu-dropdown ul,
+		   #menubar .submenu,
+		   #menubar ul.submenu {
+		   	list-style: none !important;
+		   	margin: 0 !important;
+		   	padding: 0 !important;
+		   	background: transparent !important;
 		   }
 
-		   .menu-dropdown ul {
-		   	list-style: none;
-		   	margin: 0;
-		   	padding: 0;
+		   .menu-dropdown ul li a,
+		   #menubar .submenu li a,
+		   #menubar ul.submenu li a {
+		   	display: block !important;
+		   	padding: 8px 12px !important;
+		   	color: var(--sidebarcolor) !important;
+		   	font-size: 13px !important;
+		   	border-radius: 6px !important;
+		   	text-decoration: none !important;
+		   	background: transparent !important;
 		   }
 
-		   .menu-dropdown ul li a {
-		   	display: block;
-		   	padding: 8px 12px;
-		   	color: rgba(255, 255, 255, 0.8);
-		   	font-size: 13px;
-		   	border-radius: 6px;
-		   	text-decoration: none;
-		   }
-
-		   .menu-dropdown ul li a:hover {
-		   	background: rgba(255, 255, 255, 0.1);
-		   	color: #ffffff;
+		   .menu-dropdown ul li a:hover,
+		   #menubar .submenu li a:hover,
+		   #menubar ul.submenu li a:hover {
+		   	background: rgba(255, 255, 255, 0.1) !important;
+		   	color: var(--sidebarcolor) !important;
 		   }
 
 		   /* Scrollbar Styling */
@@ -14474,13 +14549,13 @@
 		   /* LAYOUT OFFSETS                                */
 		   /* ============================================== */
 
-		   /* Main Content Offset */
+		   /* Main Content Offset - Default expanded */
 		   #base {
 		   	padding-left: 260px;
 		   	transition: padding-left 0.3s ease;
 		   }
 
-		   /* Header Offset */
+		   /* Header Offset - Default expanded */
 		   .header-fixed #header {
 		   	left: 260px;
 		   	width: calc(100% - 260px);
@@ -14488,26 +14563,254 @@
 		   }
 
 		   /* ============================================== */
-		   /* RESPONSIVE (Optional Mobile Collapse)         */
+		   /* PRODUCTION-READY SIDEBAR STATES               */
+		   /* ============================================== */
+
+		   /* -------------------- */
+		   /* COLLAPSED STATE      */
+		   /* -------------------- */
+
+		   /* Force sidebar and ALL children to 64px and NO borders */
+		   body:not(.sidebar-expanded) #menubar {
+		   	width: 64px !important;
+		   	min-width: 64px !important;
+		   	max-width: 64px !important;
+		   	overflow: hidden !important;
+		   	border: none !important;
+		   	box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1) !important;
+		   }
+
+		   body:not(.sidebar-expanded) #menubar *,
+		   body:not(.sidebar-expanded) #menubar::before,
+		   body:not(.sidebar-expanded) #menubar::after {
+		   	border-right: none !important;
+		   	border-left: none !important;
+		   	box-shadow: none !important;
+		   }
+
+		   body:not(.sidebar-expanded) #menubar .nano,
+		   body:not(.sidebar-expanded) #menubar .nano-content,
+		   body:not(.sidebar-expanded) #menubar .menubar-scroll-panel,
+		   body:not(.sidebar-expanded) #menubar .mainSideMenu,
+		   body:not(.sidebar-expanded) #menubar .gui-controls {
+		   	width: 64px !important;
+		   	min-width: 64px !important;
+		   	max-width: 64px !important;
+		   	overflow-x: hidden !important;
+		   	padding: 0 !important;
+		   	margin: 0 !important;
+		   }
+
+		   /* Force list items to 64px */
+		   body:not(.sidebar-expanded) #menubar .mainSideMenu>li,
+		   body:not(.sidebar-expanded) #menubar .gui-controls>li {
+		   	width: 64px !important;
+		   	display: flex !important;
+		   	justify-content: center !important;
+		   	margin: 0 !important;
+		   	padding: 0 !important;
+		   }
+
+		   /* Fixed Panel styling */
+		   body:not(.sidebar-expanded) .menubar-fixed-panel {
+		   	width: 64px !important;
+		   	background: transparent !important;
+		   	border: none !important;
+		   	padding: 0 !important;
+		   }
+
+		   /* Collapsed: HIDE text labels completely */
+		   body:not(.sidebar-expanded) #menubar .nav-link>span,
+		   body:not(.sidebar-expanded) #menubar .nav-link .title,
+		   body:not(.sidebar-expanded) #menubar .gui-controls>li>a>span,
+		   body:not(.sidebar-expanded) #menubar .gui-controls>li>a>.title,
+		   body:not(.sidebar-expanded) #menubar .mainSideMenu .title {
+		   	display: none !important;
+		   	opacity: 0 !important;
+		   	width: 0 !important;
+		   	visibility: hidden !important;
+		   	overflow: hidden !important;
+		   }
+
+		   /* Collapsed: HIDE arrows completely */
+		   body:not(.sidebar-expanded) #menubar .nav-link .arrow,
+		   body:not(.sidebar-expanded) #menubar .has-submenu .arrow,
+		   body:not(.sidebar-expanded) #menubar .has-dropdown .arrow,
+		   body:not(.sidebar-expanded) #menubar .gui-controls .arrow,
+		   body:not(.sidebar-expanded) #menubar .mainSideMenu .arrow {
+		   	display: none !important;
+		   	visibility: hidden !important;
+		   }
+
+		   /* Collapsed: HIDE submenus */
+		   body:not(.sidebar-expanded) #menubar .submenu,
+		   body:not(.sidebar-expanded) #menubar .menu-dropdown,
+		   body:not(.sidebar-expanded) #menubar .has-dropdown>ul {
+		   	display: none !important;
+		   }
+
+		   /* Collapsed: Center icons PROPERLY */
+		   body:not(.sidebar-expanded) #menubar .nav-link,
+		   body:not(.sidebar-expanded) #menubar .gui-controls>li>a,
+		   body:not(.sidebar-expanded) #menubar .mainSideMenu>li>a {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: center !important;
+		   	padding: 12px 0 !important;
+		   	width: 64px !important;
+		   	min-width: 64px !important;
+		   	max-width: 64px !important;
+		   	margin: 0 auto !important;
+		   	text-align: center !important;
+		   }
+
+		   /* Collapsed: Icon centering - remove all margins */
+		   body:not(.sidebar-expanded) #menubar .nav-link i,
+		   body:not(.sidebar-expanded) #menubar .nav-link img,
+		   body:not(.sidebar-expanded) #menubar .gui-controls>li>a i,
+		   body:not(.sidebar-expanded) #menubar .gui-controls>li>a img,
+		   body:not(.sidebar-expanded) #menubar .mainSideMenu>li>a i,
+		   body:not(.sidebar-expanded) #menubar .mainSideMenu>li>a img {
+		   	margin: 0 !important;
+		   	width: 22px !important;
+		   	height: 22px !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: center !important;
+		   }
+
+		   /* Collapsed: Content offset */
+		   body:not(.sidebar-expanded) #base {
+		   	padding-left: 64px !important;
+		   }
+
+		   body:not(.sidebar-expanded) .header-fixed #header {
+		   	left: 64px !important;
+		   	width: calc(100% - 64px) !important;
+		   }
+
+		   /* -------------------- */
+		   /* EXPANDED STATE       */
+		   /* -------------------- */
+		   body.sidebar-expanded #menubar {
+		   	width: 260px !important;
+		   	min-width: 260px !important;
+		   	max-width: 260px !important;
+		   }
+
+		   body.sidebar-expanded #menubar .nano,
+		   body.sidebar-expanded #menubar .nano-content,
+		   body.sidebar-expanded #menubar .menubar-scroll-panel {
+		   	width: 100% !important;
+		   	min-width: 100% !important;
+		   }
+
+		   /* Expanded: SHOW text labels */
+		   body.sidebar-expanded #menubar .nav-link>span,
+		   body.sidebar-expanded #menubar .nav-link .title,
+		   body.sidebar-expanded #menubar .gui-controls>li>a>span,
+		   body.sidebar-expanded #menubar .gui-controls>li>a>.title,
+		   body.sidebar-expanded #menubar .mainSideMenu .title {
+		   	display: inline-block !important;
+		   	opacity: 1 !important;
+		   	width: auto !important;
+		   	visibility: visible !important;
+		   }
+
+		   /* Expanded: SHOW arrows */
+		   body.sidebar-expanded #menubar .nav-link .arrow,
+		   body.sidebar-expanded #menubar .has-submenu .arrow,
+		   body.sidebar-expanded #menubar .has-dropdown .arrow,
+		   body.sidebar-expanded #menubar .mainSideMenu .arrow {
+		   	display: inline-block !important;
+		   	visibility: visible !important;
+		   	margin-left: auto !important;
+		   }
+
+		   /* Expanded: Align icons left with text */
+		   body.sidebar-expanded #menubar .nav-link,
+		   body.sidebar-expanded #menubar .gui-controls>li>a,
+		   body.sidebar-expanded #menubar .mainSideMenu>li>a {
+		   	justify-content: flex-start !important;
+		   	padding: 12px 16px !important;
+		   }
+
+		   body.sidebar-expanded #menubar .nav-link i,
+		   body.sidebar-expanded #menubar .nav-link img,
+		   body.sidebar-expanded #menubar .gui-controls>li>a i,
+		   body.sidebar-expanded #menubar .gui-controls>li>a img {
+		   	margin-right: 12px !important;
+		   }
+
+		   /* Expanded: Content offset */
+		   body.sidebar-expanded #base {
+		   	padding-left: 260px !important;
+		   }
+
+		   body.sidebar-expanded .header-fixed #header {
+		   	left: 260px !important;
+		   	width: calc(100% - 260px) !important;
+		   }
+
+		   /* ============================================== */
+		   /* TOGGLE BUTTON STYLING                         */
+		   /* ============================================== */
+
+		   .menubar-fixed-panel {
+		   	height: 56px !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	background: rgba(0, 0, 0, 0.1) !important;
+		   	border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+		   	position: relative !important;
+		   }
+
+		   .menubar-toggle,
+		   .sidebar-toggle-btn {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: center !important;
+		   	width: 40px !important;
+		   	height: 40px !important;
+		   	background: transparent !important;
+		   	border: none !important;
+		   	border-radius: 8px !important;
+		   	cursor: pointer !important;
+		   	color: var(--sidebarcolor) !important;
+		   	font-size: 18px !important;
+		   	transition: background 0.2s ease !important;
+		   	margin: 0 auto !important;
+		   }
+
+		   .menubar-toggle:hover,
+		   .sidebar-toggle-btn:hover {
+		   	background: rgba(255, 255, 255, 0.15) !important;
+		   }
+
+		   .menubar-toggle i,
+		   .sidebar-toggle-btn i {
+		   	color: var(--sidebarcolor) !important;
+		   }
+
+		   /* ============================================== */
+		   /* RESPONSIVE                                    */
 		   /* ============================================== */
 
 		   @media (max-width: 991px) {
-		   	#menubar {
-		   		transform: translateX(-260px);
-		   		transition: transform 0.3s ease;
+		   	body:not(.sidebar-expanded) #menubar {
+		   		transform: translateX(-64px) !important;
 		   	}
 
-		   	#menubar.open,
-		   	body.menubar-visible #menubar {
-		   		transform: translateX(0);
+		   	body.sidebar-expanded #menubar {
+		   		transform: translateX(0) !important;
 		   	}
 
-		   	#base {
-		   		padding-left: 0;
+		   	body:not(.sidebar-expanded) #base {
+		   		padding-left: 0 !important;
 		   	}
 
-		   	.header-fixed #header {
-		   		left: 0;
-		   		width: 100%;
+		   	body:not(.sidebar-expanded) .header-fixed #header {
+		   		left: 0 !important;
+		   		width: 100% !important;
 		   	}
 		   }

@@ -14411,13 +14411,25 @@
 		   #main-menu>li.active>a,
 		   .gui-controls>li.active>a,
 		   .mainSideMenu>li.active>a {
-		   	background: rgba(255, 255, 255, 0.15) !important;
+		   	background: rgba(244, 136, 38, 0.15) !important;
 		   	color: #ffffff !important;
 		   	font-weight: 600 !important;
 		   	position: relative !important;
+		   	border-left: 3px solid #F48826 !important;
+		   	border-radius: 0 8px 8px 0 !important;
 		   }
 
-		   #main-menu>li>a.active::before,
+		   /* Active item icon highlight */
+		   #main-menu>li.active>a i,
+		   .gui-controls>li.active>a i,
+		   .mainSideMenu>li.active>a i,
+		   #main-menu>li.active>a img,
+		   .gui-controls>li.active>a img,
+		   .mainSideMenu>li.active>a img {
+		   	color: #F48826 !important;
+		   	filter: none !important;
+		   }
+
 		   .gui-controls>li>a.active::before,
 		   .mainSideMenu>li>a.active::before,
 		   .mainSideMenu .nav-link.active::before {

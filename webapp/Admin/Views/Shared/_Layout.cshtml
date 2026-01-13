@@ -197,16 +197,12 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
         <header id="header">
 
       <div class="page-header-box">
-            <div style=" background: red !important;">
-          <a class="btn btn-icon-toggle btn-default menubar-toggle" href="javascript:void(0);" onclick="document.body.classList.toggle('sidebar-expanded'); localStorage.setItem('sidebarExpanded', document.body.classList.contains('sidebar-expanded')); return false;">
-            <i class="fa fa-bars"></i>
-          </a>
-        </div>
-
- 
-<i class="fa fa-bars"></i>
-</a>
-           
+        
+            <li>
+                <a href="#" class="logo-item navigatestartupurl">
+                    <img src="~/images/logo.png" alt="LOGO" />
+                </a>
+            </li>
           <h1><a href="javascript:void(0);" onclick="window.location.href = document.referrer"><i class="fa fa-angle-left" aria-hidden="true"></i></a>@ViewBag.Title</h1>
           <div class="page-header-menu-section">
            
@@ -251,11 +247,7 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
    
     <div id="menubar" class="menubar">
       <div class="menubar-fixed-panel">
-                <li>
-                    <a href="#" class="logo-item navigatestartupurl">
-                        <img src="~/images/logo.png" alt="LOGO" />
-                    </a>
-                </li>
+              
    
       </div>
       <div class="menubar-scroll-panel">

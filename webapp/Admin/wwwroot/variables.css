@@ -1,110 +1,164 @@
 :root {
-    /* ========== FONT SETTINGS ========== */
-    --font-family: 'Roboto', sans-serif; /* Clean, modern font */
-    /* ========== SIDEBAR SETTINGS ========== */
-    --sidebar: linear-gradient(to bottom, #0d72ba 29%, #0d72ba 70%); /* Dark Navy Blue for the sidebar */
-    --sidebarcolor: #ffffff; /* Soft White for text */
-    --sidebaractivecolor: #ffffff; /* Vivid Blue for active state */
-    --sidebaricon: #000000; /* White icons */
-    --sidebariconbg: #ffffff; /* Vivid Blue for icon background */
-    --sidebarsubmenubgcolor: #ffffff; /* Pure White for submenus */
-    --sidebarsubmenucolor: #0A164C; /* Vivid Blue for submenu text */
-    /* ========== HEADER SETTINGS ========== */
-    --Header: #fff !important; /* Royal Blue for header background */
-    --Headertext: #0D72BA; /* White text */
-    --HeaderShadow: box-shadow: 0px 4px 12px 0px rgba(76, 126, 166, 0.3); /* Soft Blue Shadow */
-    --headerprofilecolor: #EAEDED; /* Light Gray for profile icon background */
-    /* ========== TABLE SETTINGS ========== */
-    --tableheader: #005aaa17; /* Light Gray for Table Header */
-    --tablecolor: #000; /* White */
-    --tabelsecoundaybgcolor: #F3F6F9; /* Soft Gray-Blue for alternate row background */
-    /* ========== BORDER SETTINGS ========== */
-    --border-top: 1px solid #fff; /* Light Steel Blue for border top */
-    --border-bottom: 1px solid #fff; /* Light Steel Blue for border bottom */
-    --border-right: 1px solid #fff; /* Light Steel Blue for border right */
-    --border-left: 1px solid #fff; /* Light Steel Blue for border left */
-    --border-primary: 1px solid #F48826; /* Light Steel Blue for primary borders */
-    /* ========== BACKGROUND & LABEL SETTINGS ========== */
-    --bgwhite: #FFFFFF; /* Pure White */
-    --labelcolor: #000; /* Black for labels */
-    --tablelink: #0645AD;
-    /* ========== TEXT COLOR SETTINGS ========== */
-    --colorwhite: #FFFFFF; /* White */
-    --colorblack: #0093E6; /* Vivid Blue for primary text color */
-    /* ========== FONT SIZE & WEIGHT ========== */
-    --font-13: 13px;
-    --font-14: 14px;
-    --font-15: 15px;
-    --font-16: 16px;
-    --font-20: 20px;
-    --font-22: 22px;
-    --font-weight-400: 400;
-    --font-weight-600: 600;
-    --font-weight-700: 700;
-    --font-weight-800: 800;
-    /* ========== SPACING SETTINGS ========== */
-    --padding-0: 0px;
-    --padding-10: 10px;
-    --padding-20: 20px;
-    --margin-top-0: 0px;
-    --margin-bottom-0: 0px;
-    --margin-right-0: 0px;
-    --margin-left-0: 0px;
-    /* ========== BORDER RADIUS SETTINGS ========== */
-    --border-radius-0: 0px;
-    --border-radius-4: 4px;
-    --border-radius-5: 5px;
-    --border-radius-10: 10px;
-    /* ========== BORDER SETTINGS ========== */
-    --border-0: 0px;
-    /* ========== BACKGROUND SETTINGS ========== */
-    --background-color: transparent; /* Transparent Background */
-    /* ========== BUTTON SETTINGS ========== */
-    --btnprimary: #F48826; /* Vivid Blue */
-    --btncolor: #fff; /* White */
-    --btnsecoundary: #FFFFFF; /* Light Gray for secondary buttons */
-    --btnsecoundarycolor: #F48826; /* Vivid Blue for secondary button text */
-    --Addbtnbackground: #F48826; /* Royal Blue */
-    /* ========== FORM SETTINGS ========== */
-    --input-form: 1px solid #A1B8D3; /* Light Steel Blue for input fields */
-    /* ========== CARD SETTINGS ========== */
-    --cardcolor: #FFFFFF; /* White */
-    --cardshadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; /* Soft Blue shadow */
-    --card-head-header: #3C73A8; /* Royal Blue for card header */
-    /* ========== ICON SETTINGS ========== */
-    --iconprimary: #000; /* Vivid Blue */
-    --actionicon: #2F4F75; /* Dark Slate Blue */
-    /* ========== TOGGLE SETTINGS ========== */
-    --tooglecolor: #F48826; /* Vivid Blue */
-    /* ========== PAGINATION SETTINGS ========== */
-    --paginate-count-button: #3C73A8; /* Royal Blue for pagination buttons */
-    /* ========== FILTER SETTINGS ========== */
-    --filterbg: #E5E8F1; /* Light Gray-Blue for filter background */
-    --bgfliterwhite: #FFFFFF; /* White for filter background */
-    /* ========== ALERT SETTINGS ========== */
-    --swalcolor: #0D72BA; /* Soft Red for alerts */
-    /* ========== SCROLLBAR SETTINGS ========== */
-    --scrollbarcolor: #F48826; /* Light Grayish Blue for scrollbar */
-    --scrollbarwidth: 5px; /* Scrollbar Width */
-    --scrollbarheight: 2px; /* Scrollbar Height */
-    /* ========== TAB SETTINGS ========== */
-    --tab-card-bg: #F8FAFC; /* Lightest Gray for tabs */
-    --tab-border-radius: 5px; /* Tab Border Radius */
-    --tab-height: 1px; /* Tab Height */
-    /* ========== Z-INDEX SETTINGS ========== */
-    --z-index-1: 1;
-    /* ========== DEPENDENT TABLE SETTINGS ========== */
-    --Dependtableheader: #E6F4FD; /* Royal Blue */
-    --Dependtablecolor: #FFFFFF; /* White */
-    --Dependalternativecolor: rgb(177 188 197 / 20%); /* Light Muted Blue */
-    /* ========== TABLE border ========== */
-    /* ========== BUTTON hover SETTINGS ========== */
-    --btnprimaryhover: #F48826;
-    --btncolorhover: #ffffff;
-    --border-primaryhover: 1px solid #F48826; /* Medium dark border */
-    --btnsecoundaryhover: #fff; /* Light Gray for secondary buttons */
-    --btnsecoundarycolorhover: #F48826; /* Vivid Blue for secondary button text */
-    --Addbtnbackgroundhover: #fff; /* Royal Blue */
-    --colorwhite: #fff;
-      --checkbox:#F48826;
+  /* ========== FONT SETTINGS ========== */
+  --font-family: 'Roboto', sans-serif;
+  /* Clean, modern font */
+  /* ========== SIDEBAR SETTINGS ========== */
+  --sidebar: linear-gradient(180deg, #1a1f2e 0%, #252b3b 50%, #1a1f2e 100%);
+  /* Modern Dark Charcoal/Navy gradient */
+  --sidebarcolor: rgba(255, 255, 255, 0.9);
+  /* Soft White for text */
+  --sidebaractivecolor: #F48826;
+  /* Orange for active state - matches app accent */
+  --sidebaricon: rgba(255, 255, 255, 0.85);
+  /* Light icons */
+  --sidebariconbg: rgba(255, 255, 255, 0.1);
+  /* Subtle icon background */
+  --sidebarsubmenubgcolor: rgba(0, 0, 0, 0.2);
+  /* Dark transparent for submenus */
+  --sidebarsubmenucolor: rgba(255, 255, 255, 0.8);
+  /* Light text for submenu items */
+  /* ========== HEADER SETTINGS ========== */
+  --Header: #fff !important;
+  /* Royal Blue for header background */
+  --Headertext: #0D72BA;
+  /* White text */
+  --HeaderShadow: box-shadow: 0px 4px 12px 0px rgba(76, 126, 166, 0.3);
+  /* Soft Blue Shadow */
+  --headerprofilecolor: #EAEDED;
+  /* Light Gray for profile icon background */
+  /* ========== TABLE SETTINGS ========== */
+  --tableheader: #005aaa17;
+  /* Light Gray for Table Header */
+  --tablecolor: #000;
+  /* White */
+  --tabelsecoundaybgcolor: #F3F6F9;
+  /* Soft Gray-Blue for alternate row background */
+  /* ========== BORDER SETTINGS ========== */
+  --border-top: 1px solid #fff;
+  /* Light Steel Blue for border top */
+  --border-bottom: 1px solid #fff;
+  /* Light Steel Blue for border bottom */
+  --border-right: 1px solid #fff;
+  /* Light Steel Blue for border right */
+  --border-left: 1px solid #fff;
+  /* Light Steel Blue for border left */
+  --border-primary: 1px solid #F48826;
+  /* Light Steel Blue for primary borders */
+  /* ========== BACKGROUND & LABEL SETTINGS ========== */
+  --bgwhite: #FFFFFF;
+  /* Pure White */
+  --labelcolor: #000;
+  /* Black for labels */
+  --tablelink: #0645AD;
+  /* ========== TEXT COLOR SETTINGS ========== */
+  --colorwhite: #FFFFFF;
+  /* White */
+  --colorblack: #0093E6;
+  /* Vivid Blue for primary text color */
+  /* ========== FONT SIZE & WEIGHT ========== */
+  --font-13: 13px;
+  --font-14: 14px;
+  --font-15: 15px;
+  --font-16: 16px;
+  --font-20: 20px;
+  --font-22: 22px;
+  --font-weight-400: 400;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --font-weight-800: 800;
+  /* ========== SPACING SETTINGS ========== */
+  --padding-0: 0px;
+  --padding-10: 10px;
+  --padding-20: 20px;
+  --margin-top-0: 0px;
+  --margin-bottom-0: 0px;
+  --margin-right-0: 0px;
+  --margin-left-0: 0px;
+  /* ========== BORDER RADIUS SETTINGS ========== */
+  --border-radius-0: 0px;
+  --border-radius-4: 4px;
+  --border-radius-5: 5px;
+  --border-radius-10: 10px;
+  /* ========== BORDER SETTINGS ========== */
+  --border-0: 0px;
+  /* ========== BACKGROUND SETTINGS ========== */
+  --background-color: transparent;
+  /* Transparent Background */
+  /* ========== BUTTON SETTINGS ========== */
+  --btnprimary: #F48826;
+  /* Vivid Blue */
+  --btncolor: #fff;
+  /* White */
+  --btnsecoundary: #FFFFFF;
+  /* Light Gray for secondary buttons */
+  --btnsecoundarycolor: #F48826;
+  /* Vivid Blue for secondary button text */
+  --Addbtnbackground: #F48826;
+  /* Royal Blue */
+  /* ========== FORM SETTINGS ========== */
+  --input-form: 1px solid #A1B8D3;
+  /* Light Steel Blue for input fields */
+  /* ========== CARD SETTINGS ========== */
+  --cardcolor: #FFFFFF;
+  /* White */
+  --cardshadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  /* Soft Blue shadow */
+  --card-head-header: #3C73A8;
+  /* Royal Blue for card header */
+  /* ========== ICON SETTINGS ========== */
+  --iconprimary: #000;
+  /* Vivid Blue */
+  --actionicon: #2F4F75;
+  /* Dark Slate Blue */
+  /* ========== TOGGLE SETTINGS ========== */
+  --tooglecolor: #F48826;
+  /* Vivid Blue */
+  /* ========== PAGINATION SETTINGS ========== */
+  --paginate-count-button: #3C73A8;
+  /* Royal Blue for pagination buttons */
+  /* ========== FILTER SETTINGS ========== */
+  --filterbg: #E5E8F1;
+  /* Light Gray-Blue for filter background */
+  --bgfliterwhite: #FFFFFF;
+  /* White for filter background */
+  /* ========== ALERT SETTINGS ========== */
+  --swalcolor: #0D72BA;
+  /* Soft Red for alerts */
+  /* ========== SCROLLBAR SETTINGS ========== */
+  --scrollbarcolor: #F48826;
+  /* Light Grayish Blue for scrollbar */
+  --scrollbarwidth: 5px;
+  /* Scrollbar Width */
+  --scrollbarheight: 2px;
+  /* Scrollbar Height */
+  /* ========== TAB SETTINGS ========== */
+  --tab-card-bg: #F8FAFC;
+  /* Lightest Gray for tabs */
+  --tab-border-radius: 5px;
+  /* Tab Border Radius */
+  --tab-height: 1px;
+  /* Tab Height */
+  /* ========== Z-INDEX SETTINGS ========== */
+  --z-index-1: 1;
+  /* ========== DEPENDENT TABLE SETTINGS ========== */
+  --Dependtableheader: #E6F4FD;
+  /* Royal Blue */
+  --Dependtablecolor: #FFFFFF;
+  /* White */
+  --Dependalternativecolor: rgb(177 188 197 / 20%);
+  /* Light Muted Blue */
+  /* ========== TABLE border ========== */
+  /* ========== BUTTON hover SETTINGS ========== */
+  --btnprimaryhover: #F48826;
+  --btncolorhover: #ffffff;
+  --border-primaryhover: 1px solid #F48826;
+  /* Medium dark border */
+  --btnsecoundaryhover: #fff;
+  /* Light Gray for secondary buttons */
+  --btnsecoundarycolorhover: #F48826;
+  /* Vivid Blue for secondary button text */
+  --Addbtnbackgroundhover: #fff;
+  /* Royal Blue */
+  --colorwhite: #fff;
+  --checkbox: #F48826;
 }

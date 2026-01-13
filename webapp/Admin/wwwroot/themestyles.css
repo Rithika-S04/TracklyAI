@@ -14501,11 +14501,23 @@
 		   	cursor: pointer !important;
 		   }
 
-		   /* Logo Item - Hide ugly styling */
+		   /* Logo Item - Show in sidebar */
 		   #main-menu>li:first-child>a,
 		   .gui-controls>li:first-child>a.logo-item,
 		   .mainSideMenu>li:first-child>a.logo-item {
-		   	display: none !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: center !important;
+		   	padding: 10px !important;
+		   }
+
+		   /* Logo image styling */
+		   #main-menu>li:first-child>a img,
+		   .gui-controls>li:first-child>a.logo-item img,
+		   .mainSideMenu>li:first-child>a.logo-item img {
+		   	max-height: 40px !important;
+		   	width: auto !important;
+		   	object-fit: contain !important;
 		   }
 
 
@@ -14905,13 +14917,19 @@
 		   /* RESPONSIVE                                    */
 		   /* ============================================== */
 
+		   /* Tablet and below */
 		   @media (max-width: 991px) {
+
+		   	/* Collapsed: Hide sidebar off-screen */
 		   	body:not(.sidebar-expanded) #menubar {
-		   		transform: translateX(-64px) !important;
+		   		transform: translateX(-100%) !important;
+		   		width: 260px !important;
 		   	}
 
 		   	body.sidebar-expanded #menubar {
 		   		transform: translateX(0) !important;
+		   		z-index: 10001 !important;
+		   		box-shadow: 5px 0 20px rgba(0, 0, 0, 0.3) !important;
 		   	}
 
 		   	body:not(.sidebar-expanded) #base {
@@ -14921,5 +14939,49 @@
 		   	body:not(.sidebar-expanded) .header-fixed #header {
 		   		left: 0 !important;
 		   		width: 100% !important;
+		   	}
+
+		   	/* On mobile, expanded sidebar overlays content */
+		   	body.sidebar-expanded #base {
+		   		padding-left: 0 !important;
+		   	}
+
+		   	body.sidebar-expanded .header-fixed #header {
+		   		left: 0 !important;
+		   		width: 100% !important;
+		   	}
+
+		   	/* Disable hover-to-expand on mobile/tablet */
+		   	body:not(.sidebar-expanded) #menubar:hover {
+		   		transform: translateX(-100%) !important;
+		   		width: 260px !important;
+		   	}
+		   }
+
+		   /* Mobile only - Show hamburger button for toggle */
+		   @media (max-width: 767px) {
+		   	.menubar-toggle {
+		   		display: flex !important;
+		   		position: fixed !important;
+		   		top: 10px !important;
+		   		left: 10px !important;
+		   		z-index: 10002 !important;
+		   		background: var(--sidebar) !important;
+		   		border-radius: 50% !important;
+		   		width: 44px !important;
+		   		height: 44px !important;
+		   		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+		   	}
+
+		   	/* Backdrop overlay when sidebar is open on mobile */
+		   	body.sidebar-expanded::after {
+		   		content: '';
+		   		position: fixed;
+		   		top: 0;
+		   		left: 0;
+		   		right: 0;
+		   		bottom: 0;
+		   		background: rgba(0, 0, 0, 0.5);
+		   		z-index: 10000;
 		   	}
 		   }

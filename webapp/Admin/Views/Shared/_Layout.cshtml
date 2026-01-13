@@ -197,7 +197,13 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
         <header id="header">
 
       <div class="page-header-box">
-<a class="btn btn-icon-toggle menubar-toggle" data-toggle="menubar" href="javascript:void(0);">
+            <div style=" background: red !important;">
+          <a class="btn btn-icon-toggle btn-default menubar-toggle" href="javascript:void(0);" onclick="document.body.classList.toggle('sidebar-expanded'); localStorage.setItem('sidebarExpanded', document.body.classList.contains('sidebar-expanded')); return false;">
+            <i class="fa fa-bars"></i>
+          </a>
+        </div>
+
+ 
 <i class="fa fa-bars"></i>
 </a>
            
@@ -245,21 +251,17 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
    
     <div id="menubar" class="menubar">
       <div class="menubar-fixed-panel">
-        <div>
-          <a class="btn btn-icon-toggle btn-default menubar-toggle" href="javascript:void(0);" onclick="document.body.classList.toggle('sidebar-expanded'); localStorage.setItem('sidebarExpanded', document.body.classList.contains('sidebar-expanded')); return false;">
-            <i class="fa fa-bars"></i>
-          </a>
-        </div>
-         
+                <li>
+                    <a href="#" class="logo-item navigatestartupurl">
+                        <img src="~/images/logo.png" alt="LOGO" />
+                    </a>
+                </li>
+   
       </div>
       <div class="menubar-scroll-panel">
        
         <ul id="main-menu" class="gui-controls mainSideMenu">
-          <li>
-            <a href="#" class="logo-item navigatestartupurl">
-              <img src="~/images/logo.png" alt="LOGO"/>
-            </a>
-          </li>
+         
           
             
         </ul>
@@ -297,53 +299,97 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
 <!-- Sidebar Hover-to-Expand Script -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // HOVER to expand sidebar (no button click needed)
         var menubar = document.getElementById('menubar');
-        if (menubar) {
-            // On hover, add sidebar-expanded temporarily
-            menubar.addEventListener('mouseenter', function() {
-                document.body.classList.add('sidebar-expanded');
-                
-                // Restore active menu's submenu visibility
-                setTimeout(function() {
-                    $('#main-menu > li').each(function() {
-                        var $li = $(this);
-                        var $submenu = $li.find('> ul, > .submenu');
-                        if ($submenu.length > 0 && ($li.hasClass('active') || $li.hasClass('open'))) {
-                            $li.addClass('open');
-                            $submenu.show();
-                        }
-                    });
-                }, 50);
-            });
-            
-            // On mouse leave, remove sidebar-expanded
-            menubar.addEventListener('mouseleave', function() {
-                document.body.classList.remove('sidebar-expanded');
-            });
-        }
-    });
-    
-    // Also handle via jQuery if available (for framework compatibility)
-    $(document).ready(function() {
-        // HOVER to expand sidebar
-        $('#menubar').on('mouseenter', function() {
-            $('body').addClass('sidebar-expanded');
-            
-            // Restore active menu's submenu when sidebar expands (with small delay for DOM update)
+        
+        // Check if it's a touch device (mobile/tablet)
+        var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+        var isMobile = window.innerWidth <= 991;
+        
+        // Function to restore active menu's submenu
+        function restoreActiveMenu() {
             setTimeout(function() {
-                // Find any li with active or open class that has a submenu
                 $('#main-menu > li').each(function() {
                     var $li = $(this);
                     var $submenu = $li.find('> ul, > .submenu');
                     if ($submenu.length > 0 && ($li.hasClass('active') || $li.hasClass('open'))) {
                         $li.addClass('open');
-                        $submenu.show(); // Simply show the submenu
+                        $submenu.show();
                     }
                 });
             }, 50);
-        }).on('mouseleave', function() {
-            $('body').removeClass('sidebar-expanded');
+        }
+        
+        if (menubar && !isTouchDevice && !isMobile) {
+            // DESKTOP: HOVER to expand sidebar
+            menubar.addEventListener('mouseenter', function() {
+                document.body.classList.add('sidebar-expanded');
+                restoreActiveMenu();
+            });
+            
+            menubar.addEventListener('mouseleave', function() {
+                document.body.classList.remove('sidebar-expanded');
+            });
+        }
+        
+        // MOBILE/TABLET: Click hamburger to toggle
+        var toggleBtn = document.querySelector('.menubar-toggle');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                document.body.classList.toggle('sidebar-expanded');
+                if (document.body.classList.contains('sidebar-expanded')) {
+                    restoreActiveMenu();
+                }
+            });
+        }
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 991 && document.body.classList.contains('sidebar-expanded')) {
+                if (menubar && !menubar.contains(e.target) && !e.target.closest('.menubar-toggle')) {
+                    document.body.classList.remove('sidebar-expanded');
+                }
+            }
+        });
+    });
+    
+    // Also handle via jQuery if available (for framework compatibility)
+    $(document).ready(function() {
+        var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+        var isMobile = $(window).width() <= 991;
+        
+        function restoreActiveMenu() {
+            setTimeout(function() {
+                $('#main-menu > li').each(function() {
+                    var $li = $(this);
+                    var $submenu = $li.find('> ul, > .submenu');
+                    if ($submenu.length > 0 && ($li.hasClass('active') || $li.hasClass('open'))) {
+                        $li.addClass('open');
+                        $submenu.show();
+                    }
+                });
+            }, 50);
+        }
+        
+        if (!isTouchDevice && !isMobile) {
+            // DESKTOP: HOVER to expand sidebar
+            $('#menubar').on('mouseenter', function() {
+                $('body').addClass('sidebar-expanded');
+                restoreActiveMenu();
+            }).on('mouseleave', function() {
+                $('body').removeClass('sidebar-expanded');
+            });
+        }
+        
+        // MOBILE/TABLET: Click hamburger to toggle
+        $(document).on('click', '.menubar-toggle', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $('body').toggleClass('sidebar-expanded');
+            if ($('body').hasClass('sidebar-expanded')) {
+                restoreActiveMenu();
+            }
         });
         
         // SUBMENU TOGGLE - Handled by existing handler in script below (menu items still toggleable via click)
@@ -867,9 +913,9 @@ allowEnterKey: false
     var parent = menuScroller.parent();
 
     // Add the scroller wrapper
-    if (parent.hasClass('nano-content') === false) {
-      menuScroller.wrap('<div class="nano"><div class="nano-content"></div></div>');
-    }
+    // if (parent.hasClass('nano-content') === false) {
+    //   menuScroller.wrap('<div class="nano"><div class="nano-content"></div></div>');
+    // }
 
     // Set the correct height
     var height = $(window).height() - menu.position().top - menu.find('.nano').position().top;

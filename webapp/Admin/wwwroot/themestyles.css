@@ -4871,9 +4871,10 @@
 		   	opacity: 0.7;
 		   }
 
-		   .mainSideMenu .nav-item.open>.nav-link .arrow,
-		   .mainSideMenu .nav-item.active>.nav-link .arrow {
+		   .mainSideMenu .nav-item.open>.nav-link .arrow i,
+		   .mainSideMenu .nav-item.active>.nav-link .arrow i {
 		   	transform: rotate(90deg);
+		   	display: inline-block;
 		   }
 
 		   .mainSideMenu .submenu {
@@ -14478,6 +14479,15 @@
 		   	opacity: 0.6 !important;
 		   	transition: transform 0.2s ease !important;
 		   	flex-shrink: 0 !important;
+		   	pointer-events: auto !important;
+		   	cursor: pointer !important;
+		   }
+
+		   .mainSideMenu .arrow i,
+		   .gui-controls .arrow i,
+		   #main-menu .arrow i {
+		   	pointer-events: auto !important;
+		   	cursor: pointer !important;
 		   }
 
 		   /* Logo Item - Hide ugly styling */
@@ -14780,6 +14790,10 @@
 		   	font-size: 18px !important;
 		   	transition: background 0.2s ease !important;
 		   	margin: 0 auto !important;
+		   	/* Ensure clickability */
+		   	pointer-events: auto !important;
+		   	z-index: 9999 !important;
+		   	position: relative !important;
 		   }
 
 		   .menubar-toggle:hover,
@@ -14790,6 +14804,8 @@
 		   .menubar-toggle i,
 		   .sidebar-toggle-btn i {
 		   	color: var(--sidebarcolor) !important;
+		   	pointer-events: none !important;
+		   	/* Let clicks pass through to parent */
 		   }
 
 		   /* ============================================== */

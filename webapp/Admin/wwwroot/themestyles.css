@@ -14774,6 +14774,88 @@
 		   }
 
 		   /* ============================================== */
+		   /* HOVER TO EXPAND SIDEBAR                       */
+		   /* ============================================== */
+
+		   /* When NOT expanded and hovering on sidebar, expand it */
+		   body:not(.sidebar-expanded) #menubar:hover {
+		   	width: 260px !important;
+		   	min-width: 260px !important;
+		   	max-width: 260px !important;
+		   	z-index: 10000 !important;
+		   }
+
+		   body:not(.sidebar-expanded) #menubar:hover .nano,
+		   body:not(.sidebar-expanded) #menubar:hover .nano-content,
+		   body:not(.sidebar-expanded) #menubar:hover .menubar-scroll-panel,
+		   body:not(.sidebar-expanded) #menubar:hover .mainSideMenu,
+		   body:not(.sidebar-expanded) #menubar:hover .gui-controls {
+		   	width: 100% !important;
+		   	min-width: 100% !important;
+		   	max-width: 260px !important;
+		   	overflow-x: visible !important;
+		   }
+
+		   /* Hover: SHOW text labels */
+		   body:not(.sidebar-expanded) #menubar:hover .nav-link>span,
+		   body:not(.sidebar-expanded) #menubar:hover .nav-link .title,
+		   body:not(.sidebar-expanded) #menubar:hover .gui-controls>li>a>span,
+		   body:not(.sidebar-expanded) #menubar:hover .gui-controls>li>a>.title,
+		   body:not(.sidebar-expanded) #menubar:hover .mainSideMenu .title {
+		   	display: inline-block !important;
+		   	opacity: 1 !important;
+		   	width: auto !important;
+		   	visibility: visible !important;
+		   }
+
+		   /* Hover: SHOW arrows */
+		   body:not(.sidebar-expanded) #menubar:hover .nav-link .arrow,
+		   body:not(.sidebar-expanded) #menubar:hover .has-submenu .arrow,
+		   body:not(.sidebar-expanded) #menubar:hover .has-dropdown .arrow,
+		   body:not(.sidebar-expanded) #menubar:hover .mainSideMenu .arrow {
+		   	display: inline-block !important;
+		   	visibility: visible !important;
+		   	margin-left: auto !important;
+		   }
+
+		   /* Hover: Restore list items to full width */
+		   body:not(.sidebar-expanded) #menubar:hover .mainSideMenu>li,
+		   body:not(.sidebar-expanded) #menubar:hover .gui-controls>li {
+		   	width: 100% !important;
+		   	justify-content: flex-start !important;
+		   }
+
+		   /* Hover: Align icons left with text */
+		   body:not(.sidebar-expanded) #menubar:hover .nav-link,
+		   body:not(.sidebar-expanded) #menubar:hover .gui-controls>li>a,
+		   body:not(.sidebar-expanded) #menubar:hover .mainSideMenu>li>a {
+		   	justify-content: flex-start !important;
+		   	padding: 12px 16px !important;
+		   	width: 100% !important;
+		   	min-width: auto !important;
+		   	max-width: 100% !important;
+		   }
+
+		   body:not(.sidebar-expanded) #menubar:hover .nav-link i,
+		   body:not(.sidebar-expanded) #menubar:hover .nav-link img,
+		   body:not(.sidebar-expanded) #menubar:hover .gui-controls>li>a i,
+		   body:not(.sidebar-expanded) #menubar:hover .gui-controls>li>a img {
+		   	margin-right: 12px !important;
+		   }
+
+		   /* Hover: Show submenus if parent is open */
+		   body:not(.sidebar-expanded) #menubar:hover .submenu,
+		   body:not(.sidebar-expanded) #menubar:hover li.open>.submenu,
+		   body:not(.sidebar-expanded) #menubar:hover li.active>.submenu {
+		   	/* Submenus are controlled by JS, but allow them to show on hover */
+		   }
+
+		   /* Hover: Fixed panel styling */
+		   body:not(.sidebar-expanded) #menubar:hover .menubar-fixed-panel {
+		   	width: 100% !important;
+		   }
+
+		   /* ============================================== */
 		   /* TOGGLE BUTTON STYLING                         */
 		   /* ============================================== */
 

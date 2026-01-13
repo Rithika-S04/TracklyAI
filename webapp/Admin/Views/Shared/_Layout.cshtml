@@ -294,64 +294,59 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
 			}
      </script>
 
-<!-- Sidebar Toggle Script -->
+<!-- Sidebar Hover-to-Expand Script -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Get the toggle button
-        var toggleBtn = document.querySelector('.menubar-toggle');
-        if (toggleBtn) {
-            toggleBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation(); // Stop event from bubbling up
+        // HOVER to expand sidebar (no button click needed)
+        var menubar = document.getElementById('menubar');
+        if (menubar) {
+            // On hover, add sidebar-expanded temporarily
+            menubar.addEventListener('mouseenter', function() {
+                document.body.classList.add('sidebar-expanded');
                 
-                // Toggle the sidebar-expanded class on body
-                document.body.classList.toggle('sidebar-expanded');
-                
-                // Store preference in localStorage
-                if (document.body.classList.contains('sidebar-expanded')) {
-                    localStorage.setItem('sidebarExpanded', 'true');
-                } else {
-                    localStorage.setItem('sidebarExpanded', 'false');
-                }
-            });
-        }
-        
-        // Restore sidebar state from localStorage
-        var savedState = localStorage.getItem('sidebarExpanded');
-        if (savedState === 'true') {
-            document.body.classList.add('sidebar-expanded');
-        }
-    });
-    
-    // Also handle via jQuery if available (for framework compatibility)
-    $(document).ready(function() {
-        // Sidebar toggle button handler
-        $(document).on('click', '.menubar-toggle', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            $('body').toggleClass('sidebar-expanded');
-            
-            if ($('body').hasClass('sidebar-expanded')) {
-                localStorage.setItem('sidebarExpanded', 'true');
-                
-                // Restore active menu's submenu when sidebar expands (with small delay for DOM update)
+                // Restore active menu's submenu visibility
                 setTimeout(function() {
-                    // Find any li with active or open class that has a submenu
                     $('#main-menu > li').each(function() {
                         var $li = $(this);
                         var $submenu = $li.find('> ul, > .submenu');
                         if ($submenu.length > 0 && ($li.hasClass('active') || $li.hasClass('open'))) {
                             $li.addClass('open');
-                            $submenu.show(); // Simply show the submenu
+                            $submenu.show();
                         }
                     });
-                }, 150);
-            } else {
-                localStorage.setItem('sidebarExpanded', 'false');
-            }
+                }, 50);
+            });
+            
+            // On mouse leave, remove sidebar-expanded
+            menubar.addEventListener('mouseleave', function() {
+                document.body.classList.remove('sidebar-expanded');
+            });
+        }
+    });
+    
+    // Also handle via jQuery if available (for framework compatibility)
+    $(document).ready(function() {
+        // HOVER to expand sidebar
+        $('#menubar').on('mouseenter', function() {
+            $('body').addClass('sidebar-expanded');
+            
+            // Restore active menu's submenu when sidebar expands (with small delay for DOM update)
+            setTimeout(function() {
+                // Find any li with active or open class that has a submenu
+                $('#main-menu > li').each(function() {
+                    var $li = $(this);
+                    var $submenu = $li.find('> ul, > .submenu');
+                    if ($submenu.length > 0 && ($li.hasClass('active') || $li.hasClass('open'))) {
+                        $li.addClass('open');
+                        $submenu.show(); // Simply show the submenu
+                    }
+                });
+            }, 50);
+        }).on('mouseleave', function() {
+            $('body').removeClass('sidebar-expanded');
         });
         
-        // SUBMENU TOGGLE - Removed, handled by existing handler in script below (at line ~848)
+        // SUBMENU TOGGLE - Handled by existing handler in script below (menu items still toggleable via click)
     });
 </script>
   <script src="~/js/spin.min.js"></script>

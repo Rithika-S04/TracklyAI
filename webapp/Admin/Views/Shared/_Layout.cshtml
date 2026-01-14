@@ -203,7 +203,21 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
                     <i class="fa fa-bars"></i>
                 </a>
             </li>
+            <!-- Logo for Top Nav Mode -->
+            <a href="#" class="logo-item" style="display:none;">
+               <img src="~/images/logo.png" alt="LOGO" style="height:32px; margin-right:10px;" />
+            </a>
+            
           <h1><a href="javascript:void(0);" onclick="window.location.href = document.referrer"><i class="fa fa-angle-left" aria-hidden="true"></i></a>@ViewBag.Title</h1>
+          
+          <!-- Top Navigation Menu Container with Scroll Arrows -->
+          <div class="top-nav-wrapper" style="display:none;">
+              <button class="nav-scroll-btn left" onclick="scrollTopMenu(-200)"><i class="fa fa-chevron-left"></i></button>
+              <div class="top-menu-scroll-container">
+                  <ul class="header-nav mainTopMenu"></ul>
+              </div>
+              <button class="nav-scroll-btn right" onclick="scrollTopMenu(200)"><i class="fa fa-chevron-right"></i></button>
+          </div>
           <div class="page-header-menu-section">
            
             <ul class="header-nav header-nav-profile">
@@ -220,6 +234,7 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
                 <ul class="dropdown-menu animation-dock">
                 <li><a href="@Url.Action("UpdateProfile", "users")?usersid=@Context.Session.GetString("TracklyAiloginUserID")"><i class="material-icons profile-icon">account_circle</i> My profile</a></li>
                 <li><a href="@Url.Action("ChangePassword", "users")?usersid=@Context.Session.GetString("TracklyAiloginUserID")"><i class="material-icons profile-icon">vpn_key</i> Change Password</a></li>
+                <li><a href="javascript:void(0);" onclick="toggleLayout()"><i class="material-icons profile-icon">view_quilt</i> Switch Layout</a></li>
                 <li><a class="craftmyApp_logout_btn" href="@Url.Action("Logout","users")"><i class="material-icons profile-icon icon-logout">power_settings_new</i> Logout</a></li>
                 </ul>
                     
@@ -1514,4 +1529,205 @@ $(window).load(function () {
 </body>
 
 </html>
+
+<script>
+    function toggleLayout() {
+        var body = document.body;
+        if (body.classList.contains('layout-top-nav')) {
+            body.classList.remove('layout-top-nav');
+            localStorage.setItem('layoutPreference', 'sidebar');
+            // Trigger resize to fix any layout glitches
+            $(window).trigger('resize');
+        } else {
+            body.classList.add('layout-top-nav');
+            localStorage.setItem('layoutPreference', 'top-nav');
+            $(window).trigger('resize');
+        }
+    }
+    
+    // Apply layout preference on load
+    (function() {
+        var pref = localStorage.getItem('layoutPreference');
+        if (pref === 'top-nav') {
+            document.body.classList.add('layout-top-nav');
+        }
+    })();
+    
+    /* DOM Reordering Logic for Top Nav */
+    function reorderTopNavItems() {
+        if ($('body').hasClass('layout-top-nav')) {
+            var $header = $('.headerbar, .main-header').first();
+            var $title = $('.page-header-box');
+            var $menu = $('.top-nav-wrapper');
+            var $logo = $('.logo-item');
+            
+            // Ensure Title is in Header and BEFORE Menu
+            if ($header.length && $title.length && $menu.length) {
+                // If title is not already in header or not before menu
+                if (!$title.parent().is($header) || $title.next()[0] !== $menu[0]) {
+                     $menu.before($title); // Move Title before Menu
+                     $title.addClass('in-header'); // Tag it
+                }
+            }
+        }
+    }
+
+    // Run on Toggle
+    function toggleLayout() {
+        var body = document.body;
+        if (body.classList.contains('layout-top-nav')) {
+            body.classList.remove('layout-top-nav');
+            localStorage.setItem('layoutPreference', 'sidebar');
+            // Allow CSS to handle reset or reload page if needed
+             location.reload(); 
+        } else {
+            body.classList.add('layout-top-nav');
+            localStorage.setItem('layoutPreference', 'top-nav');
+            reorderTopNavItems();
+        }
+        $(window).trigger('resize');
+    }
+
+    // Run on Load
+    $(document).ready(function() {
+        if ($('body').hasClass('layout-top-nav')) {
+            reorderTopNavItems();
+        }
+    });
+    
+    function scrollTopMenu(amount) {
+        var container = document.querySelector('.mainTopMenu');
+        // Actually the container is top-menu-scroll-container
+        if (!container) container = document.querySelector('.top-menu-scroll-container');
+        
+        if (container) {
+            container.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+    }
+
+    /* FIX: Handle Dropdowns in Scrollable Top Menu */
+    $(document).on('shown.bs.dropdown', '.mainTopMenu .dropdown', function (e) {
+        if (!$('body').hasClass('layout-top-nav')) return;
+
+        var $dropdown = $(this).find('.dropdown-menu');
+        var $trigger = $(this).find('[data-toggle="dropdown"]');
+        
+        if ($dropdown.length && $trigger.length) {
+            var offset = $trigger[0].getBoundingClientRect();
+            var dropdownWidth = $dropdown.outerWidth();
+            var triggerWidth = offset.width;
+            
+            // Calculate Left position (Try to Center if trigger is small)
+            var leftPos = offset.left;
+            
+            // If trigger is smaller than dropdown, center it
+            if (triggerWidth < dropdownWidth) {
+                leftPos = offset.left + (triggerWidth / 2) - (dropdownWidth / 2);
+            }
+            
+            // Boundary Check: Ensure it doesn't go off-screen Left
+            if (leftPos < 10) leftPos = 10;
+            
+            // Boundary Check: Ensure it doesn't go off-screen Right
+            var windowWidth = $(window).width();
+            if (leftPos + dropdownWidth > windowWidth - 10) {
+                leftPos = windowWidth - dropdownWidth - 10;
+            }
+
+            // Apply fixed positioning to break out of overflow
+            $dropdown.css({
+                'position': 'fixed',
+                'top': (offset.bottom) + 'px',
+                'left': leftPos + 'px',
+                'max-height': 'calc(100vh - ' + (offset.bottom + 10) + 'px)',
+                'overflow-y': 'auto',
+                'z-index': '9999'
+            });
+        }
+    });
+
+    /* Fix: Close dropdowns on scroll */
+    $('.top-menu-scroll-container').on('scroll', function() {
+        $('.mainTopMenu .dropdown.open').removeClass('open');
+    });
+
+    /* Layout Reordering: Logo -> Title -> Menu -> Profile */
+    function reorderTopNavItems() {
+        if ($('body').hasClass('layout-top-nav')) {
+            var $container = $('.page-header-box');
+            // FIX: Select ONLY the logo that was originally in the header if it exists, otherwise just the first one
+            var $logo = $container.find('.logo-item').first(); 
+            if ($logo.length === 0) {
+                 $logo = $('.logo-item').first();
+            }
+            
+            var $title = $container.find('h1'); 
+            var $menu = $('.top-nav-wrapper');
+            var $profile = $('.page-header-menu-section');
+            
+            // Ensure visibility (override inline styles)
+            $logo.show();
+            // Hide any other logos to prevent duplicates
+            $('.logo-item').not($logo).hide();
+            
+            $menu.show();
+            $title.show();
+            
+            // Enforce Flexbox on Container
+            $container.css({
+                'display': 'flex',
+                'align-items': 'center',
+                'width': '100%'
+            });
+            
+            // DOM Reordering: Move elements to correct sequence
+            if ($container.length) {
+                 // Move Logo First
+                 if ($logo.length) $container.append($logo);
+                 
+                 // Move Title Second
+                 if ($title.length) {
+                     $container.append($title);
+                     $title.addClass('in-header');
+                 }
+                 
+                 // Move Menu Third
+                 if ($menu.length) $container.append($menu);
+                 
+                 // Move Profile Last
+                 if ($profile.length) $container.append($profile);
+            }
+            
+            // Backups with CSS Order
+            $logo.css('order', '1');
+            $title.css('order', '2');
+            $menu.css('order', '3');
+            $profile.css('order', '4');
+        }
+    }
+
+    // Run on Toggle
+    function toggleLayout() {
+        var body = document.body;
+        if (body.classList.contains('layout-top-nav')) {
+            body.classList.remove('layout-top-nav');
+            localStorage.setItem('layoutPreference', 'sidebar');
+            // Allow CSS to handle reset or reload page if needed
+             location.reload(); 
+        } else {
+            body.classList.add('layout-top-nav');
+            localStorage.setItem('layoutPreference', 'top-nav');
+            reorderTopNavItems();
+        }
+        $(window).trigger('resize');
+    }
+
+    // Run on Load
+    $(document).ready(function() {
+        if ($('body').hasClass('layout-top-nav')) {
+            reorderTopNavItems();
+        }
+    });
+
+</script>
 

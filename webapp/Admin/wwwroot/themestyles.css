@@ -15618,162 +15618,190 @@
 		   /* Title Text Styling */
 		   body.layout-top-nav .page-header-box h1,
 		   body.layout-top-nav .page-title {
-		   	display: inline-block !important;
+		   	font-size: 14px !important;
+		   	font-weight: 600 !important;
 		   	color: #fff !important;
-		   	margin: 0;
-		   	font-size: 16px;
-		   	white-space: nowrap;
-		   	vertical-align: middle;
-		   	font-weight: 600;
+		   	margin: 0 !important;
+		   	white-space: nowrap !important;
+		   	display: flex !important;
+		   	/* Enable Flex for vertical centering */
+		   	align-items: center !important;
+		   	/* Vertically center icon and text */
+		   	height: 100%;
+		   	/* Full height of container */
 		   	max-width: 30% !important;
-		   	/* User Request: 30% width */
+		   	/* Keep width constraint */
 		   	overflow: hidden;
 		   	text-overflow: ellipsis;
-		   }
 
-		   /* Reduce Breadcrumb clutter if present */
-		   body.layout-top-nav .page-header-box .breadcrumb {
-		   	display: none;
-		   }
-
-		   /* Scroll Container */
-		   .top-menu-scroll-container {
-		   	flex: 1;
-		   	overflow-x: auto;
-		   	overflow-y: hidden;
-		   	height: 100%;
-		   	-ms-overflow-style: none;
-		   	/* IE and Edge */
-		   	scrollbar-width: none;
-		   	/* Firefox */
-		   	display: flex;
-		   	align-items: center;
-		   }
-
-		   /* Hide scrollbar for Chrome, Safari and Opera */
-		   .top-menu-scroll-container::-webkit-scrollbar {
-		   	display: none;
-		   }
-
-		   body.layout-top-nav .mainTopMenu {
-		   	display: flex !important;
-		   	list-style: none;
-		   	margin: 0;
-		   	padding: 0;
-		   	align-items: center;
-		   	height: 100%;
-		   	/* No flex:1 here, let it expand */
-		   	white-space: nowrap;
-		   	/* Prevent wrapping */
-		   }
-
-		   /* Scroll Buttons */
-		   .nav-scroll-btn {
-		   	background: rgba(255, 255, 255, 0.1);
-		   	border: none;
-		   	color: rgba(255, 255, 255, 0.7);
-		   	width: 24px;
-		   	height: 24px;
-		   	border-radius: 50%;
-		   	display: flex;
-		   	align-items: center;
-		   	justify-content: center;
-		   	cursor: pointer;
-		   	transition: all 0.2s;
-		   	flex-shrink: 0;
-		   	margin: 0 4px;
-		   	z-index: 10;
-		   }
-
-		   .nav-scroll-btn:hover {
-		   	background: rgba(255, 255, 255, 0.2);
-		   	color: #fff;
-		   }
-
-		   .nav-scroll-btn i {
-		   	font-size: 10px;
-		   }
-
-		   /* Top Menu Items */
-		   .mainTopMenu>li {
-		   	height: 100%;
-		   	display: flex;
-		   	align-items: center;
-		   	position: relative;
-		   	flex-shrink: 0;
-		   	/* Crucial: Prevent items from shrinking */
-		   }
-
-		   .mainTopMenu>li>a {
-		   	color: rgba(255, 255, 255, 0.7) !important;
-		   	padding: 0 16px;
-		   	height: 100%;
-		   	display: flex;
-		   	align-items: center;
-		   	font-size: 14px;
-		   	font-weight: 500;
-		   	text-decoration: none;
-		   	transition: all 0.2s;
-		   	border-bottom: 2px solid transparent;
-		   	/* Highlight strip */
-		   }
-
-		   .mainTopMenu>li>a:hover,
-		   .mainTopMenu>li.open>a,
-		   .mainTopMenu>li.active>a,
-		   .mainTopMenu>li>a.active {
-		   	color: #ffffff !important;
-		   	background: rgba(255, 255, 255, 0.1) !important;
-		   	border-bottom: 3px solid #6366f1 !important;
-		   	/* Stronger Purple Active underline */
-		   	font-weight: 600;
-		   }
-
-		   .mainTopMenu>li>a>i {
-		   	margin-right: 8px;
-		   	font-size: 16px;
-		   	opacity: 0.8;
-		   }
-
-		   /* Top Menu Dropdowns */
-		   .mainTopMenu .dropdown-menu {
-		   	background: #1e293b;
-		   	/* Slate 800 */
-		   	border: 1px solid rgba(255, 255, 255, 0.1);
-		   	border-radius: 8px;
-		   	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-		   	margin-top: 0;
-		   	padding: 8px 0;
-		   	animation: fadeIn 0.2s ease-out;
-		   }
-
-		   .mainTopMenu .dropdown-item {
-		   	color: rgba(255, 255, 255, 0.8);
-		   	padding: 8px 20px;
-		   	font-size: 13px;
-		   	display: block;
-		   	width: 100%;
-		   	clear: both;
-		   	text-align: inherit;
-		   	white-space: nowrap;
-		   	background-color: transparent;
-		   	border: 0;
-		   }
-
-		   .mainTopMenu .dropdown-item:hover {
-		   	color: #ffffff;
-		   	background-color: #6366f1;
-		   	/* Primary color */
-		   }
-
-		   @keyframes fadeIn {
-		   	from {
-		   		opacity: 0;
-		   		transform: translateY(5px);
+		   	/* Back Button Icon Alignment (Match Scroll Button Style) */
+		   	body.layout-top-nav .page-header-box h1 a,
+		   	body.layout-top-nav .page-title a {
+		   		display: flex !important;
+		   		align-items: center !important;
+		   		justify-content: center !important;
+		   		width: 24px !important;
+		   		height: 24px !important;
+		   		border-radius: 50%;
+		   		align-self: center !important;
+		   		margin-right: 8px;
+		   		padding: 0;
+		   		/* Optional: Match scroll button look */
+		   		/* background: rgba(255, 255, 255, 0.1); */
+		   		/* color: rgba(255, 255, 255, 0.7); */
 		   	}
 
-		   	to {
-		   		opacity: 1;
-		   		transform: translateY(0);
+		   	/* Ensure icon is centered */
+		   	body.layout-top-nav .page-header-box h1 a i,
+		   	body.layout-top-nav .page-title a i {
+		   		font-size: 14px;
+		   		/* Slightly larger than scroll btn which is 10px */
+		   		margin: 0;
 		   	}
-		   }
+
+		   	/* Reduce Breadcrumb clutter if present */
+		   	body.layout-top-nav .page-header-box .breadcrumb {
+		   		display: none;
+		   	}
+
+		   	/* Scroll Container */
+		   	.top-menu-scroll-container {
+		   		flex: 1;
+		   		overflow-x: auto;
+		   		overflow-y: hidden;
+		   		height: 100%;
+		   		-ms-overflow-style: none;
+		   		/* IE and Edge */
+		   		scrollbar-width: none;
+		   		/* Firefox */
+		   		display: flex;
+		   		align-items: center;
+		   	}
+
+		   	/* Hide scrollbar for Chrome, Safari and Opera */
+		   	.top-menu-scroll-container::-webkit-scrollbar {
+		   		display: none;
+		   	}
+
+		   	body.layout-top-nav .mainTopMenu {
+		   		display: flex !important;
+		   		list-style: none;
+		   		margin: 0;
+		   		padding: 0;
+		   		align-items: center;
+		   		height: 100%;
+		   		/* No flex:1 here, let it expand */
+		   		white-space: nowrap;
+		   		/* Prevent wrapping */
+		   	}
+
+		   	/* Scroll Buttons */
+		   	.nav-scroll-btn {
+		   		background: rgba(255, 255, 255, 0.1);
+		   		border: none;
+		   		color: rgba(255, 255, 255, 0.7);
+		   		width: 24px;
+		   		height: 24px;
+		   		border-radius: 50%;
+		   		display: flex;
+		   		align-items: center;
+		   		justify-content: center;
+		   		cursor: pointer;
+		   		transition: all 0.2s;
+		   		flex-shrink: 0;
+		   		margin: 0 4px;
+		   		z-index: 10;
+		   	}
+
+		   	.nav-scroll-btn:hover {
+		   		background: rgba(255, 255, 255, 0.2);
+		   		color: #fff;
+		   	}
+
+		   	.nav-scroll-btn i {
+		   		font-size: 10px;
+		   	}
+
+		   	/* Top Menu Items */
+		   	.mainTopMenu>li {
+		   		height: 100%;
+		   		display: flex;
+		   		align-items: center;
+		   		position: relative;
+		   		flex-shrink: 0;
+		   		/* Crucial: Prevent items from shrinking */
+		   	}
+
+		   	.mainTopMenu>li>a {
+		   		color: rgba(255, 255, 255, 0.7) !important;
+		   		padding: 0 16px;
+		   		height: 100%;
+		   		display: flex;
+		   		align-items: center;
+		   		font-size: 14px;
+		   		font-weight: 500;
+		   		text-decoration: none;
+		   		transition: all 0.2s;
+		   		border-bottom: 2px solid transparent;
+		   		/* Highlight strip */
+		   	}
+
+		   	.mainTopMenu>li>a:hover,
+		   	.mainTopMenu>li.open>a,
+		   	.mainTopMenu>li.active>a,
+		   	.mainTopMenu>li>a.active {
+		   		color: #ffffff !important;
+		   		background: rgba(255, 255, 255, 0.1) !important;
+		   		border-bottom: 3px solid #6366f1 !important;
+		   		/* Stronger Purple Active underline */
+		   		font-weight: 600;
+		   	}
+
+		   	.mainTopMenu>li>a>i {
+		   		margin-right: 8px;
+		   		font-size: 16px;
+		   		opacity: 0.8;
+		   	}
+
+		   	/* Top Menu Dropdowns */
+		   	.mainTopMenu .dropdown-menu {
+		   		background: #1e293b;
+		   		/* Slate 800 */
+		   		border: 1px solid rgba(255, 255, 255, 0.1);
+		   		border-radius: 8px;
+		   		box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+		   		margin-top: 0;
+		   		padding: 8px 0;
+		   		animation: fadeIn 0.2s ease-out;
+		   	}
+
+		   	.mainTopMenu .dropdown-item {
+		   		color: rgba(255, 255, 255, 0.8);
+		   		padding: 8px 20px;
+		   		font-size: 13px;
+		   		display: block;
+		   		width: 100%;
+		   		clear: both;
+		   		text-align: inherit;
+		   		white-space: nowrap;
+		   		background-color: transparent;
+		   		border: 0;
+		   	}
+
+		   	.mainTopMenu .dropdown-item:hover {
+		   		color: #ffffff;
+		   		background-color: #6366f1;
+		   		/* Primary color */
+		   	}
+
+		   	@keyframes fadeIn {
+		   		from {
+		   			opacity: 0;
+		   			transform: translateY(5px);
+		   		}
+
+		   		to {
+		   			opacity: 1;
+		   			transform: translateY(0);
+		   		}
+		   	}

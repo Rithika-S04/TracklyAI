@@ -1526,6 +1526,34 @@ $(window).load(function () {
 
         });
     </script>
+    <!-- Menu Scroll Fix -->
+    <script>
+        $(document).ready(function () {
+            // Unbind any previous handlers to prevent duplicates
+            $('.nav-scroll-btn').off('click');
+
+            // Scroll Amount
+            var scrollAmount = 300;
+
+            // Right Scroll
+            $('.nav-scroll-btn.right').on('click', function (e) {
+                e.preventDefault();
+                var $container = $('.top-menu-scroll-container');
+                $container.animate({
+                    scrollLeft: $container.scrollLeft() + scrollAmount
+                }, 300);
+            });
+
+            // Left Scroll
+            $('.nav-scroll-btn.left').on('click', function (e) {
+                e.preventDefault();
+                var $container = $('.top-menu-scroll-container');
+                $container.animate({
+                    scrollLeft: $container.scrollLeft() - scrollAmount
+                }, 300);
+            });
+        });
+    </script>
 </body>
 
 </html>

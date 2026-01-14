@@ -15336,14 +15336,17 @@
 		   /* Logo container */
 		   .menubar-fixed-panel .logo-item {
 		   	display: flex !important;
+		   	flex-direction: row !important;
 		   	align-items: center !important;
+		   	justify-content: flex-start !important;
 		   	text-decoration: none !important;
+		   	width: 100% !important;
 		   }
 
 		   /* Logo image */
 		   .menubar-fixed-panel img {
 		   	display: block !important;
-		   	height: 28px !important;
+		   	height: 32px !important;
 		   	width: auto !important;
 		   	margin-right: 12px !important;
 		   }
@@ -15356,10 +15359,12 @@
 		   .brand-text {
 		   	display: flex !important;
 		   	flex-direction: column !important;
+		   	align-items: flex-start !important;
 		   	justify-content: center !important;
 		   	line-height: 1.2 !important;
 		   	overflow: hidden !important;
 		   	white-space: nowrap !important;
+		   	text-align: left !important;
 		   }
 
 		   /* Hide text when collapsed */
@@ -15381,6 +15386,21 @@
 		   	font-size: 10px !important;
 		   	font-weight: 500 !important;
 		   	text-transform: uppercase !important;
+		   	display: block !important;
+		   }
+
+		   /* Toggle button style */
+		   .menubar-toggle {
+		   	color: rgba(255, 255, 255, 0.7) !important;
+		   	font-size: 20px !important;
+		   	display: flex !important;
+		   	align-items: center;
+		   	justify-content: center;
+		   	padding: 0 10px;
+		   }
+
+		   .menubar-toggle:hover {
+		   	color: #ffffff !important;
 		   }
 
 		   /* Logo text (legacy selector cleanup) */

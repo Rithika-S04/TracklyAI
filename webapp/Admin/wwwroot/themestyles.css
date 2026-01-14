@@ -14724,12 +14724,13 @@
 		   	justify-content: center !important;
 		   }
 
-		   /* Collapsed: Content offset */
+		   /* Collapsed state: Header position when sidebar is collapsed */
+		   body:not(.sidebar-expanded)#base,
 		   body:not(.sidebar-expanded) #base {
 		   	padding-left: 64px !important;
 		   }
 
-		   body:not(.sidebar-expanded) .header-fixed #header {
+		   body:not(.sidebar-expanded) #header {
 		   	left: 64px !important;
 		   	width: calc(100% - 64px) !important;
 		   }
@@ -14792,7 +14793,7 @@
 		   	padding-left: 260px !important;
 		   }
 
-		   body.sidebar-expanded .header-fixed #header {
+		   body.sidebar-expanded #header {
 		   	left: 260px !important;
 		   	width: calc(100% - 260px) !important;
 		   }
@@ -14948,7 +14949,7 @@
 		   		padding-left: 0 !important;
 		   	}
 
-		   	body:not(.sidebar-expanded) .header-fixed #header {
+		   	body:not(.sidebar-expanded) #header {
 		   		left: 0 !important;
 		   		width: 100% !important;
 		   	}
@@ -14958,7 +14959,7 @@
 		   		padding-left: 0 !important;
 		   	}
 
-		   	body.sidebar-expanded .header-fixed #header {
+		   	body.sidebar-expanded #header {
 		   		left: 0 !important;
 		   		width: 100% !important;
 		   	}
@@ -14996,4 +14997,466 @@
 		   		background: rgba(0, 0, 0, 0.5);
 		   		z-index: 10000;
 		   	}
+		   }
+
+		   /* ============================================== */
+		   /* HEADER-SIDEBAR ALIGNMENT FIXES                 */
+		   /* ============================================== */
+
+		   /* Page header box - flexbox layout */
+		   .page-header-box {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: flex-start !important;
+		   	padding: 0 15px 0 5px !important;
+		   	gap: 0 !important;
+		   	width: 100% !important;
+		   	height: 100% !important;
+		   }
+
+		   /* Logo in header - left side */
+		   .page-header-box>li {
+		   	list-style: none !important;
+		   	margin: 0 !important;
+		   	padding: 0 !important;
+		   	flex-shrink: 0 !important;
+		   }
+
+		   .page-header-box .logo-item {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	justify-content: center !important;
+		   	padding: 5px 10px !important;
+		   	margin: 0 !important;
+		   }
+
+		   .page-header-box .logo-item img {
+		   	height: 50px !important;
+		   	width: auto !important;
+		   	max-width: 100px !important;
+		   	object-fit: contain !important;
+		   }
+
+		   /* Header h1 title - left side, takes available space */
+		   .page-header-box>h1 {
+		   	margin: 0 !important;
+		   	padding: 0 15px !important;
+		   	flex: 0 0 auto !important;
+		   	white-space: nowrap !important;
+		   }
+
+		   /* Profile menu section - pushed to right end */
+		   .page-header-box .page-header-menu-section,
+		   .page-header-box>.page-header-menu-section {
+		   	margin-left: auto !important;
+		   	flex-shrink: 0 !important;
+		   }
+
+		   .header-nav-profile {
+		   	margin: 0 !important;
+		   	padding: 0 !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	height: 100% !important;
+		   }
+
+		   /* Ensure header aligns with sidebar top */
+		   #header {
+		   	position: fixed !important;
+		   	top: 0 !important;
+		   	height: 60px !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	z-index: 999 !important;
+		   	background: var(--Header) !important;
+		   }
+
+		   /* Sidebar matches header height */
+		   .menubar-fixed-panel {
+		   	height: 60px !important;
+		   }
+
+		   /* ============================================== */
+		   /* CRITICAL: RESET NEGATIVE MARGINS/POSITIONS    */
+		   /* ============================================== */
+
+		   /* Reset all header child elements */
+		   .page-header-box,
+		   .page-header-box>*,
+		   .page-header-box li,
+		   .page-header-box h1,
+		   .page-header-box a,
+		   .page-header-box img,
+		   .header-nav-profile,
+		   .header-nav-profile>*,
+		   .page-header-menu-section,
+		   .page-header-menu-section>* {
+		   	margin-top: 0 !important;
+		   	margin-bottom: 0 !important;
+		   	position: relative !important;
+		   	top: 0 !important;
+		   	transform: none !important;
+		   }
+
+		   /* Force proper header box layout */
+		   .page-header-box {
+		   	display: flex !important;
+		   	flex-direction: row !important;
+		   	align-items: center !important;
+		   	justify-content: space-between !important;
+		   	width: 100% !important;
+		   	height: 60px !important;
+		   	padding: 0 10px !important;
+		   	margin: 0 !important;
+		   	box-sizing: border-box !important;
+		   }
+
+		   /* Left section: Logo + Back + Title */
+		   .page-header-box>li {
+		   	order: 1 !important;
+		   	flex-shrink: 0 !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	height: 60px !important;
+		   	list-style: none !important;
+		   }
+
+		   .page-header-box>h1 {
+		   	order: 2 !important;
+		   	flex: 0 1 auto !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	height: 60px !important;
+		   	margin: 0 !important;
+		   	padding: 0 10px !important;
+		   	font-size: 18px !important;
+		   	white-space: nowrap !important;
+		   	overflow: hidden !important;
+		   	text-overflow: ellipsis !important;
+		   }
+
+		   /* Right section: Profile - push to far right */
+		   .page-header-box>.page-header-menu-section {
+		   	order: 3 !important;
+		   	margin-left: auto !important;
+		   	flex-shrink: 0 !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	height: 60px !important;
+		   }
+
+		   /* Logo styling */
+		   .page-header-box .logo-item {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	height: 60px !important;
+		   	padding: 5px !important;
+		   }
+
+		   .page-header-box .logo-item img {
+		   	height: 45px !important;
+		   	width: auto !important;
+		   	max-width: 80px !important;
+		   	object-fit: contain !important;
+		   }
+
+		   /* Profile dropdown - ensure vertical centering */
+		   .header-nav-profile .dropdown,
+		   .header-nav-profile .dropdown>a,
+		   .header-nav-profile .dropdown-toggle {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	height: 60px !important;
+		   	margin: 0 !important;
+		   	padding: 0 10px !important;
+		   }
+
+		   .header-nav-profile img {
+		   	width: 40px !important;
+		   	height: 40px !important;
+		   	border-radius: 50% !important;
+		   	margin-right: 10px !important;
+		   }
+
+		   .header-nav-profile .profile-info {
+		   	display: flex !important;
+		   	flex-direction: column !important;
+		   	justify-content: center !important;
+		   	line-height: 1.3 !important;
+		   }
+
+		   /* ============================================== */
+		   /* DARK THEME STYLING - MATCHES REFERENCE        */
+		   /* ============================================== */
+
+		   /* Dark Header */
+		   #header {
+		   	background: #0f172a !important;
+		   	border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+		   	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+		   }
+
+		   .page-header-box {
+		   	background: #0f172a !important;
+		   }
+
+		   /* Breadcrumb style header title */
+		   .page-header-box h1 {
+		   	font-size: 13px !important;
+		   	font-weight: 500 !important;
+		   	color: rgba(255, 255, 255, 0.7) !important;
+		   	text-transform: uppercase !important;
+		   	letter-spacing: 0.5px !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   }
+
+		   /* Add 'Trackly >' prefix visual */
+		   .page-header-box h1::before {
+		   	content: 'Trackly  /';
+		   	margin-right: 8px;
+		   	color: rgba(255, 255, 255, 0.4);
+		   }
+
+		   /* Back button styling */
+		   .page-header-box h1 a i {
+		   	color: rgba(255, 255, 255, 0.6) !important;
+		   	font-size: 16px !important;
+		   	margin-right: 8px !important;
+		   }
+
+		   .page-header-box h1 a:hover i {
+		   	color: #ffffff !important;
+		   }
+
+		   /* Profile section polish */
+		   .header-nav-profile,
+		   .header-nav-profile a {
+		   	color: rgba(255, 255, 255, 0.9) !important;
+		   	font-size: 13px !important;
+		   }
+
+		   .header-nav-profile .profile-info small {
+		   	color: rgba(255, 255, 255, 0.5) !important;
+		   	font-size: 11px !important;
+		   	display: block !important;
+		   	margin-top: 2px !important;
+		   }
+
+		   /* Sidebar dark styling */
+		   #menubar {
+		   	background: #0f172a !important;
+		   	box-shadow: none !important;
+		   	border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+		   }
+
+		   /* Menu items styling */
+		   #main-menu>li>a,
+		   .gui-controls>li>a,
+		   .mainSideMenu>li>a,
+		   .mainSideMenu .nav-link {
+		   	color: rgba(255, 255, 255, 0.7) !important;
+		   	border-radius: 6px !important;
+		   	margin: 4px 10px !important;
+		   	padding: 10px 12px !important;
+		   	transition: all 0.2s ease !important;
+		   	font-size: 14px !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   }
+
+		   /* Icon spacing */
+		   #main-menu>li>a i,
+		   .mainSideMenu>li>a i {
+		   	margin-right: 12px !important;
+		   	width: 20px !important;
+		   	text-align: center !important;
+		   	font-size: 18px !important;
+		   }
+
+		   /* Menu hover */
+		   #main-menu>li>a:hover,
+		   .gui-controls>li>a:hover,
+		   .mainSideMenu>li>a:hover {
+		   	background: rgba(255, 255, 255, 0.1) !important;
+		   	color: #ffffff !important;
+		   }
+
+		   /* Active menu item - Purple/Indigo accent */
+		   #main-menu>li.active>a,
+		   #main-menu>li>a.active,
+		   .gui-controls>li.active>a,
+		   .mainSideMenu>li.active>a,
+		   .mainSideMenu .nav-link.active {
+		   	background: #6366f1 !important;
+		   	color: #ffffff !important;
+		   	font-weight: 500 !important;
+		   	box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3) !important;
+		   }
+
+		   /* Active item icon */
+		   #main-menu>li.active>a i,
+		   .gui-controls>li.active>a i,
+		   .mainSideMenu>li.active>a i {
+		   	color: #ffffff !important;
+		   }
+
+		   /* Remove orange active border */
+		   #main-menu>li>a.active::before,
+		   #main-menu>li.active>a::before,
+		   .gui-controls>li>a.active::before,
+		   .mainSideMenu>li>a.active::before {
+		   	display: none !important;
+		   }
+
+		   /* Sidebar logo area */
+		   .menubar-fixed-panel {
+		   	background: #1e3a8a !important;
+		   	/* Blue background like reference */
+		   	border-bottom: none !important;
+		   	height: 60px !important;
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	padding-left: 15px !important;
+		   	margin: 10px !important;
+		   	width: calc(100% - 20px) !important;
+		   	border-radius: 8px !important;
+		   	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2) !important;
+		   }
+
+		   /* Collapsed state adjustments */
+		   body:not(.sidebar-expanded) .menubar-fixed-panel {
+		   	width: 44px !important;
+		   	/* Fit within 64px sidebar with margins */
+		   	padding-left: 0 !important;
+		   	justify-content: center !important;
+		   	margin: 10px auto !important;
+		   }
+
+		   /* Logo container */
+		   .menubar-fixed-panel .logo-item {
+		   	display: flex !important;
+		   	align-items: center !important;
+		   	text-decoration: none !important;
+		   }
+
+		   /* Logo image */
+		   .menubar-fixed-panel img {
+		   	display: block !important;
+		   	height: 28px !important;
+		   	width: auto !important;
+		   	margin-right: 12px !important;
+		   }
+
+		   body:not(.sidebar-expanded) .menubar-fixed-panel img {
+		   	margin-right: 0 !important;
+		   }
+
+		   /* Brand Text Container */
+		   .brand-text {
+		   	display: flex !important;
+		   	flex-direction: column !important;
+		   	justify-content: center !important;
+		   	line-height: 1.2 !important;
+		   	overflow: hidden !important;
+		   	white-space: nowrap !important;
+		   }
+
+		   /* Hide text when collapsed */
+		   body:not(.sidebar-expanded) .brand-text {
+		   	display: none !important;
+		   }
+
+		   /* Project Name Text */
+		   .project-name {
+		   	color: #ffffff !important;
+		   	font-size: 15px !important;
+		   	font-weight: 700 !important;
+		   	letter-spacing: 0.3px !important;
+		   }
+
+		   /* Subtitle Text */
+		   .project-subtitle {
+		   	color: rgba(255, 255, 255, 0.7) !important;
+		   	font-size: 10px !important;
+		   	font-weight: 500 !important;
+		   	text-transform: uppercase !important;
+		   }
+
+		   /* Logo text (legacy selector cleanup) */
+		   #main-menu>li:first-child>a.logo-item,
+		   .logo-item {
+		   	color: #ffffff !important;
+		   }
+
+		   /* Submenu styling */
+		   #main-menu>li>ul,
+		   .gui-controls>li>ul,
+		   .mainSideMenu>li>ul,
+		   .submenu {
+		   	background: rgba(0, 0, 0, 0.2) !important;
+		   	border-radius: 8px !important;
+		   	margin: 0 10px 4px 10px !important;
+		   }
+
+		   #main-menu>li>ul>li>a,
+		   .gui-controls>li>ul>li>a,
+		   .mainSideMenu>li>ul>li>a {
+		   	color: rgba(255, 255, 255, 0.6) !important;
+		   	padding: 8px 12px 8px 44px !important;
+		   	font-size: 13px !important;
+		   }
+
+		   #main-menu>li>ul>li>a:hover,
+		   .gui-controls>li>ul>li>a:hover,
+		   .mainSideMenu>li>ul>li>a:hover {
+		   	color: #ffffff !important;
+		   	background: rgba(255, 255, 255, 0.05) !important;
+		   }
+
+		   /* Hide toggle button on desktop */
+		   @media (min-width: 992px) {
+
+		   	.headerbar-left .btn-icon-toggle,
+		   	#header .btn-icon-toggle {
+		   		display: none !important;
+		   	}
+		   }
+
+		   /* Header icons */
+		   .page-header-menu-section i,
+		   .header-nav i {
+		   	color: rgba(255, 255, 255, 0.7) !important;
+		   }
+
+		   /* Slim header - reduce height */
+		   #header,
+		   .page-header-box,
+		   .page-header-box>li,
+		   .page-header-box>h1,
+		   .page-header-box>.page-header-menu-section,
+		   .header-nav-profile,
+		   .header-nav-profile .dropdown,
+		   .header-nav-profile .dropdown>a {
+		   	height: 50px !important;
+		   }
+
+		   /* Hide logo from header since it should be in sidebar */
+		   .page-header-box>li:has(.logo-item) {
+		   	display: none !important;
+		   }
+
+		   .page-header-box .logo-item {
+		   	display: none !important;
+		   }
+
+		   /* But ensure the logo is VISIBLE in the sidebar's fixed panel! */
+		   .menubar-fixed-panel .logo-item,
+		   .menubar-fixed-panel img {
+		   	display: block !important;
+		   }
+
+		   /* Adjust content area for slim header */
+		   #base {
+		   	padding-top: 50px !important;
 		   }

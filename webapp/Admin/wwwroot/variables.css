@@ -3,29 +3,33 @@
   --font-family: 'Roboto', sans-serif;
   /* Clean, modern font */
   /* ========== SIDEBAR SETTINGS ========== */
-  --sidebar: linear-gradient(180deg, #1a1f2e 0%, #252b3b 50%, #1a1f2e 100%);
-  /* Modern Dark Charcoal/Navy gradient */
-  --sidebarcolor: rgba(255, 255, 255, 0.9);
-  /* Soft White for text */
-  --sidebaractivecolor: #F48826;
-  /* Orange for active state - matches app accent */
-  --sidebaricon: rgba(255, 255, 255, 0.85);
+  --sidebar: #0f172a;
+  /* Very Dark Navy - matches reference */
+  --sidebarcolor: rgba(255, 255, 255, 0.8);
+  /* Light text for sidebar */
+  --sidebaractivecolor: #ffffff;
+  /* White for active state */
+  --sidebaractivebg: #6366f1;
+  /* Purple/Indigo accent for active items */
+  --sidebaricon: rgba(255, 255, 255, 0.7);
   /* Light icons */
-  --sidebariconbg: rgba(255, 255, 255, 0.1);
-  /* Subtle icon background */
+  --sidebariconbg: transparent;
+  /* No background for icons */
   --sidebarsubmenubgcolor: rgba(0, 0, 0, 0.2);
-  /* Dark transparent for submenus */
-  --sidebarsubmenucolor: rgba(255, 255, 255, 0.8);
+  /* Subtle dark for submenus */
+  --sidebarsubmenucolor: rgba(255, 255, 255, 0.7);
   /* Light text for submenu items */
+  --sidebargroupheader: rgba(255, 255, 255, 0.4);
+  /* Muted text for group headers */
   /* ========== HEADER SETTINGS ========== */
-  --Header: #fff !important;
-  /* Royal Blue for header background */
-  --Headertext: #0D72BA;
+  --Header: #0f172a;
+  /* Dark header to match sidebar */
+  --Headertext: #ffffff;
   /* White text */
-  --HeaderShadow: box-shadow: 0px 4px 12px 0px rgba(76, 126, 166, 0.3);
-  /* Soft Blue Shadow */
-  --headerprofilecolor: #EAEDED;
-  /* Light Gray for profile icon background */
+  --HeaderShadow: none;
+  /* No shadow for flat look */
+  --headerprofilecolor: rgba(255, 255, 255, 0.8);
+  /* Light profile text */
   /* ========== TABLE SETTINGS ========== */
   --tableheader: #005aaa17;
   /* Light Gray for Table Header */

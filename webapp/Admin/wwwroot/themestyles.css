@@ -15339,6 +15339,7 @@
 		   	flex-direction: row !important;
 		   	align-items: center !important;
 		   	justify-content: flex-start !important;
+		   	flex-wrap: nowrap !important;
 		   	text-decoration: none !important;
 		   	width: 100% !important;
 		   }
@@ -15365,6 +15366,7 @@
 		   	overflow: hidden !important;
 		   	white-space: nowrap !important;
 		   	text-align: left !important;
+		   	flex: 1 !important;
 		   }
 
 		   /* Hide text when collapsed */
@@ -15419,6 +15421,12 @@
 		   	margin: 0 10px 4px 10px !important;
 		   }
 
+		   /* Hide scrollbar when collapsed */
+		   body:not(.sidebar-expanded) .menubar-scroll-panel {
+		   	overflow: hidden !important;
+		   	overflow-y: hidden !important;
+		   }
+
 		   #main-menu>li>ul>li>a,
 		   .gui-controls>li>ul>li>a,
 		   .mainSideMenu>li>ul>li>a {
@@ -15471,9 +15479,27 @@
 		   }
 
 		   /* But ensure the logo is VISIBLE in the sidebar's fixed panel! */
-		   .menubar-fixed-panel .logo-item,
+		   /* Ensure the logo is VISIBLE in the sidebar's fixed panel! */
+		   .menubar-fixed-panel .logo-item {
+		   	display: flex !important;
+		   	flex-direction: row !important;
+		   	flex-wrap: nowrap !important;
+		   	align-items: center !important;
+		   	justify-content: flex-start !important;
+		   	width: 100% !important;
+		   }
+
 		   .menubar-fixed-panel img {
 		   	display: block !important;
+		   }
+
+		   /* Force hiding scrollbars when collapsed */
+		   body:not(.sidebar-expanded) .menubar-scroll-panel,
+		   body:not(.sidebar-expanded) .nano,
+		   body:not(.sidebar-expanded) .nano-content,
+		   body:not(.sidebar-expanded) .nano-pane {
+		   	overflow: hidden !important;
+		   	overflow-y: hidden !important;
 		   }
 
 		   /* Adjust content area for slim header */

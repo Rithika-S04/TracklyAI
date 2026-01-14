@@ -15211,12 +15211,7 @@
 		   	align-items: center !important;
 		   }
 
-		   /* Add 'Trackly >' prefix visual */
-		   .page-header-box h1::before {
-		   	content: 'Trackly  /';
-		   	margin-right: 8px;
-		   	color: rgba(255, 255, 255, 0.4);
-		   }
+		
 
 		   /* Back button styling */
 		   .page-header-box h1 a i {

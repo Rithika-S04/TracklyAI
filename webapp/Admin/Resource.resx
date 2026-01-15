@@ -792,6 +792,12 @@
     <value>Project Type</value>
   </data><data name="project_startdate" xml:space="preserve">
     <value>Start Date</value>
+  </data><data name="project_teammembername" xml:space="preserve">
+    <value>Team Member Name</value>
+  </data><data name="project_teammemberstatus" xml:space="preserve">
+    <value>Team Member Status</value>
+  </data><data name="project_teamname" xml:space="preserve">
+    <value>Team Name</value>
   </data><data name="projectandclientcontext" xml:space="preserve">
     <value>Project And Client Context</value>
   </data><data name="projectcategory" xml:space="preserve">
@@ -826,6 +832,8 @@
     <value>Team Member Name</value>
   </data><data name="projectteam_teammemberstatus" xml:space="preserve">
     <value>Team Member Status</value>
+  </data><data name="projectteam_teamname" xml:space="preserve">
+    <value>Team Name</value>
   </data><data name="projectteamdetails" xml:space="preserve">
     <value>Project Team Details</value>
   </data><data name="projectteamlist" xml:space="preserve">

@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:05
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:20
 				public class ProjectTeamController : BaseController
 				{
 				    public ProjectTeamController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -295,6 +295,10 @@ namespace TracklyAiWebApi.Controllers
 			
 			[ActionName("Project_Team_List")]
 			public virtual System.Data.DataTable Project_Team_List(string tenantid
+,string project=""
+,string teamname=""
+,string teammembername=""
+,string teammemberstatus=""
 )
 			{
 					 
@@ -303,6 +307,10 @@ namespace TracklyAiWebApi.Controllers
 					{
                         tenantid=pvar_tenantid;
 						dtProjectTeam = objProjectTeamDAL.Project_Team_List( tenantid
+, project
+, teamname
+, teammembername
+, teammemberstatus
 );
 					}
 					catch (Exception ex)
@@ -335,6 +343,37 @@ namespace TracklyAiWebApi.Controllers
 					return dtProjectTeam;
 
 			   }
+[HttpGet()]
+			
+			[ActionName("count_of_ProjectTeam_project")]
+			public virtual System.Data.DataTable count_of_ProjectTeam_project(string tenantid
+,string project=""
+,string teamname=""
+,string teammembername=""
+,string teammemberstatus=""
+)
+			{
+					 
+				  	DataTable dtProjectTeam = new DataTable();
+					try
+					{
+                        tenantid=pvar_tenantid;
+						dtProjectTeam = objProjectTeamDAL.count_of_ProjectTeam_project( tenantid
+, project
+, teamname
+, teammembername
+, teammemberstatus
+);
+					}
+					catch (Exception ex)
+					{
+                          _logger.LogError(ex,"An exception occurred in - count_of_ProjectTeam_project, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                         
+					}
+					return dtProjectTeam;
+
+			   }
+			   
 [HttpGet()]
 			  [ActionName("getById_allinfo_ProjectTeam")]
 			  public virtual System.Data.DataTable getById_allinfo_ProjectTeam(string ProjectTeamid)

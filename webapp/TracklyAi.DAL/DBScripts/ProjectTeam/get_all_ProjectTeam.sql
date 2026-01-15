@@ -6,6 +6,7 @@
               )
 			 RETURNS TABLE(
                 project uuid
+,teamname Varchar
 ,teammembername uuid
 ,teammemberstatus Varchar
 ,createduser uuid
@@ -21,7 +22,7 @@
                 declare lvar_tenantid varchar[];
                 declare lstr_usersid varchar;
                BEGIN
-              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:04*/
+              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:19*/
               
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -46,6 +47,7 @@
 			  SELECT 
 
 				 ProjectTeam.project
+,ProjectTeam.teamname
 ,ProjectTeam.teammembername
 ,ProjectTeam.teammemberstatus
 

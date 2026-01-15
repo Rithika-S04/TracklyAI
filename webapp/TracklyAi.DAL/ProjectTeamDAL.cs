@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:05
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:20
 			    public class ProjectTeamDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -32,7 +32,7 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Project_Team\"(@pvar_projectteamid,@pvar_tenantid,@pvar_project,@pvar_teammembername,@pvar_teammemberstatus,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Project_Team\"(@pvar_projectteamid,@pvar_tenantid,@pvar_project,@pvar_teamname,@pvar_teammembername,@pvar_teammemberstatus,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
@@ -40,6 +40,8 @@ namespace TracklyAi.DAL{
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_teamname",NpgsqlDbType.Varchar,(object)model.teamname??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_teammembername",NpgsqlDbType.Uuid,(object)model.teammembername??DBNull.Value);
 
@@ -121,13 +123,15 @@ public virtual ProjectTeamModel getById_ProjectTeam(string ProjectTeamid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Project_Team\"(@pvar_projectteamid,@pvar_tenantid,@pvar_project,@pvar_teammembername,@pvar_teammemberstatus,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Project_Team\"(@pvar_projectteamid,@pvar_tenantid,@pvar_project,@pvar_teamname,@pvar_teammembername,@pvar_teammemberstatus,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
 															dbCommand.Parameters.AddWithValue("pvar_projectteamid",NpgsqlDbType.Uuid,(object)model.ProjectTeamid??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_project",NpgsqlDbType.Uuid,(object)model.project??DBNull.Value);
+
+dbCommand.Parameters.AddWithValue("pvar_teamname",NpgsqlDbType.Varchar,(object)model.teamname??DBNull.Value);
 
 dbCommand.Parameters.AddWithValue("pvar_teammembername",NpgsqlDbType.Uuid,(object)model.teammembername??DBNull.Value);
 
@@ -195,6 +199,10 @@ public virtual string  Remove_Project_Team(string id,string loginUserID)
 
 			   }
 public virtual System.Data.DataTable Project_Team_List(string tenantid
+,string project
+,string teamname
+,string teammembername
+,string teammemberstatus
 )
 			  { 
 					DataTable dataTable = new DataTable();
@@ -205,10 +213,14 @@ public virtual System.Data.DataTable Project_Team_List(string tenantid
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Project_Team_List\"(@pvar_tenantid)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Project_Team_List\"(@pvar_tenantid,@pvar_project,@pvar_teamname,@pvar_teammembername,@pvar_teammemberstatus)", npsql))
 								{
 									dbCommand.CommandType = CommandType.Text;
 									dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_project",(object)project??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_teamname",(object)teamname??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_teammembername",(object)teammembername??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_teammemberstatus",(object)teammemberstatus??DBNull.Value);
 
 									using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
 									{
@@ -279,6 +291,59 @@ public virtual System.Data.DataTable get_all_ProjectTeam(string tenantid)
 					 
 
 			   }
+public virtual System.Data.DataTable count_of_ProjectTeam_project(string tenantid
+,string project
+,string teamname
+,string teammembername
+,string teammemberstatus
+)
+			  { 
+					DataTable dataTable = new DataTable();
+                DataSet dataSet = new DataSet(); 
+
+					try{
+ 
+							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
+							{
+								npsql.Open();
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"count_of_ProjectTeam_project\"(@pvar_tenantid,@pvar_project,@pvar_teamname,@pvar_teammembername,@pvar_teammemberstatus)", npsql))
+								{
+									dbCommand.CommandType = CommandType.Text;
+									dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_project",(object)project??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_teamname",(object)teamname??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_teammembername",(object)teammembername??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_teammemberstatus",(object)teammemberstatus??DBNull.Value);
+
+									using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
+									{
+										dataSet.Reset();
+										dataAdapter.Fill(dataSet);
+										dataTable = dataSet.Tables[0];
+										if (dbCommand.Connection.State != ConnectionState.Closed)
+										{
+											dbCommand.Connection.Dispose();
+										}
+									}
+								}
+								npsql.Close();
+							}
+
+						 
+
+					}catch{
+						throw;
+					}
+
+
+					return dataTable;	
+
+
+					 
+
+			   }
+			   
+			 
 public virtual System.Data.DataTable getById_allinfo_ProjectTeam(string ProjectTeamid)
 			 {
 				DataSet dataSet=new DataSet();

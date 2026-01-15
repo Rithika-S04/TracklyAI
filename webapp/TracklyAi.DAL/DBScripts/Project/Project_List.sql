@@ -31,7 +31,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;  
                
           	  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:11*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -65,9 +65,10 @@
                     COUNT(*)
                     FROM  Project 
  LEFT OUTER JOIN tenant ON Project.tenantid=tenant.tenantid
-LEFT OUTER JOIN users _users ON Project.projectowner=_users.usersid
-LEFT OUTER JOIN ProjectType __ProjectType ON Project.projecttype=__ProjectType.ProjectTypeid
-LEFT OUTER JOIN ProjectCategory ___ProjectCategory ON Project.projectcategory=___ProjectCategory.ProjectCategoryid
+LEFT OUTER JOIN ProjectTeam _ProjectTeam ON Project.projectowner=_ProjectTeam.ProjectTeamid
+LEFT OUTER JOIN users __users ON Project.teammembername=__users.usersid
+LEFT OUTER JOIN ProjectType ___ProjectType ON Project.projecttype=___ProjectType.ProjectTypeid
+LEFT OUTER JOIN ProjectCategory ____ProjectCategory ON Project.projectcategory=____ProjectCategory.ProjectCategoryid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Project.tenantid as varchar), '') = Any(lvar_tenantid)) AND Project.isdeleted=false
 AND (pvar_projectname is null or pvar_projectname ='0' or LENGTH(CAST(pvar_projectname as Varchar))=0 or CAST(Project.projectname as VARCHAR)=pvar_projectname)
@@ -85,9 +86,12 @@ AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_p
  OR ((pvar_searchterm is null) or CAST(Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectdescription AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_users.username||' '||_users.userrole AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__ProjectType.projecttype AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___ProjectCategory.projectcategory AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_ProjectTeam.teamname||' '||_ProjectTeam.project AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Project.teamname AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__users.username||' '||__users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Project.teammemberstatus AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___ProjectType.projecttype AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(____ProjectCategory.projectcategory AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Project.startdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Project.estimatedenddate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Project.actualenddate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
@@ -105,11 +109,15 @@ AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_p
 ,Project.projectname
 ,Project.projectdescription
 ,Project.projectowner
-,CAST(_users.username||' '||_users.userrole AS VARCHAR) as projectowner_master
+,CAST(_ProjectTeam.teamname||' '||_ProjectTeam.project AS VARCHAR) as projectowner_master
+,Project.teamname
+,Project.teammembername
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as teammembername_master
+,Project.teammemberstatus
 ,Project.projecttype
-,CAST(__ProjectType.projecttype AS VARCHAR) as projecttype_master
+,CAST(___ProjectType.projecttype AS VARCHAR) as projecttype_master
 ,Project.projectcategory
-,CAST(___ProjectCategory.projectcategory AS VARCHAR) as projectcategory_master
+,CAST(____ProjectCategory.projectcategory AS VARCHAR) as projectcategory_master
 ,CAST(COALESCE(to_char(Project.startdate,'dd/MM/yyyy'),'') AS Varchar) as startdate
 ,CAST(COALESCE(to_char(Project.estimatedenddate,'dd/MM/yyyy'),'') AS Varchar) as estimatedenddate
 ,CAST(COALESCE(to_char(Project.actualenddate,'dd/MM/yyyy'),'') AS Varchar) as actualenddate
@@ -121,9 +129,10 @@ AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_p
                     ,Project.createduser,Project.createddate,Project.modifieduser,Project.modifieddate
                     FROM  Project 
  LEFT OUTER JOIN tenant ON Project.tenantid=tenant.tenantid
-LEFT OUTER JOIN users _users ON Project.projectowner=_users.usersid
-LEFT OUTER JOIN ProjectType __ProjectType ON Project.projecttype=__ProjectType.ProjectTypeid
-LEFT OUTER JOIN ProjectCategory ___ProjectCategory ON Project.projectcategory=___ProjectCategory.ProjectCategoryid
+LEFT OUTER JOIN ProjectTeam _ProjectTeam ON Project.projectowner=_ProjectTeam.ProjectTeamid
+LEFT OUTER JOIN users __users ON Project.teammembername=__users.usersid
+LEFT OUTER JOIN ProjectType ___ProjectType ON Project.projecttype=___ProjectType.ProjectTypeid
+LEFT OUTER JOIN ProjectCategory ____ProjectCategory ON Project.projectcategory=____ProjectCategory.ProjectCategoryid
 
                     WHERE (lvar_tenantid is null or COALESCE(cast(Project.tenantid as varchar), '') = Any(lvar_tenantid)) AND Project.isdeleted=false
 AND (pvar_projectname is null or pvar_projectname ='0' or LENGTH(CAST(pvar_projectname as Varchar))=0 or CAST(Project.projectname as VARCHAR)=pvar_projectname)
@@ -142,9 +151,12 @@ AND (pvar_projectstatus is null or pvar_projectstatus ='0' or LENGTH(CAST(pvar_p
  OR ((pvar_searchterm is null) or CAST(Project.projectno AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectname AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(Project.projectdescription AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(_users.username||' '||_users.userrole AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(__ProjectType.projecttype AS VARCHAR) ilike pvar_searchterm)
- OR ((pvar_searchterm is null) or CAST(___ProjectCategory.projectcategory AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(_ProjectTeam.teamname||' '||_ProjectTeam.project AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Project.teamname AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(__users.username||' '||__users.userrole AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(Project.teammemberstatus AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(___ProjectType.projecttype AS VARCHAR) ilike pvar_searchterm)
+ OR ((pvar_searchterm is null) or CAST(____ProjectCategory.projectcategory AS VARCHAR) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Project.startdate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Project.estimatedenddate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
  OR ((pvar_searchterm is null) or CAST(COALESCE(to_char(Project.actualenddate,'dd/MM/yyyy'),'') AS Varchar) ilike pvar_searchterm)
@@ -160,9 +172,12 @@ WHEN 'projectno' THEN Project.projectno::TEXT
 WHEN 'projectname' THEN Project.projectname::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
-WHEN 'projectowner' THEN _users.username||' '||_users.userrole::TEXT
-WHEN 'projecttype' THEN __ProjectType.projecttype::TEXT
-WHEN 'projectcategory' THEN ___ProjectCategory.projectcategory::TEXT
+WHEN 'projectowner' THEN _ProjectTeam.teamname||' '||_ProjectTeam.project::TEXT
+WHEN 'teamname' THEN Project.teamname::TEXT
+WHEN 'teammembername' THEN __users.username||' '||__users.userrole::TEXT
+WHEN 'teammemberstatus' THEN Project.teammemberstatus::TEXT
+WHEN 'projecttype' THEN ___ProjectType.projecttype::TEXT
+WHEN 'projectcategory' THEN ____ProjectCategory.projectcategory::TEXT
 WHEN 'healthstatus' THEN Project.healthstatus::TEXT
 WHEN 'projectstatus' THEN Project.projectstatus::TEXT
 		
@@ -191,9 +206,12 @@ WHEN 'projectno' THEN Project.projectno::TEXT
 WHEN 'projectname' THEN Project.projectname::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
 WHEN 'projectdescription' THEN Project.projectdescription::TEXT
-WHEN 'projectowner' THEN _users.username||' '||_users.userrole::TEXT
-WHEN 'projecttype' THEN __ProjectType.projecttype::TEXT
-WHEN 'projectcategory' THEN ___ProjectCategory.projectcategory::TEXT
+WHEN 'projectowner' THEN _ProjectTeam.teamname||' '||_ProjectTeam.project::TEXT
+WHEN 'teamname' THEN Project.teamname::TEXT
+WHEN 'teammembername' THEN __users.username||' '||__users.userrole::TEXT
+WHEN 'teammemberstatus' THEN Project.teammemberstatus::TEXT
+WHEN 'projecttype' THEN ___ProjectType.projecttype::TEXT
+WHEN 'projectcategory' THEN ____ProjectCategory.projectcategory::TEXT
 WHEN 'healthstatus' THEN Project.healthstatus::TEXT
 WHEN 'projectstatus' THEN Project.projectstatus::TEXT
 			

@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:08
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:12
 			    public class ProjectDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -479,6 +479,43 @@ public virtual System.Data.DataTable lookup_Project_projectowner(String tenantid
 									        }
 									        return dataTable;
 							        }
+public virtual System.Data.DataTable lookup_Project_teammembername(String tenantid)
+							        {
+                                            DataSet dataSet = new DataSet();
+									        DataTable dataTable=new DataTable();
+									        try{
+
+                                        		        using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
+					                                    {
+						                                    npsql.Open();
+						                                    using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_Project_teammembername\"(@pvar_tenantid)", npsql))
+						                                    {
+                                            
+                                                                dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);  
+																
+																 
+                                                                dbCommand.CommandType = CommandType.Text;
+							                                    using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
+                                                                {
+                                                                    dataSet.Reset();
+                                                                    dataAdapter.Fill(dataSet);
+                                                                    dataTable = dataSet.Tables[0];
+                                                                    if (dbCommand.Connection.State != ConnectionState.Closed)
+												                    {
+													                    dbCommand.Connection.Dispose();
+												                    }
+                                                                }
+						                                    }
+						                                    npsql.Close();
+					                                    }
+			 
+
+										 
+									        }catch{
+										        throw;
+									        }
+									        return dataTable;
+							        }
 public virtual System.Data.DataTable lookup_Project_projecttype()
 							        {
                                             DataSet dataSet = new DataSet();
@@ -554,6 +591,42 @@ public virtual System.Data.DataTable lookup_Project_projectcategory()
 									        return dataTable;
 							        }
 
+
+						public virtual System.Data.DataTable lookup_change_Project_projectowner(string ProjectTeamid)
+						{
+							DataTable dataTable=new DataTable();
+                            DataSet dataSet=new DataSet();
+							try
+							{
+								 	 
+                                    using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
+									{
+										npsql.Open();
+										using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_change_Project_projectowner\"(@pvar_projectteamid)", npsql))
+										{
+											dbCommand.CommandType = CommandType.Text;
+											dbCommand.Parameters.AddWithValue("pvar_projectteamid",NpgsqlDbType.Varchar,(object)ProjectTeamid??DBNull.Value);
+											using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
+											{
+												dataSet.Reset();
+												dataAdapter.Fill(dataSet);
+												dataTable = dataSet.Tables[0];
+												if (dbCommand.Connection.State != ConnectionState.Closed)
+												{
+													dbCommand.Connection.Dispose();
+												}
+											}
+										}
+										npsql.Close();
+									}
+
+								 
+							}catch{
+								throw;
+							}
+
+							return dataTable;
+						}
 
 
 

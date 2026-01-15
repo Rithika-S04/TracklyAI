@@ -1,132 +1,291 @@
 
-					<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:09 -->
-					@using Microsoft.AspNetCore.Http
-					@inject IHttpContextAccessor HttpContextAccessor
-					@using Microsoft.Extensions.Configuration
-					@inject IConfiguration Configuration
-					@using Admin;
-					@model TracklyAi.Models.ProjectTeamModel
-					@{
-					ViewData["Title"] = @Resource.projectteamlist;
-					Layout = "~/Views/Shared/_Layout.cshtml";
-					}
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:24 -->
+			@using Microsoft.AspNetCore.Http
+			@inject IHttpContextAccessor HttpContextAccessor
+			@using Microsoft.Extensions.Configuration
+			@inject IConfiguration Configuration
+			 @using Admin;   
+			@model TracklyAi.Models.ProjectTeamModel
+@{
+ViewData["Title"] = @Resource.projectteamlist;
+Layout = "~/Views/Shared/_Layout.cshtml";
+}
 
-					<div class="card " style="padding:20px;">
-					<div class="mobileHeader"><!--form_card_header-->
+<div class="mobileHeader"><!--form_card_header-->
 					<div class="row">
-					<div class="col-sm-12 col-xs-12">
-					<h3 class="formHdr">@Resource.projectteamlist</h3>
+						<div class="col-sm-12 col-xs-12">
+							<h3 class="formHdr">@Resource.projectteamlist</h3>
+						</div>
 					</div>
-					</div>
-					</div><!--form_card_header-->
-					<div class="card-body" style="padding:1px;padding-top:0px;">
-
-					@if(TempData["errMessage"] != null)
-					{
-					<div class="row">
-					<div class="col-sm-12 col-xs-12">
-					<div class="alert alert-danger alert-dismissible ">
-					<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-					<span aria-hidden="true">x</span>
-					</button>
-					Info :  @TempData["errMessage"]
-					</div>
-					</div>
-					</div>
-					}
-
-					@if(TempData["message"] != null)
-					{
-					<div class="row">
-					<div class="col-sm-12 col-xs-12">
-					<div class="alert alert-success alert-dismissible ">
-					<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-					<span aria-hidden="true">x</span>
-					</button>
-					Info :  @TempData["message"]
-					</div>
-					</div>
-					</div>
-					}
-
-					<input type="hidden" id="ProjectTeamid" name="ProjectTeamid"/>
-					<div class="row">
-								<div class="col-sm-2 col-xs-12 p-2">
-								<div>
+				</div><!--form_card_header-->
+ 
+@if(TempData["message"] != null)
+{
+<div class="row">
+<div class="col-sm-12 col-xs-12">
+<div class="alert alert-success alert-dismissible ">
+<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+<span aria-hidden="true">x</span>
+</button>
+Info :  @TempData["message"]
+</div>
+</div>
+</div>
+}
+	<div class="row">
+						<div class="col-sm-2 col-xs-12 p-2">
+							<div>
 								<div class="form-group form-group--float-above my-3" > 
-								<label for="tenantid" class="tenant_display">@Resource.tenantdisplayname</label>
-								<select name="tenantid" id="tenantid" class="form-control">
-								</select>
-								<i class="form-group__bar"></i>
-								</div>
-
-								<div id="tenantid-error" class="help-block" style="display: none" role="alert"></div>
-								</div>
+									<label for="tenantid" class="tenant_display">@Resource.tenantdisplayname</label>
+									<select name="tenantid" id="tenantid" class="form-control">
+									</select>
+									<i class="form-group__bar"></i>
 								</div>
 								
-								</div>
-
-					<div class="row"><div class="col-sm-12 col-xs-12">
-					<div class="table-responsive" style="margin:0px;">
-					<table id="tblProjectTeam" class="table order-column hover responsive nowrap mahatTableWidthSetter" style="margin:0px; ">
-					<thead class="thead-default">
-					<tr>
-					
-					<th>@Resource.projectteam_project</th>
-<th>@Resource.projectteam_teammembername</th>
-<th>@Resource.projectteam_teammemberstatus</th>
-<th>@Resource.tenantdisplayname</th>
-
-					<th class="all">Action</th>
-					
-
-					</tr>
-					</thead>
-					<tbody></tbody>
-					
-					</table>
-					</div>
-
-					</div>
-					
-					
-					</div>
-					
-					</div>
-					</div>
-					
-					<link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
-					<script src="~/components/jquery-colorbox/jquery.colorbox.js"></script>
-					<link href="~/css/GallaryContent/style.css" rel="stylesheet" />
-					<link href="~/components/starrr/starrr.css" rel="stylesheet" />
-					
-					<script type="text/javascript">
-
-				 var arr_selected_for_verification = [];
-
-					function fill_ProjectTeam()
-					{
+								<div id="tenantid-error" class="help-block" style="display: none" role="alert"></div>
+							</div>
+						</div>
 						
 
-					var sendFilterData = {
-								"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
-								 
-								}
+						
+						<div class="col-sm-2 col-xs-12 p-2 project_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="project">@Resource.projectteam_project</label>
+										<select name="project" id="project" class="form-control  "></select>
 
-					
+									</div>
+									@Html.ValidationMessageFor(model => model.project)
+									<div id="project-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-2 col-xs-12 p-2 teamname_craftmyapp_container">
+						<div>
+							<div class="form-group" > 
+								<label for="teamname">@Resource.projectteam_teamname</label>
+								@Html.TextBoxFor(m => m.teamname, new {@type="text",@maxlength="128", @class = "form-control form-control-lg mahat_transliterate " })
+
+								 @Html.ValidationMessageFor(model => model.teamname)
+							</div>
+						</div>
+					</div>
+<div class="col-sm-2 col-xs-12 p-2 teammembername_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="teammembername">@Resource.projectteam_teammembername</label>
+										<select name="teammembername" id="teammembername" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.teammembername)
+									<div id="teammembername-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-2 col-xs-12 p-2 teammemberstatus_craftmyapp_container">
+								<div>
+									<div class="form-group form-group--float-above my-3" > 
+										<label for="teammemberstatus">@Resource.projectteam_teammemberstatus</label>
+										<select name="teammemberstatus" id="teammemberstatus" class="form-control  "></select>
+
+									</div>
+									@Html.ValidationMessageFor(model => model.teammemberstatus)
+									<div id="teammemberstatus-error" class="help-block" style="display: none" role="alert"></div>
+								</div>
+							</div>
+<div class="col-sm-2 p-2">
+
+												<button id="btnFilter" class="btn btn-secondary btn--icon-text mt-5"><i class="fa fa-filter"></i> Filter</button>
+
+												</div>
+						</div>
+						 
+	
+	  <div class="card tab-card">
+		  <div class="card-head">
+			<ul class="nav nav-tabs" data-toggle="tabs">
+			  <li class="active cma_fill_tab"><a href="#cma_card_tab"><i class="fa fa-address-card"></i></a></li>
+			  <li class="cma_fill_tab"><a href="#cma_table_tab"><i class="fa fa-table"></i></a></li>
+		   </ul>
+		  </div>
+		  <!--end .card-head -->
+		  <div class="card-body tab-content pt-0">
+			
+			<div class="tab-pane active" id="cma_card_tab">
+				  <div  class="dataTables_wrapper dicover-engae-wrap" style="min-height:0px">
+		   
+					<div class="dataTables__top" id="cma_card_tab_action_container">
+
+						<div class="dataTables_buttons actions" id="cma_card_tab_action_container_action_btn">
+					 
+						</div>
+					</div>
+				</div> 
+				<div class="row automaton_card" id="ProjectTeamContainer"> 
+	 
+
+				</div>
+			</div>
+			<!--end #cma_card_tab -->
+			
+		   <div class="tab-pane" id="cma_table_tab">
+			   
+				<div class="row automaton_table hidden-sm-down"><div class="col-sm-12 col-xs-12">
+					<div class="table-responsive" style="margin:0px;">
+							<table id="tblProjectTeam" class="table order-column hover responsive nowrap mahatTableWidthSetter" style="margin:0px; ">
+							<thead class="thead-default">
+							<tr>
+							 
+							<th>@Resource.projectteam_project</th>
+<th>@Resource.projectteam_teamname</th>
+<th>@Resource.projectteam_teammembername</th>
+<th>@Resource.projectteam_teammemberstatus</th>
+
+							<th class="all">Action</th>
+
+							</tr>
+							</thead>
+							<tbody></tbody>
+							
+							</table>
+					</div>
+				  </div>
+			</div>
+				<!--end #cma_table_tab -->
+		   
+		  </div>
+		  <!--end .card-body -->
+</div>
+<!--end .tab-card -->
+	 
+
+<link href="~/components/jquery-colorbox/colorbox.css" rel="stylesheet" />
+<script src="~/components/jquery-colorbox/jquery.colorbox.js"></script>
+ 
+  <link href="~/components/starrr/starrr.css" rel="stylesheet" />
+
+  
+<script type="text/javascript">
+	var arr_selected_for_verification = [];
+ function fill_ProjectTeam()
+ {
+	 
+	 var sendFilterData = {
+															"tenantid":($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),
+															"project":$("#project").val(),
+"teamname":$("#teamname").val(),
+"teammembername":$("#teammembername").val(),
+"teammemberstatus":$("#teammemberstatus").val(),
+
+														}
+var ProjectTeamdata;
+	 $.ajax({
+type: "GET",
+url: "@Url.Action("get_Project_Team_List", "ProjectTeam")",
+	data: sendFilterData,
+	contentType: "application/json; charset=utf-8",
+	 dataType: "Json",
+	 async: false,
+	success: function(data) {
+	var resultSet = data;
+	ProjectTeamdata = data;
+if (ProjectTeamdata.length > 0)
+{
+$("#ProjectTeamContainer").empty()
+}
+else
+{
+$("#ProjectTeamContainer").empty()
+$("#ProjectTeamContainer").append('<div class="col-md-3 col-sm-6 col-xs-12">No Data</div>'); return;
+}
+	 $.each(resultSet, function(key, obj) {
+$('body').on('click', 'a.img' + obj.projectteamid + '', function(e) {
+e.preventDefault();
+$('.img' + obj.projectteamid + '').colorbox({rel: '.img' + obj.projectteamid, width: "90%", height: "80%" });
+$.colorbox({open: true });
+});
+var ProjectTeamContainer = '<div class="col-md-3 col-sm-6 col-xs-12">' + 
+'<div class="card image-card image-top without-image-card">';
+ProjectTeamContainer = ProjectTeamContainer +'<div class="card-head">';
+ProjectTeamContainer = ProjectTeamContainer +'<header id="header' + obj.projectteamid + '">' + (obj.teamname? obj.teamname:"")+'</header>';
+var Actions=getAuthoController("ProjectTeam")
+											
+											if(Actions !=undefined)
+											{
+var hasValidActions = false;
+var ProjectTeamContainerTemp='';
+											
+												for (var index = 0; index < Actions.length; ++index) {
+														var entry = Actions[index];
+														
+														if(entry.viewname !="bulkdelete" &&  entry.viewname !="compare" && entry.viewname !="bulkaction" && entry.viewname !="upload" && entry.viewname !="versionhistory" && entry.viewname !="list" && entry.viewname !="list_verify_approved" && entry.viewname !="list_verify" && entry.viewname !="post" && entry.viewname !="getall" && entry.viewname !="get" && entry.viewname !="create" && entry.viewname !="check_user" && entry.viewname !="change_password"){
+															var URL = "@Url.Action("entry.viewname", "ProjectTeam")?ProjectTeamid=" + obj.projectteamid
+															URL = URL.replace("entry.viewname", entry.actionmethodname);
+															
+																if(entry.viewname=="delete")
+																{
+																	ProjectTeamContainerTemp+='<li><a href="' + URL + '" class="dropdown-item deleteRecordFromTable">'+entry.actiondisplayname+'</a></li>' 	
+																
+																
+																}
+																else
+																{
+																	ProjectTeamContainerTemp+='<li><a href="' + URL + '" class="dropdown-item">'+entry.actiondisplayname+'</a></li>' 
+																}
+														
+														}	
+
+												}
+if (hasValidActions) {
+ProjectTeamContainer+='<div class="tools cma_card_action_tools"><div class="btn-group">'+
+														'<a href="#" class="btn btn-icon-toggle dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="md md-more-vert"></i></a>';
+														 
+												ProjectTeamContainer+='<ul class="dropdown-menu animation-dock pull-right menu-card-styling" role="menu" style="text-align: left;">'+
+								ProjectTeamContainerTmp +
+	 '</ul></div></div>';
+													}
+										
+else {
+				ProjectTeamContainer += '-';
+			}
+															
+											}
+											else
+											{
+
+												ProjectTeamContainer = ProjectTeamContainer + '-';
+											}
+											
+ProjectTeamContainer = ProjectTeamContainer +'</div>';
+ProjectTeamContainer = ProjectTeamContainer +'<div class="card-body"><div class="scroll">' +
+'<b>Project : </b>' + (obj.project_master? obj.project_master:"-")  +'</br>' +
+'<b>Team Name : </b>' + (obj.teamname? obj.teamname:"-")  +'</br>' +
+'<b>Team Member Name : </b>' + (obj.teammembername_master? obj.teammembername_master:"-")  +'</br>' +
+'<b>Team Member Status : </b>' + (obj.teammemberstatus? obj.teammemberstatus:"-")  +'</br>' +
+'</div>' +
+'</div>' +
+'</div>' +
+ '</div>'
+$("#ProjectTeamContainer").append(ProjectTeamContainer)
+$("#header"+ obj.projectteamid).html((obj.project_master? obj.project_master:"-"));
+
+	});
+	},
+	error: function () {
+$("#ProjectTeamContainer").empty()
+	$("#ProjectTeamContainer").append('No Data');
+	}
+	});
 
 
-					
 
-var table=$("#tblProjectTeam").DataTable({
+	var table=$("#tblProjectTeam").DataTable({
 columnDefs: [{ 
 	 targets: -1,
 	 title: '<i class="fa fa-pencil fa-lg"></i>'
-  }],
-		
+  }], 
 		destroy:true,
-"orderMulti": false,
-	"order": [],"aaSorting": [],
+	"orderMulti": false,
+"order": [],
+"aaSorting": [],
 	autoWidth: !1,responsive:!0,
 	lengthMenu: [
 	[15, 30, 45, -1],
@@ -136,8 +295,8 @@ columnDefs: [{
 	searchPlaceholder: "Search for records..."
 	},
 	 language: { search: '<i class="fa fa-search"></i>', searchPlaceholder: "Search for records..." },
-	dom: "Bfrtip", sDom: '<"dataTables__top"lfB>rt<"dataTables__bottom"ip><"clear">',
-  
+	dom: "Bfrtip",
+	   sDom: '<"dataTables__top"lfB>rt<"dataTables__bottom"ip><"clear">',
 	buttons: [{
 	extend: "excelHtml5",
 	title: "List Of ProjectTeam Data"
@@ -149,13 +308,11 @@ columnDefs: [{
 	title: "List Of ProjectTeam Data"
 	}],
  initComplete: function(a, b) {
-
-
-
-	  $(this).closest(".dataTables_wrapper").find(".dt-buttons").hide();
+	   
+		 $(this).closest(".dataTables_wrapper").find(".dt-buttons").hide();
 	  
-if ($('#btnFilter').length && !$(this).closest(".dataTables_wrapper").find(".automatonShowFilter").length) {
-$(this).closest(".dataTables_wrapper").find(".dataTables_length").prepend(`
+		if ($('#btnFilter').length && !$(this).closest(".dataTables_wrapper").find(".automatonShowFilter").length) {
+	 $(this).closest(".dataTables_wrapper").find(".dataTables_length").prepend(`
 		<i class="automatonShowFilter actions__item mdi material-icons">filter_alt</i>
 	  `);
 
@@ -165,75 +322,15 @@ $(this).closest(".dataTables_wrapper").find(".dataTables_length").prepend(`
 			`);
 		}
  }
-
+count_of_ProjectTeam_project(($("#tenantid").val() ? $("#tenantid").val() : str_tenantid),sendFilterData)
 var Actions=getAutho("ProjectTeam","create")
 		if(Actions != undefined){
 			var create_URL = "@Url.Action("entry.viewname", "ProjectTeam")"
 			create_URL = create_URL.replace("entry.viewname", Actions.actionmethodname);
-			
+
 if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
-			$(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(`
-		   
-		   
-		<div class="dataTables_buttons actions">
-			<div class="input-group prefix">
-							<span class="input-group-addon">
-							<i class="material-icons">search</i>
-							</span>
-							<input type="text" class="form-control dt-global-search" placeholder="Search..." />
-						</div>
-		  <div class="dropdown actions__item cma_top_icon">
-			<i data-toggle="dropdown" class="material-icons">share</i>
-			<ul class="dropdown-menu dropdown-menu-right">
-			  <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
-			  <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
-			 
-			</ul>
-		  </div>
-		 <div class="dropdown actions__item cma_top_icon">
-									<i data-toggle="dropdown" class="material-icons">settings</i>
-									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
-									<li>
-																<label> @Resource.projectteam_project
- <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.projectteam_teammembername
- <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
-															  </li>
-<li>
-																<label> @Resource.projectteam_teammemberstatus
- <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
-															  </li>
-   
-									</ul>
-									</div>
-
-		 <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>
-		</div>
-	  `.replace("create_URL", create_URL))
-}
-
-		$("#cma_card_tab_action_container .card-lst").remove();
-		$("#cma_card_tab_action_container_action_btn").empty()
-		$("#cma_card_tab_action_container_action_btn").append(' <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>'.replace("create_URL", create_URL))
+			  $(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(`   
 	   
-
-if ($(this).hasClass('make-active')) {
-		$('tbody', $(this)).children('tr').first().addClass('active-row');
-		setTimeout(() => {
-		  $('.active-row td:visible:last').addClass('last-active-td');
-		}, 200);
-	  }
-	  $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
-		table.search(this.value).draw();
-	  });
-
-		}
-			else{
-if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
-			$(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(` 
-		
 		
 		<div class="dataTables_buttons actions">
 		<div class="input-group prefix">
@@ -250,6 +347,67 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
 			 
 			</ul>
 		  </div>
+		  <div class="dropdown actions__item cma_top_icon">
+									<i data-toggle="dropdown" class="material-icons">settings</i>
+									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
+									<li>
+																<label> @Resource.projectteam_project
+ <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.projectteam_teamname
+ <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.projectteam_teammembername
+ <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.projectteam_teammemberstatus
+ <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
+															  </li>
+   
+									</ul>
+									</div>
+		 <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>
+		</div>
+	  `.replace("create_URL", create_URL))
+}
+
+		$("#cma_card_tab_action_container .card-lst").remove();
+		$("#cma_card_tab_action_container_action_btn").empty()
+		$("#cma_card_tab_action_container_action_btn").append(' <a href="create_URL" class="btn btn-rounded add-row-btn cma_add_button">Add <span class="material-icons">add</span></a>'.replace("create_URL", create_URL))
+	   
+
+
+			if ($(this).hasClass('make-active')) {
+		$('tbody', $(this)).children('tr').first().addClass('active-row');
+		setTimeout(() => {
+		  $('.active-row td:visible:last').addClass('last-active-td');
+		}, 200);
+	  }
+	  $(this).closest(".dataTables_wrapper").find(".dt-global-search").on('keyup', function() {
+		table.search(this.value).draw();
+	  });
+		}else{
+if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_buttons").length == 0) {
+			$(this).closest(".dataTables_wrapper").find(".dataTables__top").prepend(` 
+		
+		<div class="dataTables_buttons actions">
+<div class="input-group prefix">
+							<span class="input-group-addon">
+							<i class="material-icons">search</i>
+							</span>
+							<input type="text" class="form-control dt-global-search" placeholder="Search..." />
+						</div>
+		  <div class="dropdown actions__item cma_top_icon">
+			<i data-toggle="dropdown" class="material-icons">share</i>
+			<ul class="dropdown-menu dropdown-menu-right">
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="excel">Excel (.xlsx)</a>
+			  <a href="javascript: void 0" class="dropdown-item" data-table-action="csv">CSV (.csv)</a>
+			 
+			</ul>
+		  </div>
 		 <div class="dropdown actions__item cma_top_icon">
 									<i data-toggle="dropdown" class="material-icons">settings</i>
 									<ul class="dropdown-menu dropdown-menu-right ColVis_collection">
@@ -258,12 +416,16 @@ if ($(this).closest(".dataTables_wrapper").find(".dataTables__top .dataTables_bu
  <input type="checkbox" class="colvis_switch" data-column="0" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.projectteam_teammembername
+																<label> @Resource.projectteam_teamname
  <input type="checkbox" class="colvis_switch" data-column="1" checked /></label>
 															  </li>
 <li>
-																<label> @Resource.projectteam_teammemberstatus
+																<label> @Resource.projectteam_teammembername
  <input type="checkbox" class="colvis_switch" data-column="2" checked /></label>
+															  </li>
+<li>
+																<label> @Resource.projectteam_teammemberstatus
+ <input type="checkbox" class="colvis_switch" data-column="3" checked /></label>
 															  </li>
    
 									</ul>
@@ -282,10 +444,14 @@ if ($(this).hasClass('make-active')) {
 	  });
 
 		}
-		
+
+  
+ 
+		 
+
 	}
-	 ,columns: [
-		    
+	  ,columns: [
+		 
 		{data: 'project_master',
 mRender: function (data, type, row) {
 var Actions_=getAutho('Project','detail')
@@ -304,6 +470,7 @@ return row['project_master']
 }
 }
 }},
+{data: 'teamname'},
 {data: 'teammembername_master',
 mRender: function (data, type, row) {
 var Actions_=getAutho('users','detail')
@@ -323,7 +490,6 @@ return row['teammembername_master']
 }
 }},
 {data: 'teammemberstatus'},
-{data: '_tenantname'},
 
 		{
 					"sName": "projectteamid",
@@ -394,49 +560,11 @@ return row['teammembername_master']
 
 					}
 					}
-	
 
 	 ],
-	ajax: {
-	url: "@Url.Action("get_Project_Team_List", "ProjectTeam")",
-	type: 'GET',
-	dataType: 'json',
-	dataSrc: '',
-	data: sendFilterData,
-	error: function(jqXHR, textStatus, errorThrown) {
-	if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
-	{
-	swal({
-	title: 'Failed!',
-	text: jqXHR.responseText,
-	type: 'error',
-	buttonsStyling: false,
-	confirmButtonClass: 'btn btn-primary',
-							allowOutsideClick: false,
-						allowEscapeKey: false,
-						allowEnterKey: false
-	}).then(function() {
-	window.location = "@Url.Action("AuthorizationFailed", "users")"
-	}) 
-	}
-	else
-	{
-		swal({
-		title: 'Contact Administrator !',
-		text: jqXHR.responseText,
-		type: 'error',
-		buttonsStyling: false,
-		confirmButtonClass: 'btn btn-primary',
-						allowOutsideClick: false,
-						allowEscapeKey: false,
-						allowEnterKey: false
-		}) 
-	}
-	}
-	}
+	data:ProjectTeamdata
 	})
-	 
-	  
+		  
  $('body').on('click', '.ColVis_collection li', function(a) {
 	event.stopPropagation();
   });
@@ -449,59 +577,163 @@ return row['teammembername_master']
 
  
 
-   
+  $(".dataTables_filter input[type=search]").focus(function() {
+	$(this).closest(".dataTables_filter").addClass("dataTables_filter--toggled")
+  }), $(".dataTables_filter input[type=search]").blur(function() {
+	$(this).closest(".dataTables_filter").removeClass("dataTables_filter--toggled")
+  })
+
+
+
+  
 	 
 
+}
 
+
+$(document).ready(function () {
+
+ 
+		 
+ fill_ProjectTeam()
+		 $(".cma_fill_tab").click(function(){
+				fill_ProjectTeam()
+		})
+		var Actions=getAutho("ProjectTeam","list")
+		if(Actions == undefined){
+			window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
+		}
 	
+ 
+});
+
+  $("body").on("click", "[data-table-action]", function(a) {
+	a.preventDefault();
+	var b = $(this).data("table-action");
+   // console.log('dataTables_wrapper', $(this).closest(".dataTables_wrapper").find(".buttons-print"));
+	if ("excel" === b && $(this).closest(".dataTables_wrapper").find(".buttons-excel").trigger("click"), "csv" === b && $(this).closest(".dataTables_wrapper").find(".buttons-csv").trigger("click"), "print" === b && $(this).closest(".dataTables_wrapper").find(".buttons-print").trigger("click"), "fullscreen" === b) {
+	  var c = $(this).closest(".card");
+	  c.hasClass("card--fullscreen") ? (c.removeClass("card--fullscreen"), $("body").removeClass("data-table-toggled")) : (c.addClass("card--fullscreen"), $("body").addClass("data-table-toggled"))
+	}
+  });
+</script>
+<script>
+var strteammemberstatus;
+</script>
+@if (Model != null)
+{
+if (Model.teammemberstatus != null && Model.teammemberstatus.ToString() != "")
+{
+<script>
+strteammemberstatus = "@Model.teammemberstatus";
+</script>
+}
+}
+
+<script>
+$(document).ready(function () {
+$.ajax({
+url: '@Url.Action("get_lookups_by_entity","lookups")',
+dataType: 'json',
+data:{id: 'ProjectTeam' },
+success: function(data) {
 
 
-							
-					}
-						
 
-					$(document).ready(function () {
+		$.each(data, function(index, optionDataInner) {
+
+				
+											if(optionDataInner.fieldname=="teammemberstatus"){
+												var ddltarget_teammemberstatus = "#teammemberstatus"
+												$(ddltarget_teammemberstatus).empty();
+												$(ddltarget_teammemberstatus).append("<option value=''>Choose</option>")
+												var options_teammemberstatus = optionDataInner.fielddesc.split(',');
+												options_teammemberstatus.sort(function (a, b) {
+																		return a.localeCompare(b);
+													});
+												options_teammemberstatus.forEach(function(option_teammemberstatus){
+													if(strteammemberstatus== option_teammemberstatus){
+													$(ddltarget_teammemberstatus).append('<option selected value="' + option_teammemberstatus + '">' + option_teammemberstatus+ '</option>')
+													 
+													}
+													else
+													$(ddltarget_teammemberstatus).append('<option  value="' + option_teammemberstatus + '">' + option_teammemberstatus+ '</option>')
+													  
+												})  
+ 
+											}
 
 
-					fill_ProjectTeam()
+
+		});
 
 
-					var Actions=getAutho("ProjectTeam","list")
-					if(Actions == undefined){
-					window.location = "@Url.Action("RoleAuthorizationFailed", "users")"
-					}
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+})
+		
+</script>
 
 
+						<script>
+						$(document).ready(function () {
 
-
-					});
-					
-
-					$("body").on("click", "[data-table-action]", function(a) {
-					a.preventDefault();
-					var b = $(this).data("table-action");
-					console.log('dataTables_wrapper', $(this).closest(".dataTables_wrapper").find(".buttons-print"));
-					if ("excel" === b && $(this).closest(".dataTables_wrapper").find(".buttons-excel").trigger("click"), "csv" === b && $(this).closest(".dataTables_wrapper").find(".buttons-csv").trigger("click"), "print" === b && $(this).closest(".dataTables_wrapper").find(".buttons-print").trigger("click"), "fullscreen" === b) {
-					var c = $(this).closest(".card");
-					c.hasClass("card--fullscreen") ? (c.removeClass("card--fullscreen"), $("body").removeClass("data-table-toggled")) : (c.addClass("card--fullscreen"), $("body").addClass("data-table-toggled"))
-					}
-					});
-					</script>
-					
-					
-					
-					
-								<script>
-								$(document).ready(function () {
-								$("#tenantid").change(function(){
+							$("#tenantid").change(function(){
+																
 								fill_ProjectTeam();
-								})
+								
+							})
 
-								$("#btnFilter").click(function(){
+
+							$("#btnFilter").click(function(){
+
+								$("#ProjectTeamContainer").empty()
+									
 								fill_ProjectTeam();
-								})
-								});
-								</script> 
+							})
+
+								var Actions_=getAutho("ProjectTeam","create")
+								if(Actions_ !=  undefined)
+								{
+									var create_URL = "@Url.Action("entry.viewname", "ProjectTeam")"
+									create_URL = create_URL.replace("entry.viewname", Actions_.actionmethodname);
+									$(".btnCreate").attr('href',create_URL)
+									$(".btnCreate").show()
+								}
+
+
+						});
+						</script> 
 
 <script>
 
@@ -631,8 +863,383 @@ allowEnterKey: false
 </script>
 
 
+
+					<script>
+					var strproject;
+					</script>
+						@if (Model != null)
+						{
+							if(Model.project != null && Model.project.ToString() != "")
+							{
+							<script>
+								 strproject="@Model.project"
+							</script>
+							}
+						}
+					<script>
 					
+
+					function lookup_ProjectTeam_project(tenantid) {
+
+					var ddltarget_project = $('#project');
+					ddltarget_project.empty();;
+					ddltarget_project.select2({
+						ajax: {
+							url: '@Url.Action("lookup_ProjectTeam_project")',
+							dataType: 'json',
+							data: function (params) {
+
+								return {
+									"tenantid":tenantid,
+
+									'searchterm': params.term || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': params.page || 1
+
+								};
+							},
+							delay: 500,
+							processResults: function (data, params) {
+								
+								if (data.length > 0) {
+									data = data.filter(item => item.projectname !== null);
+									data.sort((a, b) =>
+										String(a.projectname).toLowerCase().localeCompare(String(b.projectname).toLowerCase()) 
+									);
+								}
+								for (i = 0; i < data.length; i++) {
+									data[i].id =  data[i].Projectid;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
+								}
+								return {
+									results: data,
+									pagination: {
+										more: data != null && data.length == typeaheadpagesize
+									}
+								};
+							}
+						},
+						placeholder: 'Choose',
+						minimumResultsForSearch: typeaheadpagesize,
+						templateResult: formatSelectOption_lookup_ProjectTeam_project,
+						 templateSelection: formatSelectSelected_lookup_ProjectTeam_project
+
+					});
+
+							  var sendFilterData = {
+									"tenantid":tenantid,
+
+									'searchterm': strproject || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': 1
+
+								};
+								$.ajax({
+								url: '@Url.Action("lookup_ProjectTeam_project")',
+								dataType: 'json',
+								data: sendFilterData,
+								success: function (data) {
+									 for (i = 0; i < data.length; i++) {
+										if (data[i].Projectid == strproject) {
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
+											ddltarget_project.append(option).trigger('update');
+
+											ddltarget_project.trigger({
+												type: 'select2:select',
+												params: {
+													data: data
+												}
+											});
+										}
+									}
+								}
+							});
+
+
+				}
+
+				function formatSelectSelected_lookup_ProjectTeam_project(item) {
+					 
+					if (!item) {
+						return 'Choose';
+					}
+					if (item.text != "") {
+						var textValue = item.text;
+					}
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
+					} 
 					
+					return textValue;
+				}
+				function formatSelectOption_lookup_ProjectTeam_project(item) {
+					if (item.loading) {
+						return item.text;
+					}
+
+					var textValue = item.projectname+ ' ' + item.projectno;
+					return textValue;
+
+				 }
+
+
+ 
+</script>
+<script>
+						$(document).ready(function(){
+						setTimeout(function () {
+									lookup_ProjectTeam_project(str_tenantid)
+								}, 3000)
+							
+							
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strteammembername;
+</script>
+	@if (Model != null)
+	{
+		if(Model.teammembername != null && Model.teammembername.ToString() != "")
+		{
+		<script>
+			 strteammembername="@Model.teammembername"
+		</script>
+		}
+	}
+<script>
+function lookup_ProjectTeam_teammembername(tenantid) {
+
+var sendFilterData = {
+	"tenantid":tenantid
+}
+
+$.ajax({
+url: '@Url.Action("lookup_ProjectTeam_teammembername")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+		if (data.length > 0) {
+			data = data.filter(item => item.username !== null);
+			data.sort((a, b) =>
+				String(a.username).toLowerCase().localeCompare(String(b.username).toLowerCase()) 
+			);
+		}
+	   var ddltarget_teammembername="#teammembername"
+		$(ddltarget_teammembername).empty();
+		
+		$(ddltarget_teammembername).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+					if(strteammembername== optionDataInner.usersid)
+					$(ddltarget_teammembername).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					else
+					$(ddltarget_teammembername).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_ProjectTeam_teammembername(str_tenantid)
+							
+
+
+						})
+						
+						</script>
+
+<script>
+					$(document).ready(function () {
+						 
+						$("#tenantid").change(function(){
+								 lookup_ProjectTeam_project($("#tenantid").val())
+lookup_ProjectTeam_teammembername($("#tenantid").val())
+
+						})
 					
+
+					});
+					</script>
+					<script>
+					var strproject;
+					</script>
+						@if (Model != null)
+						{
+							if(Model.project != null && Model.project.ToString() != "")
+							{
+							<script>
+								 strproject="@Model.project"
+							</script>
+							}
+						}
+					<script>
 					
+
+					function count_of_ProjectTeam_project(tenantid) {
+
+					var ddltarget_project = $('#project');
+					ddltarget_project.empty();;
+					ddltarget_project.select2({
+						ajax: {
+							url: '@Url.Action("count_of_ProjectTeam_project")',
+							dataType: 'json',
+							data: function (params) {
+
+								return {
+									"tenantid":tenantid,
+
+									'searchterm': params.term || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': params.page || 1
+
+								};
+							},
+							delay: 500,
+							processResults: function (data, params) {
+								
+								if (data.length > 0) {
+									data = data.filter(item => item.projectname !== null);
+									data.sort((a, b) =>
+										String(a.projectname).toLowerCase().localeCompare(String(b.projectname).toLowerCase()) 
+									);
+								}
+								for (i = 0; i < data.length; i++) {
+									data[i].id =  data[i].Projectid;
+									data[i].name = data[i].projectname+ ' ' + data[i].projectno;
+								}
+								return {
+									results: data,
+									pagination: {
+										more: data != null && data.length == typeaheadpagesize
+									}
+								};
+							}
+						},
+						placeholder: 'Choose',
+						minimumResultsForSearch: typeaheadpagesize,
+						templateResult: formatSelectOption_count_of_ProjectTeam_project,
+						 templateSelection: formatSelectSelected_count_of_ProjectTeam_project
+
+					});
+
+							  var sendFilterData = {
+									"tenantid":tenantid,
+
+									'searchterm': strproject || ''
+									,'pagesize': typeaheadpagesize
+									,'pagenumber': 1
+
+								};
+								$.ajax({
+								url: '@Url.Action("count_of_ProjectTeam_project")',
+								dataType: 'json',
+								data: sendFilterData,
+								success: function (data) {
+									 for (i = 0; i < data.length; i++) {
+										if (data[i].Projectid == strproject) {
+											var option = new Option(data[i].projectname+ ' ' + data[i].projectno,data[i].Projectid, true, true);
+											ddltarget_project.append(option).trigger('update');
+
+											ddltarget_project.trigger({
+												type: 'select2:select',
+												params: {
+													data: data
+												}
+											});
+										}
+									}
+								}
+							});
+
+
+				}
+
+				function formatSelectSelected_count_of_ProjectTeam_project(item) {
+					 
+					if (!item) {
+						return 'Choose';
+					}
+					if (item.text != "") {
+						var textValue = item.text;
+					}
+					else if (item.projectname+ ' ' + item.projectno) {
+						var textValue = item.projectname+ ' ' + item.projectno
+					} 
 					
+					return textValue;
+				}
+				function formatSelectOption_count_of_ProjectTeam_project(item) {
+					if (item.loading) {
+						return item.text;
+					}
+
+					var textValue = item.projectname+ ' ' + item.projectno;
+					return textValue;
+
+				 }
+
+
+ 
+</script>
+
+
+<script>$(document).ready(function () {
+						 
+					 
+$('body').on('click', '.list_status', function(a) {
+	$("#project").val($(this).attr('id'))
+
+	fill_ProjectTeam()
+});
+
+   
+});</script>

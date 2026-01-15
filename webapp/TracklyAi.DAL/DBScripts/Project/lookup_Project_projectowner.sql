@@ -5,14 +5,17 @@
 
                                 
                                 )
-								RETURNS TABLE("usersid" Varchar
-,username Varchar
-,userrole Varchar
+								RETURNS TABLE("ProjectTeamid" Varchar
+,teamname Varchar
+,project Varchar
+,teamname Varchar
+,teammembername Varchar
+,teammemberstatus Varchar
 ) 
 						 		AS $BODY$
                                 declare lvar_tenantid varchar[];declare lstr_usersid varchar;
 								BEGIN
-								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:06*/
+								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:10*/
 							    
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -35,11 +38,11 @@
                                 
                                 RETURN QUERY        
 								SELECT  
-								CAST(users.usersid AS Varchar) as usersid,CAST(users.username AS Varchar) as username,CAST(users.userrole AS Varchar) as userrole
-								FROM users
-								 WHERE COALESCE(cast(users.tenantid as varchar),'') = Any(lvar_tenantid) AND users.isdeleted=false
+								CAST(ProjectTeam.ProjectTeamid AS Varchar) as ProjectTeamid,CAST(ProjectTeam.teamname AS Varchar) as teamname,CAST(ProjectTeam.project AS Varchar) as project,CAST(ProjectTeam.teamname AS Varchar) as teamname,CAST(ProjectTeam.teammembername AS Varchar) as teammembername,CAST(ProjectTeam.teammemberstatus AS Varchar) as teammemberstatus
+								FROM ProjectTeam
+								 WHERE COALESCE(cast(ProjectTeam.tenantid as varchar),'') = Any(lvar_tenantid) AND ProjectTeam.isdeleted=false
 
- ORDER BY users.userrole ASC
+ ORDER BY ProjectTeam.project ASC
                                 ;
 								
 											

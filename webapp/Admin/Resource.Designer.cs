@@ -2217,6 +2217,24 @@ public static string project_startdate {
                                 }
                             }
                             
+public static string project_teammembername {
+                                get {
+                                    return ResourceManager.GetString("project_teammembername", resourceCulture);
+                                }
+                            }
+                            
+public static string project_teammemberstatus {
+                                get {
+                                    return ResourceManager.GetString("project_teammemberstatus", resourceCulture);
+                                }
+                            }
+                            
+public static string project_teamname {
+                                get {
+                                    return ResourceManager.GetString("project_teamname", resourceCulture);
+                                }
+                            }
+                            
 public static string projectandclientcontext {
                                 get {
                                     return ResourceManager.GetString("projectandclientcontext", resourceCulture);
@@ -2298,6 +2316,12 @@ public static string projectteam_teammembername {
 public static string projectteam_teammemberstatus {
                                 get {
                                     return ResourceManager.GetString("projectteam_teammemberstatus", resourceCulture);
+                                }
+                            }
+                            
+public static string projectteam_teamname {
+                                get {
+                                    return ResourceManager.GetString("projectteam_teamname", resourceCulture);
                                 }
                             }
                             

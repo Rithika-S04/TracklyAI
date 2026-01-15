@@ -15211,7 +15211,7 @@
 		   	align-items: center !important;
 		   }
 
-		
+
 
 		   /* Back button styling */
 		   .page-header-box h1 a i {
@@ -15613,15 +15613,22 @@
 		   /* Title Text Styling */
 		   body.layout-top-nav .page-header-box h1,
 		   body.layout-top-nav .page-title {
-/*		   	display: inline-block !important;
-*/		   	color: #fff !important;
+		   	/*		   	display: inline-block !important;
+*/
+		   	color: #fff !important;
 		   	margin: 0;
 		   	font-size: 16px;
 		   	white-space: nowrap;
 		   	vertical-align: middle;
 		   	font-weight: 600;
-		   	max-width: 30% !important;
-		   	/* User Request: 30% width */
+		   	width: fit-content !important;
+		   	/* Force tight fit */
+		   	flex: 0 0 auto !important;
+		   	/* Do not grow */
+		   	display: flex !important;
+		   	/* Align icon and text */
+		   	align-items: center !important;
+		   	max-width: 50% !important;
 		   	overflow: hidden;
 		   	text-overflow: ellipsis;
 		   }

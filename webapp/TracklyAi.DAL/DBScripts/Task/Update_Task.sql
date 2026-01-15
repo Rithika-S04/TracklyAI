@@ -58,7 +58,7 @@ pvar_dependencytype  Varchar(1024)
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:55:34*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 11:35:06*/
 			  IF "Check_Authorization"(pvar_modifieduser, 'Task', 'edit') THEN
 
 

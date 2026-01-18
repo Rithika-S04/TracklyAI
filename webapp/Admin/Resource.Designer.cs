@@ -93,6 +93,12 @@ public static string addedtaskbreakdown {
                                 }
                             }
                             
+public static string addemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("addemployeedashboard", resourceCulture);
+                                }
+                            }
+                            
 public static string addenvironmentlist {
                                 get {
                                     return ResourceManager.GetString("addenvironmentlist", resourceCulture);
@@ -933,6 +939,12 @@ public static string detaildatabasedetails {
                                 }
                             }
                             
+public static string detailemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("detailemployeedashboard", resourceCulture);
+                                }
+                            }
+                            
 public static string detailenvironmentlist {
                                 get {
                                     return ResourceManager.GetString("detailenvironmentlist", resourceCulture);
@@ -1140,6 +1152,24 @@ public static string devopsengineer {
 public static string download {
                                 get {
                                     return ResourceManager.GetString("download", resourceCulture);
+                                }
+                            }
+                            
+public static string employeedashboard {
+                                get {
+                                    return ResourceManager.GetString("employeedashboard", resourceCulture);
+                                }
+                            }
+                            
+public static string employeedashboard_employeename {
+                                get {
+                                    return ResourceManager.GetString("employeedashboard_employeename", resourceCulture);
+                                }
+                            }
+                            
+public static string employeedashboardlist {
+                                get {
+                                    return ResourceManager.GetString("employeedashboardlist", resourceCulture);
                                 }
                             }
                             
@@ -2652,6 +2682,12 @@ public static string removecurrency {
 public static string removedatabasedetails {
                                 get {
                                     return ResourceManager.GetString("removedatabasedetails", resourceCulture);
+                                }
+                            }
+                            
+public static string removeemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("removeemployeedashboard", resourceCulture);
                                 }
                             }
                             
@@ -4188,6 +4224,12 @@ public static string updatecurrency {
 public static string updatedatabasedetails {
                                 get {
                                     return ResourceManager.GetString("updatedatabasedetails", resourceCulture);
+                                }
+                            }
+                            
+public static string updateemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("updateemployeedashboard", resourceCulture);
                                 }
                             }
                             

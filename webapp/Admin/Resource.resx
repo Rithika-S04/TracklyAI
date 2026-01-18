@@ -70,6 +70,8 @@
     <value>Add Database Details</value>
   </data><data name="addedtaskbreakdown" xml:space="preserve">
     <value>Added Task Breakdown</value>
+  </data><data name="addemployeedashboard" xml:space="preserve">
+    <value>Add Employee Dashboard</value>
   </data><data name="addenvironmentlist" xml:space="preserve">
     <value>Add Environment List</value>
   </data><data name="addepic" xml:space="preserve">
@@ -354,6 +356,8 @@
     <value>Detail Currency</value>
   </data><data name="detaildatabasedetails" xml:space="preserve">
     <value>Detail Database Details</value>
+  </data><data name="detailemployeedashboard" xml:space="preserve">
+    <value>Detail Employee Dashboard</value>
   </data><data name="detailenvironmentlist" xml:space="preserve">
     <value>Detail Environment List</value>
   </data><data name="detailepic" xml:space="preserve">
@@ -424,6 +428,14 @@
     <value>DevOps Engineer</value>
   </data><data name="download" xml:space="preserve">
     <value>Download</value>
+  </data><data name="employeedashboard" xml:space="preserve">
+    <value>Employee Dashboard</value>
+  </data><data name="employeedashboard" xml:space="preserve">
+    <value>EmployeeDashboard</value>
+  </data><data name="employeedashboard_employeename" xml:space="preserve">
+    <value>Employee Name</value>
+  </data><data name="employeedashboardlist" xml:space="preserve">
+    <value>Employee Dashboard List</value>
   </data><data name="environment" xml:space="preserve">
     <value>Environment</value>
   </data><data name="environmentconfiguration" xml:space="preserve">
@@ -948,6 +960,8 @@
     <value>Remove Currency</value>
   </data><data name="removedatabasedetails" xml:space="preserve">
     <value>Remove Database Details</value>
+  </data><data name="removeemployeedashboard" xml:space="preserve">
+    <value>Remove Employee Dashboard</value>
   </data><data name="removeenvironmentlist" xml:space="preserve">
     <value>Remove Environment List</value>
   </data><data name="removeepic" xml:space="preserve">
@@ -1468,6 +1482,8 @@
     <value>Update Currency</value>
   </data><data name="updatedatabasedetails" xml:space="preserve">
     <value>Update Database Details</value>
+  </data><data name="updateemployeedashboard" xml:space="preserve">
+    <value>Update Employee Dashboard</value>
   </data><data name="updateenvironmentlist" xml:space="preserve">
     <value>Update Environment List</value>
   </data><data name="updateepic" xml:space="preserve">

@@ -38,7 +38,7 @@ namespace Admin
 			public void ConfigureServices(IServiceCollection services)
 			{
 //Please remove comment from below line if you wish to see the changes of razor files immediately
-//services.AddRazorPages().AddRazorRuntimeCompilation();
+services.AddRazorPages().AddRazorRuntimeCompilation();
 				services.Configure<ApiSettings>(Configuration.GetSection("ApiSettings"));
 				services.Configure<MailSettings>(Configuration.GetSection("MailSettings"));
 				services.Configure<FormOptions>(options => { options.ValueCountLimit = int.MaxValue; options.ValueLengthLimit = int.MaxValue; options.MultipartBodyLengthLimit = int.MaxValue; });

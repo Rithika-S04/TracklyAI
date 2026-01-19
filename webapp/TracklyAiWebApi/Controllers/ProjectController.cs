@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:08
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:12
 				public class ProjectController : BaseController
 				{
 				    public ProjectController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -449,6 +449,24 @@ namespace TracklyAiWebApi.Controllers
 									return dtProject;
 							}
 [HttpGet()]
+							[ActionName("lookup_Project_teammembername")]
+							public virtual System.Data.DataTable lookup_Project_teammembername(String tenantid,string loginUserID="")
+							{
+									DataTable dtProject = new DataTable();
+									try
+									{   
+                                        tenantid=pvar_tenantid;
+                                        
+										dtProject = objProjectDAL.lookup_Project_teammembername(tenantid);
+									}
+									catch (Exception ex)
+									{
+										 _logger.LogError(ex,"An exception occurred in - lookup_Project_teammembername, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+             
+									}
+									return dtProject;
+							}
+[HttpGet()]
 							[ActionName("lookup_Project_projecttype")]
 							public virtual System.Data.DataTable lookup_Project_projecttype(string loginUserID="")
 							{
@@ -485,6 +503,22 @@ namespace TracklyAiWebApi.Controllers
 									return dtProject;
 							}
 
+[HttpGet()]
+							[ActionName("lookup_change_Project_projectowner")]
+							public virtual System.Data.DataTable lookup_change_Project_projectowner(string ProjectTeamid,string loginUserID="")
+							{
+									DataTable dtProjectTeam = new DataTable();
+									try
+									{
+										dtProjectTeam = objProjectDAL.lookup_change_Project_projectowner(ProjectTeamid);
+									}
+									catch (Exception ex)
+									{
+										 _logger.LogError(ex,"An exception occurred in - lookup_change_Project_projectowner, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+             
+									}
+									return dtProjectTeam;
+							}
 
 
 

@@ -8,6 +8,7 @@
 ,_tenantname Varchar
 ,"ProjectTeamid" uuid
 ,project Varchar
+,teamname Varchar
 ,teammembername Varchar
 ,teammemberstatus Varchar
 ,createduser uuid
@@ -24,7 +25,7 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:04*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:19*/
 			  		 
               RETURN QUERY
 			  SELECT  
@@ -32,6 +33,7 @@
 ,tenant.businessname as _tenantname
 ,ProjectTeam.ProjectTeamid
 ,CAST(_Project.projectname||' '||_Project.projectno AS VARCHAR) as project
+,ProjectTeam.teamname
 ,CAST(__users.username||' '||__users.userrole AS VARCHAR) as teammembername
 ,ProjectTeam.teammemberstatus
 

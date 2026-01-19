@@ -29,13 +29,13 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/10/2026 06:39:54
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/18/2026 16:08:00
 				
                 
                 
                 
                 
-				public class testimageController : BaseController
+				public class EmployeeDashboardController : BaseController
 				{	 
 					private IWebHostEnvironment hostingEnv;
 					private IOptions<ApiSettings> _balSettings;
@@ -47,11 +47,11 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                     private string  accesskey = "";
 					private IHttpContextAccessor _accessor;
                     public IConfiguration Configuration { get; }
-                    private readonly ILogger<testimageController> _logger;
+                    private readonly ILogger<EmployeeDashboardController> _logger;
                     private static string authProvider = "";
                     
                     StorageUtil util;
-					public testimageController(IConfiguration configuration,IHttpContextAccessor accessor,IOptions<ApiSettings> ApiSettings, IOptions<MailSettings> MailSettings, IWebHostEnvironment env, ILogger<testimageController> logger):base( configuration)
+					public EmployeeDashboardController(IConfiguration configuration,IHttpContextAccessor accessor,IOptions<ApiSettings> ApiSettings, IOptions<MailSettings> MailSettings, IWebHostEnvironment env, ILogger<EmployeeDashboardController> logger):base( configuration)
 					{
                         _logger = logger;
 						this.hostingEnv = env;
@@ -76,43 +76,31 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 	              
 
 					
-			  public virtual IActionResult Add_testimage()
+			  public virtual IActionResult Add_Employee_Dashboard()
 			  {
 					return View();
 			  }	
 			  [HttpPost()]
-			public virtual async Task<string> Add_testimage(testimageModel model, IFormCollection collection)
+			public virtual async Task<string> Add_Employee_Dashboard(EmployeeDashboardModel model, IFormCollection collection)
 			{
 				string strReturnMessage = "";
 				
 				try
 				{
-					ModelState.Remove("testimageid");
+					ModelState.Remove("EmployeeDashboardid");
 					ModelState.Remove("createduser");
                     ModelState.Remove("craftmyapp_actionmethodname");
-                    model.craftmyapp_actionmethodname="Add_testimage";
+                    model.craftmyapp_actionmethodname="Add_Employee_Dashboard";
 					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
 								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
 								else
 								return "Session Expired";
-					ModelState.Remove("testany");
-ModelState.Remove("testimage");
-ModelState.Remove("testdocumet");
-ModelState.Remove("testaudio");
-ModelState.Remove("testvideo");
-ModelState.Remove("testcamere");
-
 					
-			 	    model.testany = collection["testany_existing"];
-model.testimage = collection["testimage_existing"];
-model.testdocumet = collection["testdocumet_existing"];
-model.testaudio = collection["testaudio_existing"];
-model.testvideo = collection["testvideo_existing"];
-model.testcamere = collection["testcamere_existing"];
-
+					
+			 	    
 					 if (ModelState.IsValid)
 					 {
-							 testimageModelValidator validator = new testimageModelValidator();
+							 EmployeeDashboardModelValidator validator = new EmployeeDashboardModelValidator();
 							 ValidationResult results = validator.Validate(model);
 							 if (!results.IsValid)
 							 {
@@ -125,56 +113,10 @@ model.testcamere = collection["testcamere_existing"];
 							 }
 							 else
 							 {
-								 model.testimageid =Guid.NewGuid(); 
+								 model.EmployeeDashboardid =Guid.NewGuid(); 
                                  
-								 var files = Request.Form.Files;
-foreach (var file in files) 
-{
-var filename = ContentDispositionHeaderValue
-.Parse(file.ContentDisposition)
-.FileName
-.Trim('"'); 
-string fileExtention = "." + filename.Split('.').Last(); 
-Random rnd = new Random();
-string uploadFileName = System.Text.RegularExpressions.Regex.Replace(filename.Split('.').First(), @"[^0-9a-zA-Z_.]+", "").Replace(" ", String.Empty)+"_"+"testimage_" +rnd.Next(1, 10000).ToString() + DateTime.Now.ToString("ddMMyyHHmmss")+ fileExtention;
-if (fileExtention != ".")
-{
-Stream stream = file.OpenReadStream();
-string fileURL=await util.fileSystem.UploadFileAsync(stream, Configuration.GetSection("AzureBlobStorageSetttings:folderName").Value, uploadFileName);
-if (file.Name == "testany")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testany +=  uploadFileName ;
-}
-if (file.Name == "testimage")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testimage +=  uploadFileName ;
-}
-if (file.Name == "testdocumet")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testdocumet +=  uploadFileName ;
-}
-if (file.Name == "testaudio")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testaudio +=  uploadFileName ;
-}
-if (file.Name == "testvideo")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testvideo +=  uploadFileName ;
-}
-if (file.Name == "testcamere")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testcamere +=  uploadFileName ;
-}
-}
-}
-
-                                 strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/testimage/Add_testimage", model);
+								 
+                                 strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/EmployeeDashboard/Add_Employee_Dashboard", model);
                                     
 								 
 							 }
@@ -189,7 +131,7 @@ model.testcamere +=  uploadFileName ;
 			 catch (Exception ex)
 			 {
                  
-                 _logger.LogError(ex,"An exception occurred in - testimage / Add_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                 _logger.LogError(ex,"An exception occurred in - EmployeeDashboard / Add_Employee_Dashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
                
 				 strReturnMessage = ex.Message;
 			 }
@@ -217,14 +159,14 @@ model.testcamere +=  uploadFileName ;
 		   }
 
 				
-			  public virtual async Task<IActionResult> Update_testimage(string testimageid)
+			  public virtual async Task<IActionResult> Update_Employee_Dashboard(string EmployeeDashboardid)
 			  {
 
                     string redirectTo="";
                     if(HttpContext.Session.GetString("TracklyAirole_JSON") != null){
                             DataTable TracklyAirole_JSON =HttpContext.Session.GetSession<DataTable>("TracklyAiroles");
                             DataView dv = new DataView(TracklyAirole_JSON);
-                            dv.RowFilter = "controllername='testimage' AND viewname='list'";
+                            dv.RowFilter = "controllername='EmployeeDashboard' AND viewname='list'";
 
                             if(dv.Count  >0){
                                 redirectTo = dv[0]["actionmethodname"] as string;
@@ -232,16 +174,16 @@ model.testcamere +=  uploadFileName ;
                             }
 
                             try{
-                                     var jsonObjtestimage = await ApiClient.Get_ApiValues(getHttpClient(), "api/testimage/getById_testimage?testimageid="+testimageid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-                                if(jsonObjtestimage.Length > 2)
+                                     var jsonObjEmployeeDashboard = await ApiClient.Get_ApiValues(getHttpClient(), "api/EmployeeDashboard/getById_EmployeeDashboard?EmployeeDashboardid="+EmployeeDashboardid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+                                if(jsonObjEmployeeDashboard.Length > 2)
                                 {
                                   
-                                    var model = JsonConvert.DeserializeObject<testimageModel>(jsonObjtestimage);
+                                    var model = JsonConvert.DeserializeObject<EmployeeDashboardModel>(jsonObjEmployeeDashboard);
 
 
                 
                                      
-                                    return View("Add_testimage", model);
+                                    return View("Add_Employee_Dashboard", model);
                                 }
                                 else
                                 {
@@ -252,7 +194,7 @@ model.testcamere +=  uploadFileName ;
                                 }
 
                             }catch(Exception ex){
-                               _logger.LogError(ex,"An exception occurred in - testimage / Update_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                               _logger.LogError(ex,"An exception occurred in - EmployeeDashboard / Update_Employee_Dashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
               
                                 TempData["errMessage"] = "Error while fetching data - Contact Administrator";
                                 return RedirectToAction(redirectTo);
@@ -263,14 +205,14 @@ model.testcamere +=  uploadFileName ;
                     return RedirectToAction("Logout", "users");
                 }	
 			  [HttpPost()]
-				public virtual async Task<string> Update_testimage(testimageModel model, IFormCollection collection)
+				public virtual async Task<string> Update_Employee_Dashboard(EmployeeDashboardModel model, IFormCollection collection)
 				{
 					string strReturnMessage = "";
 					try
 					{
-							ModelState.Remove("testimageid");
+							ModelState.Remove("EmployeeDashboardid");
                             ModelState.Remove("craftmyapp_actionmethodname");
-                             model.craftmyapp_actionmethodname="Update_testimage";
+                             model.craftmyapp_actionmethodname="Update_Employee_Dashboard";
 							
 							
 							if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
@@ -278,17 +220,11 @@ model.testcamere +=  uploadFileName ;
 					else
 					return "Session Expired";
 							
-                            model.testany = collection["testany_existing"];
-model.testimage = collection["testimage_existing"];
-model.testdocumet = collection["testdocumet_existing"];
-model.testaudio = collection["testaudio_existing"];
-model.testvideo = collection["testvideo_existing"];
-model.testcamere = collection["testcamere_existing"];
-
+                            
                             
 							if (ModelState.IsValid)
 							{
-									testimageModelValidator validator = new testimageModelValidator();
+									EmployeeDashboardModelValidator validator = new EmployeeDashboardModelValidator();
 									ValidationResult results = validator.Validate(model);
 									if (!results.IsValid)
 									{
@@ -302,56 +238,10 @@ model.testcamere = collection["testcamere_existing"];
 									else
 									{
                                         
-										var files = Request.Form.Files;
-foreach (var file in files) 
-{
-var filename = ContentDispositionHeaderValue
-.Parse(file.ContentDisposition)
-.FileName
-.Trim('"'); 
-string fileExtention = "." + filename.Split('.').Last(); 
-Random rnd = new Random();
-string uploadFileName = System.Text.RegularExpressions.Regex.Replace(filename.Split('.').First(), @"[^0-9a-zA-Z_.]+", "").Replace(" ", String.Empty)+"_"+"testimage_" +rnd.Next(1, 10000).ToString() + DateTime.Now.ToString("ddMMyyHHmmss")+ fileExtention;
-if (fileExtention != ".")
-{
-Stream stream = file.OpenReadStream();
-string fileURL=await util.fileSystem.UploadFileAsync(stream, Configuration.GetSection("AzureBlobStorageSetttings:folderName").Value, uploadFileName);
-if (file.Name == "testany")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testany +=  uploadFileName ;
-}
-if (file.Name == "testimage")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testimage +=  uploadFileName ;
-}
-if (file.Name == "testdocumet")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testdocumet +=  uploadFileName ;
-}
-if (file.Name == "testaudio")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testaudio +=  uploadFileName ;
-}
-if (file.Name == "testvideo")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testvideo +=  uploadFileName ;
-}
-if (file.Name == "testcamere")
-{
-uploadFileName = "|" + fileURL +"|";
-model.testcamere +=  uploadFileName ;
-}
-}
-}
-
+										
                                         
                                         
-                                        strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/testimage/Update_testimage", model);
+                                        strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/EmployeeDashboard/Update_Employee_Dashboard", model);
  									}
 							}
 							else
@@ -363,7 +253,7 @@ model.testcamere +=  uploadFileName ;
 					}
 					catch (Exception ex)
 					{
-                      _logger.LogError(ex,"An exception occurred in - testimage / Update_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                      _logger.LogError(ex,"An exception occurred in - EmployeeDashboard / Update_Employee_Dashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
               
 						strReturnMessage = ex.Message;
 					}
@@ -388,12 +278,12 @@ model.testcamere +=  uploadFileName ;
 						}
 		
 				}
-public virtual async Task<IActionResult> Remove_testimage(string testimageid)
+public virtual async Task<IActionResult> Remove_Employee_Dashboard(string EmployeeDashboardid)
 			{
 				string message = "";
 				try
 				{
-						message = await ApiClient.Get_ApiValues(getHttpClient(), "api/testimage/Remove_testimage?testimageid="+testimageid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+						message = await ApiClient.Get_ApiValues(getHttpClient(), "api/EmployeeDashboard/Remove_Employee_Dashboard?EmployeeDashboardid="+EmployeeDashboardid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 						 if(message.Replace("\"","").Contains("201.1"))
 						{
 							TempData["message"] = "Success";
@@ -407,7 +297,7 @@ public virtual async Task<IActionResult> Remove_testimage(string testimageid)
 				}
 				catch (Exception ex)
 				{
-                     _logger.LogError(ex,"An exception occurred in - testimage / Remove_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                     _logger.LogError(ex,"An exception occurred in - EmployeeDashboard / Remove_Employee_Dashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
               
                 
 					 TempData["errMessage"] = ex.Message;
@@ -418,7 +308,7 @@ public virtual async Task<IActionResult> Remove_testimage(string testimageid)
 						if(HttpContext.Session.GetString("TracklyAirole_JSON") != null){
 					DataTable TracklyAirole_JSON =HttpContext.Session.GetSession<DataTable>("TracklyAiroles");
 						 DataView dv = new DataView(TracklyAirole_JSON);
-						 dv.RowFilter = "controllername='testimage' AND viewname='list'";
+						 dv.RowFilter = "controllername='EmployeeDashboard' AND viewname='list'";
 
 						if(dv.Count  >0){
 						    redirectTo = dv[0]["actionmethodname"] as string;
@@ -430,30 +320,31 @@ public virtual async Task<IActionResult> Remove_testimage(string testimageid)
 				return RedirectToAction(redirectTo);
 			}
 
-                                        public virtual IActionResult Detail_testimage()
+                                        public virtual IActionResult Detail_Employee_Dashboard()
                                         {
                                             return View();
                                         }
 
-			public virtual IActionResult testimage_List()
-			{
-				return View();
-			}
-				
-			[HttpGet()]
-			public virtual async Task<string> get_testimage_List(string tenantid
-)
-			{
-				
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/testimage/testimage_List?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
-);
-			}
-			 
+			        public virtual IActionResult Employee_Dashboard_List()
+			        {
+				        return View();
+			        }
+			        	
+			        [HttpGet()]
+			        public virtual async Task<string> get_Employee_Dashboard_List(string tenantid
+,string employeename
+, int? pagesize=100 , int? pagenumber=0,string searchterm="",string sortFieldsJson="")
+			        {
+				        
+				        return await ApiClient.Get_ApiValues(getHttpClient(), "api/EmployeeDashboard/Employee_Dashboard_List?tenantid="+tenantid+"&employeename="+employeename+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
++ "&pagesize=" + pagesize + "&pagenumber="+ pagenumber + "&searchterm="+ searchterm + "&sort_fields=" + sortFieldsJson);
+			        }
+			         
 
 				
-			  public virtual async Task<string> getById_allinfo_testimage(string testimageid)
+			  public virtual async Task<string> getById_allinfo_EmployeeDashboard(string EmployeeDashboardid)
 			  {
-					return await ApiClient.Get_ApiValues(getHttpClient(), "api/testimage/getById_allinfo_testimage?testimageid="+testimageid);
+					return await ApiClient.Get_ApiValues(getHttpClient(), "api/EmployeeDashboard/getById_allinfo_EmployeeDashboard?EmployeeDashboardid="+EmployeeDashboardid);
 					 
 			  }
 

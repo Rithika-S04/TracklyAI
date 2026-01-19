@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:09
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:12
 				
                 
                 
@@ -351,6 +351,13 @@ public virtual async Task<IActionResult> Remove_Project(string Projectid)
 			        }
 			          
 											[HttpGet()]
+											public virtual async Task<string> get_all_ProjectTeam(string tenantid)
+											{
+											 
+											return await ApiClient.Get_ApiValues(getHttpClient(), "api/ProjectTeam/get_all_ProjectTeam?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+											}
+											 
+											[HttpGet()]
 											public virtual async Task<string> get_all_users(string tenantid)
 											{
 											 
@@ -407,6 +414,12 @@ public virtual async Task<IActionResult> Remove_Project(string Projectid)
 				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/Project/lookup_Project_projectowner?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 			    }
 [HttpGet()]
+			    public virtual async Task<string> lookup_Project_teammembername(String tenantid)
+			    {
+                    
+				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/Project/lookup_Project_teammembername?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+			    }
+[HttpGet()]
 			    public virtual async Task<string> lookup_Project_projecttype()
 			    {
                     
@@ -421,6 +434,11 @@ public virtual async Task<IActionResult> Remove_Project(string Projectid)
 
 
 
+[HttpGet()]
+			public virtual async Task<string> lookup_change_Project_projectowner(string ProjectTeamid)
+			{
+				return await ApiClient.Get_ApiValues(getHttpClient(), "api/Project/lookup_change_Project_projectowner?ProjectTeamid="+ProjectTeamid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+			}
 
 
 

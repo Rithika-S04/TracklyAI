@@ -4,6 +4,7 @@ ProjectTeamid uuid  PRIMARY KEY
 ,tenantid uuid NULL
 ,viewertenantids Jsonb  NULL
 ,project uuid REFERENCES Project(Projectid) NULL
+,teamname Varchar(128) NULL
 ,teammembername uuid REFERENCES users(usersid) NULL
 ,teammemberstatus Varchar(1080) NULL
 

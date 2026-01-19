@@ -34,7 +34,7 @@
                 declare lvar_tenantid varchar[];
                 declare lstr_usersid varchar;
                BEGIN
-              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07*/
+              /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:11*/
                
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -88,7 +88,7 @@
                  
 			   AND Project.isdeleted=false
 			  
-		        AND (((pvar_searchterm is null) or COALESCE(Project.Projectid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Project.projectno,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Project.projectname,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Project.projectdescription,'') ilike pvar_searchterm)) 
+		        AND (((pvar_searchterm is null) or COALESCE(Project.Projectid::varchar,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Project.projectno,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Project.projectname,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Project.projectdescription,'') ilike pvar_searchterm) OR ((pvar_searchterm is null) or COALESCE(Project.teamname,'') ilike pvar_searchterm)) 
                 limit pvar_pagesize offset pvar_pagenumber * pvar_pagesize;
 			 
 

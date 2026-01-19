@@ -6,7 +6,10 @@ Projectid uuid  PRIMARY KEY
 ,projectno Varchar(128) DEFAULT 'YYYYMMDD-99999' NOT NULL
 ,projectname Varchar(128) NULL
 ,projectdescription text NULL
-,projectowner uuid REFERENCES users(usersid) NULL
+,projectowner uuid REFERENCES ProjectTeam(ProjectTeamid) NULL
+,teamname Varchar(128) NULL
+,teammembername uuid REFERENCES users(usersid) NULL
+,teammemberstatus Varchar(1080) NULL
 ,projecttype uuid REFERENCES ProjectType(ProjectTypeid) NULL
 ,projectcategory uuid REFERENCES ProjectCategory(ProjectCategoryid) NULL
 ,startdate date NULL

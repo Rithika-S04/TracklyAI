@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:12 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:15 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -587,7 +587,10 @@ allowEnterKey: false
 			<script>
 			
 			
-			
+			$("#teamname").prop('disabled', true)
+$("#teammembername").prop('disabled', true)
+$("#teammemberstatus").prop('disabled', true)
+
 			</script>
 			
   
@@ -667,6 +670,9 @@ $("#btnSubmit").click(function(){
  
  
 
+ $("#teamname").prop('disabled', false)
+ $("#teammembername").prop('disabled', false)
+ $("#teammemberstatus").prop('disabled', false)
 if ($("#formId").valid()){
  $(".page-loader").show()
  
@@ -934,9 +940,9 @@ data: sendFilterData,
 success: function(data) {
 
 		if (data.length > 0) {
-			data = data.filter(item => item.username !== null);
+			data = data.filter(item => item.teamname !== null);
 			data.sort((a, b) =>
-				String(a.username).toLowerCase().localeCompare(String(b.username).toLowerCase()) 
+				String(a.teamname).toLowerCase().localeCompare(String(b.teamname).toLowerCase()) 
 			);
 		}
 	   var ddltarget_projectowner="#projectowner"
@@ -949,10 +955,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strprojectowner== optionDataInner.usersid)
-					$(ddltarget_projectowner).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					if(strprojectowner== optionDataInner.ProjectTeamid)
+					$(ddltarget_projectowner).append('<option selected value="' + optionDataInner.ProjectTeamid + '">' + optionDataInner.teamname+ ' ' + optionDataInner.project+ '</option>')
 					else
-					$(ddltarget_projectowner).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					$(ddltarget_projectowner).append('<option  value="' + optionDataInner.ProjectTeamid+ '">' + optionDataInner.teamname+ ' ' + optionDataInner.project+ '</option>')
 
 
 		});
@@ -999,6 +1005,105 @@ allowEnterKey: false
 						$(document).ready(function(){
 
 							lookup_Project_projectowner(str_tenantid)
+							
+
+
+						})
+						
+						</script>
+
+
+<script>
+var strteammembername;
+</script>
+	@if (Model != null)
+	{
+		if(Model.teammembername != null && Model.teammembername.ToString() != "")
+		{
+		<script>
+			 strteammembername="@Model.teammembername"
+		</script>
+		}
+	}
+<script>
+function lookup_Project_teammembername(tenantid) {
+
+var sendFilterData = {
+	"tenantid":tenantid
+}
+
+$.ajax({
+url: '@Url.Action("lookup_Project_teammembername")',
+dataType: 'json',
+data: sendFilterData,
+success: function(data) {
+
+		if (data.length > 0) {
+			data = data.filter(item => item.username !== null);
+			data.sort((a, b) =>
+				String(a.username).toLowerCase().localeCompare(String(b.username).toLowerCase()) 
+			);
+		}
+	   var ddltarget_teammembername="#teammembername"
+		$(ddltarget_teammembername).empty();
+		
+		$(ddltarget_teammembername).append("<option value=''>Choose</option>");
+
+
+		
+
+		$.each(data, function(index, optionDataInner) {
+
+					if(strteammembername== optionDataInner.usersid)
+					$(ddltarget_teammembername).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					else
+					$(ddltarget_teammembername).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+
+
+		});
+
+		
+
+	
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+
+}
+</script>
+<script>
+						$(document).ready(function(){
+
+							lookup_Project_teammembername(str_tenantid)
 							
 
 
@@ -1209,6 +1314,7 @@ allowEnterKey: false
 						 
 						$("#tenantid").change(function(){
 								 lookup_Project_projectowner($("#tenantid").val())
+lookup_Project_teammembername($("#tenantid").val())
 lookup_Project_projecttype()
 lookup_Project_projectcategory()
 
@@ -1219,5 +1325,92 @@ lookup_Project_projectcategory()
 					</script>
 
 
+<script>
+
+function lookup_change_Project_projectowner(ProjectTeamid)
+{
+$.ajax({
+url: '@Url.Action("lookup_change_Project_projectowner")',
+dataType: 'json',
+data:{'ProjectTeamid':ProjectTeamid },
+success: function(data) {
+ 
+		 if(data.length >0)
+		 {
+				$("#teamname").val(data[0].teamname)
+$("#teamname").addClass('form-control--active')
+$("#teammembername").val(data[0].teammembername)
+$("#teammembername").trigger('change')
+$("#teammembername").addClass('form-control--active')
+$("#teammemberstatus").val(data[0].teammemberstatus)
+$("#teammemberstatus").trigger('change')
+$("#teammemberstatus").addClass('form-control--active')
+
+				
+
+		 }else{
+
+			 $("#teamname").val('')
+$("#teamname").removeClass('form-control--active')
+$("#teammembername").val('')
+$("#teammembername").removeClass('form-control--active')
+$("#teammemberstatus").val('')
+$("#teammemberstatus").removeClass('form-control--active')
+
+			
+		 }
+ 
+
+},
+error: function(jqXHR, textStatus, errorThrown) {
+if (JSON.stringify(jqXHR.responseText) == "\"API Authorization failed\"")
+{
+swal({
+title: 'Failed!',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}).then(function() {
+window.location = "@Url.Action("AuthorizationFailed", "users")"
+}) 
+}
+else
+{
+swal({
+title: 'Contact Administrator !',
+text: jqXHR.responseText,
+type: 'error',
+buttonsStyling: false,
+confirmButtonClass: 'btn btn-primary',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: false
+}) 
+}
+}
+})
+
+			  }
+
+
+$(document).ready(function () {
+
+	$("#projectowner").change(function(){
+
+			lookup_change_Project_projectowner($(this).val())
+			$("#teamname").prop('disabled', true)
+$("#teammembername").prop('disabled', true)
+$("#teammemberstatus").prop('disabled', true)
+
+
+	})
+
+
+})
+</script>
 
 

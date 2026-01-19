@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:06
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:21
 				
                 
                 
@@ -332,10 +332,14 @@ public virtual async Task<IActionResult> Remove_Project_Team(string ProjectTeami
 				
 			[HttpGet()]
 			public virtual async Task<string> get_Project_Team_List(string tenantid
+,string project
+,string teamname
+,string teammembername
+,string teammemberstatus
 )
 			{
 				
-				return await ApiClient.Get_ApiValues(getHttpClient(), "api/ProjectTeam/Project_Team_List?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
+				return await ApiClient.Get_ApiValues(getHttpClient(), "api/ProjectTeam/Project_Team_List?tenantid="+tenantid+"&project="+project+"&teamname="+teamname+"&teammembername="+teammembername+"&teammemberstatus="+teammemberstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
 );
 			}
 			  
@@ -353,6 +357,21 @@ public virtual async Task<IActionResult> Remove_Project_Team(string ProjectTeami
 											return await ApiClient.Get_ApiValues(getHttpClient(), "api/users/get_all_users?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 											}
 											
+
+			 
+			[HttpGet()]
+			public virtual async Task<string> count_of_ProjectTeam_project(string tenantid
+,string project
+,string teamname
+,string teammembername
+,string teammemberstatus
+)
+			{
+				
+				return await ApiClient.Get_ApiValues(getHttpClient(), "api/ProjectTeam/count_of_ProjectTeam_project?tenantid="+tenantid+"&project="+project+"&teamname="+teamname+"&teammembername="+teammembername+"&teammemberstatus="+teammemberstatus+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID")
+);
+			}
+			 
 
 				
 			  public virtual async Task<string> getById_allinfo_ProjectTeam(string ProjectTeamid)

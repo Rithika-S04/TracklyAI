@@ -70,6 +70,8 @@
     <value>Add Database Details</value>
   </data><data name="addedtaskbreakdown" xml:space="preserve">
     <value>Added Task Breakdown</value>
+  </data><data name="addemployeedashboard" xml:space="preserve">
+    <value>Add Employee Dashboard</value>
   </data><data name="addenvironmentlist" xml:space="preserve">
     <value>Add Environment List</value>
   </data><data name="addepic" xml:space="preserve">
@@ -128,8 +130,6 @@
     <value>Add TaskCategory</value>
   </data><data name="addtasktype" xml:space="preserve">
     <value>Add Task Type</value>
-  </data><data name="addtestimage" xml:space="preserve">
-    <value>Add testimage</value>
   </data><data name="adduom" xml:space="preserve">
     <value>Add UOM</value>
   </data><data name="alerttemplates" xml:space="preserve">
@@ -356,6 +356,8 @@
     <value>Detail Currency</value>
   </data><data name="detaildatabasedetails" xml:space="preserve">
     <value>Detail Database Details</value>
+  </data><data name="detailemployeedashboard" xml:space="preserve">
+    <value>Detail Employee Dashboard</value>
   </data><data name="detailenvironmentlist" xml:space="preserve">
     <value>Detail Environment List</value>
   </data><data name="detailepic" xml:space="preserve">
@@ -414,8 +416,6 @@
     <value>Detail TaskCategory</value>
   </data><data name="detailtasktype" xml:space="preserve">
     <value>Detail Task Type</value>
-  </data><data name="detailtestimage" xml:space="preserve">
-    <value>Detail testimage</value>
   </data><data name="detailuom" xml:space="preserve">
     <value>Detail UOM</value>
   </data><data name="developer" xml:space="preserve">
@@ -428,6 +428,14 @@
     <value>DevOps Engineer</value>
   </data><data name="download" xml:space="preserve">
     <value>Download</value>
+  </data><data name="employeedashboard" xml:space="preserve">
+    <value>Employee Dashboard</value>
+  </data><data name="employeedashboard" xml:space="preserve">
+    <value>EmployeeDashboard</value>
+  </data><data name="employeedashboard_employeename" xml:space="preserve">
+    <value>Employee Name</value>
+  </data><data name="employeedashboardlist" xml:space="preserve">
+    <value>Employee Dashboard List</value>
   </data><data name="environment" xml:space="preserve">
     <value>Environment</value>
   </data><data name="environmentconfiguration" xml:space="preserve">
@@ -796,6 +804,12 @@
     <value>Project Type</value>
   </data><data name="project_startdate" xml:space="preserve">
     <value>Start Date</value>
+  </data><data name="project_teammembername" xml:space="preserve">
+    <value>Team Member Name</value>
+  </data><data name="project_teammemberstatus" xml:space="preserve">
+    <value>Team Member Status</value>
+  </data><data name="project_teamname" xml:space="preserve">
+    <value>Team Name</value>
   </data><data name="projectandclientcontext" xml:space="preserve">
     <value>Project And Client Context</value>
   </data><data name="projectcategory" xml:space="preserve">
@@ -830,6 +844,8 @@
     <value>Team Member Name</value>
   </data><data name="projectteam_teammemberstatus" xml:space="preserve">
     <value>Team Member Status</value>
+  </data><data name="projectteam_teamname" xml:space="preserve">
+    <value>Team Name</value>
   </data><data name="projectteamdetails" xml:space="preserve">
     <value>Project Team Details</value>
   </data><data name="projectteamlist" xml:space="preserve">
@@ -944,6 +960,8 @@
     <value>Remove Currency</value>
   </data><data name="removedatabasedetails" xml:space="preserve">
     <value>Remove Database Details</value>
+  </data><data name="removeemployeedashboard" xml:space="preserve">
+    <value>Remove Employee Dashboard</value>
   </data><data name="removeenvironmentlist" xml:space="preserve">
     <value>Remove Environment List</value>
   </data><data name="removeepic" xml:space="preserve">
@@ -1004,8 +1022,6 @@
     <value>Remove TaskCategory</value>
   </data><data name="removetasktype" xml:space="preserve">
     <value>Remove Task Type</value>
-  </data><data name="removetestimage" xml:space="preserve">
-    <value>Remove testimage</value>
   </data><data name="removeuom" xml:space="preserve">
     <value>Remove UOM</value>
   </data><data name="requirement" xml:space="preserve">
@@ -1432,22 +1448,6 @@
     <value>Tester</value>
   </data><data name="testexecution" xml:space="preserve">
     <value>Test Execution</value>
-  </data><data name="testimage" xml:space="preserve">
-    <value>testimage</value>
-  </data><data name="testimage_testany" xml:space="preserve">
-    <value>testany</value>
-  </data><data name="testimage_testaudio" xml:space="preserve">
-    <value>testaudio</value>
-  </data><data name="testimage_testcamere" xml:space="preserve">
-    <value>test camere</value>
-  </data><data name="testimage_testdocumet" xml:space="preserve">
-    <value>testdocumet</value>
-  </data><data name="testimage_testimage" xml:space="preserve">
-    <value>testimage</value>
-  </data><data name="testimage_testvideo" xml:space="preserve">
-    <value>testvideo</value>
-  </data><data name="testimagelist" xml:space="preserve">
-    <value>testimage List</value>
   </data><data name="testing" xml:space="preserve">
     <value>Testing</value>
   </data><data name="testplanning" xml:space="preserve">
@@ -1482,6 +1482,8 @@
     <value>Update Currency</value>
   </data><data name="updatedatabasedetails" xml:space="preserve">
     <value>Update Database Details</value>
+  </data><data name="updateemployeedashboard" xml:space="preserve">
+    <value>Update Employee Dashboard</value>
   </data><data name="updateenvironmentlist" xml:space="preserve">
     <value>Update Environment List</value>
   </data><data name="updateepic" xml:space="preserve">
@@ -1546,8 +1548,6 @@
     <value>Update TaskCategory</value>
   </data><data name="updatetasktype" xml:space="preserve">
     <value>Update Task Type</value>
-  </data><data name="updatetestimage" xml:space="preserve">
-    <value>Update testimage</value>
   </data><data name="updateuom" xml:space="preserve">
     <value>Update UOM</value>
   </data><data name="user" xml:space="preserve">

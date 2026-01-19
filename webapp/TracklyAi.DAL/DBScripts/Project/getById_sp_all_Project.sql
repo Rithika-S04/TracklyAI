@@ -11,6 +11,9 @@
 ,projectname Varchar
 ,projectdescription text
 ,projectowner Varchar
+,teamname Varchar
+,teammembername Varchar
+,teammemberstatus Varchar
 ,projecttype Varchar
 ,projectcategory Varchar
 ,startdate Varchar
@@ -33,7 +36,7 @@
               AS $BODY$
                 BEGIN
 			   
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:34:07*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:11*/
 			  		 
               RETURN QUERY
 			  SELECT  
@@ -43,9 +46,12 @@
 ,Project.projectno
 ,Project.projectname
 ,Project.projectdescription
-,CAST(_users.username||' '||_users.userrole AS VARCHAR) as projectowner
-,CAST(__ProjectType.projecttype AS VARCHAR) as projecttype
-,CAST(___ProjectCategory.projectcategory AS VARCHAR) as projectcategory
+,CAST(_ProjectTeam.teamname||' '||_ProjectTeam.project AS VARCHAR) as projectowner
+,Project.teamname
+,CAST(__users.username||' '||__users.userrole AS VARCHAR) as teammembername
+,Project.teammemberstatus
+,CAST(___ProjectType.projecttype AS VARCHAR) as projecttype
+,CAST(____ProjectCategory.projectcategory AS VARCHAR) as projectcategory
 ,CAST(COALESCE(to_char(Project.startdate,'dd/MM/yyyy'),'') AS Varchar) as startdate
 ,CAST(COALESCE(to_char(Project.estimatedenddate,'dd/MM/yyyy'),'') AS Varchar) as estimatedenddate
 ,CAST(COALESCE(to_char(Project.actualenddate,'dd/MM/yyyy'),'') AS Varchar) as actualenddate
@@ -59,9 +65,10 @@
 				 
 			  FROM  Project 
  LEFT OUTER JOIN tenant ON Project.tenantid=tenant.tenantid
-LEFT OUTER JOIN users _users ON Project.projectowner=_users.usersid
-LEFT OUTER JOIN ProjectType __ProjectType ON Project.projecttype=__ProjectType.ProjectTypeid
-LEFT OUTER JOIN ProjectCategory ___ProjectCategory ON Project.projectcategory=___ProjectCategory.ProjectCategoryid
+LEFT OUTER JOIN ProjectTeam _ProjectTeam ON Project.projectowner=_ProjectTeam.ProjectTeamid
+LEFT OUTER JOIN users __users ON Project.teammembername=__users.usersid
+LEFT OUTER JOIN ProjectType ___ProjectType ON Project.projecttype=___ProjectType.ProjectTypeid
+LEFT OUTER JOIN ProjectCategory ____ProjectCategory ON Project.projectcategory=____ProjectCategory.ProjectCategoryid
 
 			  WHERE CAST(Project.Projectid AS Varchar)=pvar_Projectid ;
 			  

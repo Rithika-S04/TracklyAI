@@ -6,6 +6,8 @@
 ,
 pvar_project  uuid
 ,
+pvar_teamname Varchar(128)
+,
 pvar_teammembername  uuid
 ,
 pvar_teammemberstatus  Varchar(1024)
@@ -19,7 +21,7 @@ pvar_teammemberstatus  Varchar(1024)
               DECLARE lv_viewactionroles Varchar(128);
               BEGIN
 
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:04*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:19*/
 			  IF "Check_Authorization"(pvar_modifieduser, 'ProjectTeam', 'edit') THEN
 
 
@@ -51,6 +53,7 @@ SELECT *,NOW(),pvar_modifieduser::uuid,'Modified' FROM ProjectTeam
                     
                     UPDATE ProjectTeam SET
                     project=pvar_project
+,teamname=pvar_teamname
 ,teammembername=pvar_teammembername
 ,teammemberstatus=pvar_teammemberstatus
 

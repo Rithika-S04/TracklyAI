@@ -93,6 +93,12 @@ public static string addedtaskbreakdown {
                                 }
                             }
                             
+public static string addemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("addemployeedashboard", resourceCulture);
+                                }
+                            }
+                            
 public static string addenvironmentlist {
                                 get {
                                     return ResourceManager.GetString("addenvironmentlist", resourceCulture);
@@ -264,12 +270,6 @@ public static string addtaskcategory {
 public static string addtasktype {
                                 get {
                                     return ResourceManager.GetString("addtasktype", resourceCulture);
-                                }
-                            }
-                            
-public static string addtestimage {
-                                get {
-                                    return ResourceManager.GetString("addtestimage", resourceCulture);
                                 }
                             }
                             
@@ -939,6 +939,12 @@ public static string detaildatabasedetails {
                                 }
                             }
                             
+public static string detailemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("detailemployeedashboard", resourceCulture);
+                                }
+                            }
+                            
 public static string detailenvironmentlist {
                                 get {
                                     return ResourceManager.GetString("detailenvironmentlist", resourceCulture);
@@ -1113,12 +1119,6 @@ public static string detailtasktype {
                                 }
                             }
                             
-public static string detailtestimage {
-                                get {
-                                    return ResourceManager.GetString("detailtestimage", resourceCulture);
-                                }
-                            }
-                            
 public static string detailuom {
                                 get {
                                     return ResourceManager.GetString("detailuom", resourceCulture);
@@ -1152,6 +1152,24 @@ public static string devopsengineer {
 public static string download {
                                 get {
                                     return ResourceManager.GetString("download", resourceCulture);
+                                }
+                            }
+                            
+public static string employeedashboard {
+                                get {
+                                    return ResourceManager.GetString("employeedashboard", resourceCulture);
+                                }
+                            }
+                            
+public static string employeedashboard_employeename {
+                                get {
+                                    return ResourceManager.GetString("employeedashboard_employeename", resourceCulture);
+                                }
+                            }
+                            
+public static string employeedashboardlist {
+                                get {
+                                    return ResourceManager.GetString("employeedashboardlist", resourceCulture);
                                 }
                             }
                             
@@ -2229,6 +2247,24 @@ public static string project_startdate {
                                 }
                             }
                             
+public static string project_teammembername {
+                                get {
+                                    return ResourceManager.GetString("project_teammembername", resourceCulture);
+                                }
+                            }
+                            
+public static string project_teammemberstatus {
+                                get {
+                                    return ResourceManager.GetString("project_teammemberstatus", resourceCulture);
+                                }
+                            }
+                            
+public static string project_teamname {
+                                get {
+                                    return ResourceManager.GetString("project_teamname", resourceCulture);
+                                }
+                            }
+                            
 public static string projectandclientcontext {
                                 get {
                                     return ResourceManager.GetString("projectandclientcontext", resourceCulture);
@@ -2310,6 +2346,12 @@ public static string projectteam_teammembername {
 public static string projectteam_teammemberstatus {
                                 get {
                                     return ResourceManager.GetString("projectteam_teammemberstatus", resourceCulture);
+                                }
+                            }
+                            
+public static string projectteam_teamname {
+                                get {
+                                    return ResourceManager.GetString("projectteam_teamname", resourceCulture);
                                 }
                             }
                             
@@ -2643,6 +2685,12 @@ public static string removedatabasedetails {
                                 }
                             }
                             
+public static string removeemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("removeemployeedashboard", resourceCulture);
+                                }
+                            }
+                            
 public static string removeenvironmentlist {
                                 get {
                                     return ResourceManager.GetString("removeenvironmentlist", resourceCulture);
@@ -2820,12 +2868,6 @@ public static string removetaskcategory {
 public static string removetasktype {
                                 get {
                                     return ResourceManager.GetString("removetasktype", resourceCulture);
-                                }
-                            }
-                            
-public static string removetestimage {
-                                get {
-                                    return ResourceManager.GetString("removetestimage", resourceCulture);
                                 }
                             }
                             
@@ -4083,54 +4125,6 @@ public static string testexecution {
                                 }
                             }
                             
-public static string testimage {
-                                get {
-                                    return ResourceManager.GetString("testimage", resourceCulture);
-                                }
-                            }
-                            
-public static string testimage_testany {
-                                get {
-                                    return ResourceManager.GetString("testimage_testany", resourceCulture);
-                                }
-                            }
-                            
-public static string testimage_testaudio {
-                                get {
-                                    return ResourceManager.GetString("testimage_testaudio", resourceCulture);
-                                }
-                            }
-                            
-public static string testimage_testcamere {
-                                get {
-                                    return ResourceManager.GetString("testimage_testcamere", resourceCulture);
-                                }
-                            }
-                            
-public static string testimage_testdocumet {
-                                get {
-                                    return ResourceManager.GetString("testimage_testdocumet", resourceCulture);
-                                }
-                            }
-                            
-public static string testimage_testimage {
-                                get {
-                                    return ResourceManager.GetString("testimage_testimage", resourceCulture);
-                                }
-                            }
-                            
-public static string testimage_testvideo {
-                                get {
-                                    return ResourceManager.GetString("testimage_testvideo", resourceCulture);
-                                }
-                            }
-                            
-public static string testimagelist {
-                                get {
-                                    return ResourceManager.GetString("testimagelist", resourceCulture);
-                                }
-                            }
-                            
 public static string testing {
                                 get {
                                     return ResourceManager.GetString("testing", resourceCulture);
@@ -4230,6 +4224,12 @@ public static string updatecurrency {
 public static string updatedatabasedetails {
                                 get {
                                     return ResourceManager.GetString("updatedatabasedetails", resourceCulture);
+                                }
+                            }
+                            
+public static string updateemployeedashboard {
+                                get {
+                                    return ResourceManager.GetString("updateemployeedashboard", resourceCulture);
                                 }
                             }
                             
@@ -4425,19 +4425,13 @@ public static string updatetasktype {
                                 }
                             }
                             
-public static string updatetestimage {
-                                get {
-                                    return ResourceManager.GetString("updatetestimage", resourceCulture);
-                                }
-                            }
-                            
 public static string updateuom {
                                 get {
                                     return ResourceManager.GetString("updateuom", resourceCulture);
                                 }
                             }
                             
-public static string user {
+public static string @user {
                                 get {
                                     return ResourceManager.GetString("user", resourceCulture);
                                 }
@@ -4449,7 +4443,7 @@ public static string useracceptancetesting {
                                 }
                             }
                             
-public static string users {
+public static string @users {
                                 get {
                                     return ResourceManager.GetString("users", resourceCulture);
                                 }

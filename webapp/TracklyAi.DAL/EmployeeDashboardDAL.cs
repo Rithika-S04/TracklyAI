@@ -11,19 +11,19 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/10/2026 06:39:53
-			    public class testimageDAL
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/18/2026 16:08:00
+			    public class EmployeeDashboardDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
 					
-			 	    public testimageDAL(string connectionString)
+			 	    public EmployeeDashboardDAL(string connectionString)
 				    {
 						
 					    db_connectionstring=connectionString;
 				    }
 				  
 			        
-              public virtual string Add_testimage(testimageModel model)
+              public virtual string Add_Employee_Dashboard(EmployeeDashboardModel model)
 			  { 
 				  String ResponseMessage="";
 					 
@@ -32,24 +32,14 @@ namespace TracklyAi.DAL{
                             using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					        {
 						        npsql.Open();
-						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_testimage\"(@pvar_testimageid,@pvar_tenantid,@pvar_testany,@pvar_testimage,@pvar_testdocumet,@pvar_testaudio,@pvar_testvideo,@pvar_testcamere,@pvar_createduser)", npsql))
+						        using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Add_Employee_Dashboard\"(@pvar_employeedashboardid,@pvar_tenantid,@pvar_employeename,@pvar_createduser)", npsql))
 						        {
                                         dbCommand.CommandType = CommandType.Text;
 						            	
-								        					dbCommand.Parameters.AddWithValue("pvar_testimageid",NpgsqlDbType.Uuid,(object)model.testimageid??DBNull.Value);
+								        					dbCommand.Parameters.AddWithValue("pvar_employeedashboardid",NpgsqlDbType.Uuid,(object)model.EmployeeDashboardid??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_testany",NpgsqlDbType.Varchar,(object)model.testany??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testimage",NpgsqlDbType.Varchar,(object)model.testimage??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testdocumet",NpgsqlDbType.Varchar,(object)model.testdocumet??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testaudio",NpgsqlDbType.Varchar,(object)model.testaudio??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testvideo",NpgsqlDbType.Varchar,(object)model.testvideo??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testcamere",NpgsqlDbType.Varchar,(object)model.testcamere??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_employeename",NpgsqlDbType.Varchar,(object)model.employeename??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_createduser",NpgsqlDbType.Uuid,(object)model.createduser??DBNull.Value);	
 															
 										
@@ -79,7 +69,7 @@ dbCommand.Parameters.AddWithValue("pvar_createduser",NpgsqlDbType.Uuid,(object)m
 					return ResponseMessage;
 
 			   }
-public virtual testimageModel getById_testimage(string testimageid)
+public virtual EmployeeDashboardModel getById_EmployeeDashboard(string EmployeeDashboardid)
 									 {
 										DataTable dataTable = new DataTable();
 										DataSet dataSet = new DataSet();
@@ -88,10 +78,10 @@ public virtual testimageModel getById_testimage(string testimageid)
 												using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 												{
 													npsql.Open();
-													using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"getById_sp_testimage\"(@pvar_testimageid)", npsql))
+													using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"getById_sp_EmployeeDashboard\"(@pvar_employeedashboardid)", npsql))
 													{
 														dbCommand.CommandType = CommandType.Text;
-														dbCommand.Parameters.AddWithValue("pvar_testimageid",(object)testimageid??DBNull.Value);
+														dbCommand.Parameters.AddWithValue("pvar_employeedashboardid",(object)EmployeeDashboardid??DBNull.Value);
 														using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
 														{
 															dataSet.Reset();
@@ -112,14 +102,14 @@ public virtual testimageModel getById_testimage(string testimageid)
 										if (dataTable.Rows.Count > 0)
 										{
 											DataRow row = dataTable.Rows[0];
-											return ModelConverter.ConvertDataRowToModel<testimageModel>(row);
+											return ModelConverter.ConvertDataRowToModel<EmployeeDashboardModel>(row);
 										}
 										else
 										{
 											return null;
 										}
 									 }
-			 public virtual string  Update_testimage(testimageModel model)
+			 public virtual string  Update_Employee_Dashboard(EmployeeDashboardModel model)
 			 { 
 				 String ResponseMessage="";
 					try{
@@ -127,23 +117,13 @@ public virtual testimageModel getById_testimage(string testimageid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_testimage\"(@pvar_testimageid,@pvar_tenantid,@pvar_testany,@pvar_testimage,@pvar_testdocumet,@pvar_testaudio,@pvar_testvideo,@pvar_testcamere,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Update_Employee_Dashboard\"(@pvar_employeedashboardid,@pvar_tenantid,@pvar_employeename,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
-															dbCommand.Parameters.AddWithValue("pvar_testimageid",NpgsqlDbType.Uuid,(object)model.testimageid??DBNull.Value);
+															dbCommand.Parameters.AddWithValue("pvar_employeedashboardid",NpgsqlDbType.Uuid,(object)model.EmployeeDashboardid??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_tenantid",NpgsqlDbType.Uuid,(object)model.tenantid??DBNull.Value);
 
-dbCommand.Parameters.AddWithValue("pvar_testany",NpgsqlDbType.Varchar,(object)model.testany??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testimage",NpgsqlDbType.Varchar,(object)model.testimage??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testdocumet",NpgsqlDbType.Varchar,(object)model.testdocumet??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testaudio",NpgsqlDbType.Varchar,(object)model.testaudio??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testvideo",NpgsqlDbType.Varchar,(object)model.testvideo??DBNull.Value);
-
-dbCommand.Parameters.AddWithValue("pvar_testcamere",NpgsqlDbType.Varchar,(object)model.testcamere??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_employeename",NpgsqlDbType.Varchar,(object)model.employeename??DBNull.Value);
 dbCommand.Parameters.AddWithValue("pvar_modifieduser",NpgsqlDbType.Uuid,model.modifieduser);	
 															
 										NpgsqlParameter outParm = new NpgsqlParameter("@returnMessage", NpgsqlDbType.Varchar)
@@ -170,17 +150,17 @@ dbCommand.Parameters.AddWithValue("pvar_modifieduser",NpgsqlDbType.Uuid,model.mo
 					return ResponseMessage;
 
 			   }
-public virtual string  Remove_testimage(string id,string loginUserID)
+public virtual string  Remove_Employee_Dashboard(string id,string loginUserID)
 			  { 
 				  String ResponseMessage="";
 					try{ 
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Remove_testimage\"(@pvar_testimageid,@pvar_modifieduser)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"Remove_Employee_Dashboard\"(@pvar_employeedashboardid,@pvar_modifieduser)", npsql))
 								{
 										dbCommand.CommandType = CommandType.Text;
-										dbCommand.Parameters.AddWithValue("pvar_testimageid",(object)id??DBNull.Value);
+										dbCommand.Parameters.AddWithValue("pvar_employeedashboardid",(object)id??DBNull.Value);
 										dbCommand.Parameters.AddWithValue("pvar_modifieduser",(object)loginUserID??DBNull.Value);
 										NpgsqlParameter outParm = new NpgsqlParameter("@returnMessage", NpgsqlDbType.Varchar)
 										{
@@ -206,34 +186,39 @@ public virtual string  Remove_testimage(string id,string loginUserID)
 					return ResponseMessage;
 
 			   }
-public virtual System.Data.DataTable testimage_List(string tenantid
-)
+public virtual JObject Employee_Dashboard_List(string tenantid
+,string employeename
+, int? pagesize=1000 , int? pagenumber=0,string searchterm="",string  sort_fields="")
 			  { 
-					DataTable dataTable = new DataTable();
-                DataSet dataSet = new DataSet(); 
-
+				  object dalResponse = null;
+			
 					try{
  
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
-								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"testimage_List\"(@pvar_tenantid)", npsql))
+								
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM\"Employee_Dashboard_List\"(@pvar_tenantid,@pvar_employeename,@pvar_pagesize,@pvar_pagenumber,@pvar_searchterm,@pvar_sort_fields)", npsql))
 								{
 									dbCommand.CommandType = CommandType.Text;
 									dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);
+dbCommand.Parameters.AddWithValue("pvar_employeename",(object)employeename??DBNull.Value);
 
-									using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
-									{
-										dataSet.Reset();
-										dataAdapter.Fill(dataSet);
-										dataTable = dataSet.Tables[0];
-										if (dbCommand.Connection.State != ConnectionState.Closed)
-										{
-											dbCommand.Connection.Dispose();
-										}
-									}
+									dbCommand.Parameters.AddWithValue("pvar_pagesize",(object)pagesize??DBNull.Value);
+									dbCommand.Parameters.AddWithValue("pvar_pagenumber",(object)pagenumber??DBNull.Value);
+
+									dbCommand.Parameters.AddWithValue("pvar_searchterm",(object)searchterm??DBNull.Value);
+									if (sort_fields != null && sort_fields.Length > 2)
+									dbCommand.Parameters.AddWithValue("pvar_sort_fields", NpgsqlDbType.Json, sort_fields);
+									else
+									dbCommand.Parameters.AddWithValue("pvar_sort_fields", NpgsqlDbType.Json, DBNull.Value);
+
+
+									npsql.Open();
+									dalResponse = dbCommand.ExecuteScalar();
+									npsql.Close();
+									
 								}
-								npsql.Close();
+								
 							}
 
 						 
@@ -243,7 +228,7 @@ public virtual System.Data.DataTable testimage_List(string tenantid
 					}
 
 
-					return dataTable;	
+					return JObject.Parse(dalResponse.ToString());	
 
 
 					 
@@ -251,7 +236,7 @@ public virtual System.Data.DataTable testimage_List(string tenantid
 			   }
 			   
 			 
-public virtual System.Data.DataTable get_all_testimage(string tenantid)
+public virtual System.Data.DataTable get_all_EmployeeDashboard(string tenantid,string searchterm="", int? pagesize=1000, int? pagenumber=0)
 			  { 
 
 				    DataTable dataTable = new DataTable();
@@ -262,11 +247,13 @@ public virtual System.Data.DataTable get_all_testimage(string tenantid)
 							using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 							{
 								npsql.Open();
-								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"get_all_testimage\"(@pvar_tenantid)", npsql))
+								using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"get_all_EmployeeDashboard\"(@pvar_tenantid)", npsql))
 								{
 									dbCommand.CommandType = CommandType.Text;
 									dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);
-									
+									dbCommand.Parameters.AddWithValue("pvar_searchterm", (object)searchterm?? DBNull.Value);
+                dbCommand.Parameters.AddWithValue("pvar_pagesize", (object)pagesize ?? DBNull.Value);
+                dbCommand.Parameters.AddWithValue("pvar_pagenumber", (object)pagenumber ?? DBNull.Value);
 									using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
 									{
 										dataSet.Reset();
@@ -291,7 +278,7 @@ public virtual System.Data.DataTable get_all_testimage(string tenantid)
 					 
 
 			   }
-public virtual System.Data.DataTable getById_allinfo_testimage(string testimageid)
+public virtual System.Data.DataTable getById_allinfo_EmployeeDashboard(string EmployeeDashboardid)
 			 {
 				DataSet dataSet=new DataSet();
 				DataTable dataTable = new DataTable();
@@ -300,10 +287,10 @@ public virtual System.Data.DataTable getById_allinfo_testimage(string testimagei
 						using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 						{
 							npsql.Open();
-							using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"getById_sp_all_testimage\"(@pvar_testimageid)", npsql))
+							using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"getById_sp_all_EmployeeDashboard\"(@pvar_employeedashboardid)", npsql))
 							{
 								dbCommand.CommandType = CommandType.Text;
-								dbCommand.Parameters.AddWithValue("pvar_testimageid",(object)testimageid??DBNull.Value);
+								dbCommand.Parameters.AddWithValue("pvar_employeedashboardid",(object)EmployeeDashboardid??DBNull.Value);
 								using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))
 								{
 									dataSet.Reset();

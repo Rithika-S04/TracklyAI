@@ -25,15 +25,15 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/10/2026 06:39:53
-				public class testimageController : BaseController
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/18/2026 16:08:00
+				public class EmployeeDashboardController : BaseController
 				{
-				    public testimageController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
+				    public EmployeeDashboardController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
 				    {
 					     _configuration = configuration;
-					     _logger = loggerFactory.CreateLogger<testimageController>();
+					     _logger = loggerFactory.CreateLogger<EmployeeDashboardController>();
 					     _connectionSettings = connectionSettings;
-					     objtestimageDAL = new testimageDAL(_connectionSettings.Value.ConnectionString);
+					     objEmployeeDashboardDAL = new EmployeeDashboardDAL(_connectionSettings.Value.ConnectionString);
                          obj_External_System_DAL =new External_System_DAL(_connectionSettings.Value.ConnectionString);
                          objExternalSystemUtitlity = new ExternalSystemUtility(_connectionSettings, _configuration);
 					     hostingEnv = hostingEnvironment;
@@ -50,7 +50,7 @@ namespace TracklyAiWebApi.Controllers
 
                             }
 				    }
-				private testimageDAL objtestimageDAL;
+				private EmployeeDashboardDAL objEmployeeDashboardDAL;
                 private External_System_DAL obj_External_System_DAL;
 				private IOptions<ConnectionSettings> _connectionSettings;
 				private ILogger _logger;
@@ -62,19 +62,19 @@ namespace TracklyAiWebApi.Controllers
 
 			    
             [HttpPost()]
-            [ActionName("Add_testimage")]
-            public virtual IActionResult Add_testimage([FromBody]testimageModel model)
+            [ActionName("Add_Employee_Dashboard")]
+            public virtual IActionResult Add_Employee_Dashboard([FromBody]EmployeeDashboardModel model)
             { 
               string message = "";
                 
                 access_logsdetailsModel obj_access_logsdetailsModel = new access_logsdetailsModel();
-                   obj_access_logsdetailsModel.action_method_name="Add_testimage";
+                   obj_access_logsdetailsModel.action_method_name="Add_Employee_Dashboard";
             try{
 
             if (ModelState.IsValid)
             {
 
-            	testimageModelValidator validator = new testimageModelValidator();
+            	EmployeeDashboardModelValidator validator = new EmployeeDashboardModelValidator();
             	ValidationResult results = validator.Validate(model);
             	if (!results.IsValid)
             	{
@@ -99,7 +99,7 @@ namespace TracklyAiWebApi.Controllers
 
                                 
             		                
-                                     message = objtestimageDAL.Add_testimage(model);
+                                     message = objEmployeeDashboardDAL.Add_Employee_Dashboard(model);
                                }
                                 else{
                                   message = "Invalid Token";
@@ -114,7 +114,7 @@ namespace TracklyAiWebApi.Controllers
             	var errorCollection = string.Join(" | ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
             	message = errorCollection.ToString();
 
-            	_logger.LogError("testimageModel - Add_testimage , Validation Error :" + message);
+            	_logger.LogError("EmployeeDashboardModel - Add_Employee_Dashboard , Validation Error :" + message);
             	message = ("Validation Error : " + message);
             }
 
@@ -125,7 +125,7 @@ namespace TracklyAiWebApi.Controllers
 
             }catch(Exception ex){
                message=ex.Message;
-               _logger.LogError(ex,"An exception occurred in - Add_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+               _logger.LogError(ex,"An exception occurred in - Add_Employee_Dashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
              
             }
             if(obj_access_logsdetailsModel.access_logsid !=null)
@@ -144,36 +144,36 @@ namespace TracklyAiWebApi.Controllers
 
              }
 [HttpGet()]
-			  [ActionName("getById_testimage")]
-			  public virtual testimageModel getById_testimage(string testimageid,string loginUserID="")
+			  [ActionName("getById_EmployeeDashboard")]
+			  public virtual EmployeeDashboardModel getById_EmployeeDashboard(string EmployeeDashboardid,string loginUserID="")
 			  { 
-				    testimageModel objtestimage = new testimageModel();
+				    EmployeeDashboardModel objEmployeeDashboard = new EmployeeDashboardModel();
 					try
 					{
-						  objtestimage = objtestimageDAL.getById_testimage(testimageid);
+						  objEmployeeDashboard = objEmployeeDashboardDAL.getById_EmployeeDashboard(EmployeeDashboardid);
 					}
 					catch (Exception ex)
 					{
-                         _logger.LogError(ex,"An exception occurred in - getById_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                         _logger.LogError(ex,"An exception occurred in - getById_EmployeeDashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
             
 					}
-					return objtestimage;
+					return objEmployeeDashboard;
 
 			  }
 			  [HttpPost()]
-			  [ActionName("Update_testimage")]
-			  public virtual IActionResult Update_testimage([FromBody]testimageModel model)
+			  [ActionName("Update_Employee_Dashboard")]
+			  public virtual IActionResult Update_Employee_Dashboard([FromBody]EmployeeDashboardModel model)
 			  { 
 				    string message = "";
                    access_logsdetailsModel obj_access_logsdetailsModel = new access_logsdetailsModel();
-                   obj_access_logsdetailsModel.action_method_name="Update_testimage";
+                   obj_access_logsdetailsModel.action_method_name="Update_Employee_Dashboard";
 
 					try{
 
 					if (ModelState.IsValid)
 					{
 
-						testimageModelValidator validator = new testimageModelValidator();
+						EmployeeDashboardModelValidator validator = new EmployeeDashboardModelValidator();
 						ValidationResult results = validator.Validate(model);
 						if (!results.IsValid)
 						{
@@ -197,7 +197,7 @@ namespace TracklyAiWebApi.Controllers
                                  
 		       
                                 	
-							    message = objtestimageDAL.Update_testimage(model);	
+							    message = objEmployeeDashboardDAL.Update_Employee_Dashboard(model);	
                             }
                             else{
                                 message = "Invalid Token";
@@ -213,7 +213,7 @@ namespace TracklyAiWebApi.Controllers
 						var errorCollection = string.Join(" | ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
 						message = errorCollection.ToString();
 
-						_logger.LogError("testimageModel - Update_testimage, Validation Error :" + message);
+						_logger.LogError("EmployeeDashboardModel - Update_Employee_Dashboard, Validation Error :" + message);
 					
 						//return BadRequest("Validation Error : " + message);
 					}
@@ -226,7 +226,7 @@ namespace TracklyAiWebApi.Controllers
 					}catch(Exception ex){
                         
 						message=ex.Message;
-					    _logger.LogError(ex,"An exception occurred in - Update_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+					    _logger.LogError(ex,"An exception occurred in - Update_Employee_Dashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
            
 					}
 
@@ -248,11 +248,11 @@ namespace TracklyAiWebApi.Controllers
 
 			   }
 [HttpGet()]
-            public virtual async Task<string> Remove_testimage(string testimageid,string loginUserID="")
+            public virtual async Task<string> Remove_Employee_Dashboard(string EmployeeDashboardid,string loginUserID="")
 			{
 					string message ="";
                     access_logsdetailsModel obj_access_logsdetailsModel = new access_logsdetailsModel();
-                   obj_access_logsdetailsModel.action_method_name="Remove_testimage";
+                   obj_access_logsdetailsModel.action_method_name="Remove_Employee_Dashboard";
 
 					try{
 						
@@ -269,7 +269,7 @@ namespace TracklyAiWebApi.Controllers
                                 obj_access_logsdetailsModel.access_logsid=new Guid(userdetails[1].ToString());
 		       
                                  
-                        	 message = objtestimageDAL.Remove_testimage(testimageid,loginUserID);
+                        	 message = objEmployeeDashboardDAL.Remove_Employee_Dashboard(EmployeeDashboardid,loginUserID);
 						    }
 	                        else{
 		                        message = "Invalid Token";
@@ -279,7 +279,7 @@ namespace TracklyAiWebApi.Controllers
 
 					}catch(Exception ex){
 						message=ex.Message;
-                         _logger.LogError(ex,"An exception occurred in - Remove_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                         _logger.LogError(ex,"An exception occurred in - Remove_Employee_Dashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
                          
 					}
                     if(obj_access_logsdetailsModel.access_logsid !=null)
@@ -293,63 +293,76 @@ namespace TracklyAiWebApi.Controllers
 			}
 [HttpGet()]
 			
-			[ActionName("testimage_List")]
-			public virtual System.Data.DataTable testimage_List(string tenantid
-)
+			[ActionName("Employee_Dashboard_List")]
+			public virtual JObject Employee_Dashboard_List(string tenantid
+,string employeename=""
+,string loginUserID="",int? pagesize=100 , int? pagenumber=0,string searchterm="",string  sort_fields = "")
 			{
 					 
-				  	DataTable dttestimage = new DataTable();
+				  	JObject jsonEmployeeDashboard = null;
 					try
 					{
                         tenantid=pvar_tenantid;
-						dttestimage = objtestimageDAL.testimage_List( tenantid
-);
+						jsonEmployeeDashboard = objEmployeeDashboardDAL.Employee_Dashboard_List( tenantid
+, employeename
+,pagesize,pagenumber,searchterm,sort_fields);
 					}
 					catch (Exception ex)
 					{
-                         _logger.LogError(ex,"An exception occurred in - testimage_List, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
-                       
+                             _logger.LogError(ex,"An exception occurred in - Employee_Dashboard_List, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                        
 					}
-					return dttestimage;
+					return jsonEmployeeDashboard;
 
 			   }
 			   
 [HttpGet()]
 			
-			[ActionName("get_all_testimage")]
-			public virtual System.Data.DataTable get_all_testimage(string tenantid,string loginUserID="")
+			[ActionName("get_all_EmployeeDashboard")]
+			public virtual System.Data.DataTable get_all_EmployeeDashboard(string tenantid,string searchterm="",string pagesize = "50", string pagenumber = "1",string loginUserID="")
 			{
-					 
-				  	DataTable dttestimage = new DataTable();
+					  int? pageSize = null; 
+                     if (!string.IsNullOrEmpty(pagesize))
+                     {                 
+                     pageSize = int.Parse(pagesize);
+                     }
+                     int? pageNumber = null;
+                     if (!string.IsNullOrEmpty(pagenumber))
+                     {
+ 
+                     pageNumber = int.Parse(pagenumber);
+                     pageNumber--;//0 based index for page numbers
+                     }
+				  	DataTable dtEmployeeDashboard = new DataTable();
 					try
 					{
                         tenantid=pvar_tenantid;
-						dttestimage = objtestimageDAL.get_all_testimage(tenantid);
+						dtEmployeeDashboard = objEmployeeDashboardDAL.get_all_EmployeeDashboard(tenantid,searchterm,pageSize,pageNumber);
 					}
 					catch (Exception ex)
 					{
-                        _logger.LogError(ex,"An exception occurred in - get_all_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                          _logger.LogError(ex,"An exception occurred in - get_all_EmployeeDashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
              
-					   
+					    
 					}
-					return dttestimage;
+					return dtEmployeeDashboard;
 
 			   }
 [HttpGet()]
-			  [ActionName("getById_allinfo_testimage")]
-			  public virtual System.Data.DataTable getById_allinfo_testimage(string testimageid)
+			  [ActionName("getById_allinfo_EmployeeDashboard")]
+			  public virtual System.Data.DataTable getById_allinfo_EmployeeDashboard(string EmployeeDashboardid)
 			  { 
-				    DataTable dttestimage = new DataTable();
+				    DataTable dtEmployeeDashboard = new DataTable();
 					try
 					{
-						  dttestimage = objtestimageDAL.getById_allinfo_testimage(testimageid);
+						  dtEmployeeDashboard = objEmployeeDashboardDAL.getById_allinfo_EmployeeDashboard(EmployeeDashboardid);
 					}
 					catch (Exception ex)
 					{
-                         _logger.LogError(ex,"An exception occurred in - getById_allinfo_testimage, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
+                         _logger.LogError(ex,"An exception occurred in - getById_allinfo_EmployeeDashboard, Error Message : " + (ex.StackTrace != null ? $", Stack Trace: {ex.StackTrace.ToString()}" :ex.Message));
    
 					}
-					return dttestimage;
+					return dtEmployeeDashboard;
 
 			  }
 

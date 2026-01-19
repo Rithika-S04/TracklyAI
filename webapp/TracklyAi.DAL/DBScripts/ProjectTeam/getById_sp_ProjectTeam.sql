@@ -6,6 +6,7 @@
 			  )
 			  RETURNS TABLE(
                 project uuid
+,teamname Varchar
 ,teammembername uuid
 ,teammemberstatus Varchar
 ,createduser uuid
@@ -19,11 +20,12 @@
             )
             AS $BODY$
             BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:04*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:19*/
                
               RETURN QUERY
 			  SELECT 
 				 ProjectTeam.project
+,ProjectTeam.teamname
 ,ProjectTeam.teammembername
 ,ProjectTeam.teammemberstatus
 

@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 15:28:04
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:19
 			public class ProjectTeamModel
 			{
 
@@ -14,6 +14,9 @@ public System.Guid ?tenantid { get; set; }
 public String viewertenantids { get; set; }
 
 public Guid? project	{ get; set; }
+
+[xssFilter]
+public string? teamname{ get; set; }
 
 public Guid? teammembername	{ get; set; }
 
@@ -50,12 +53,14 @@ public bool isdeleted	{ get; set; }
                                         {
 
 
+
 }
 
                                     });
 When(model => model.craftmyapp_actionmethodname == "Update_Project_Team", () =>
                                     {
                                         {
+
 
 
 }

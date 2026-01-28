@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:35
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:52
 			public class BugModel
 			{
 
@@ -25,7 +25,8 @@ public string? issuetitle{ get; set; }
 public string? issuedescription{ get; set; }
 
 [xssFilter]
-public string? issuescreenshort{ get; set; }
+										
+               public string? issuescreenshort{ get; set; }
 
 [xssFilter]
 public string? issuetype{ get; set; }
@@ -48,7 +49,8 @@ public string? testerstatus{ get; set; }
 public string? testercomment{ get; set; }
 
 [xssFilter]
-public string? results{ get; set; }
+										
+               public string? results{ get; set; }
 
 [DataType(DataType.Date)][ModelBinder(BinderType = typeof(DateTimeModelBinder))][DisplayFormat(DataFormatString="{0:dd/MM/yyyy}", ApplyFormatInEditMode=true)]public DateTime? testingcloseddate	{ get; set; }
 public ICollection <Bug_applicationdetailsModel> applicationdetails { get; set; }

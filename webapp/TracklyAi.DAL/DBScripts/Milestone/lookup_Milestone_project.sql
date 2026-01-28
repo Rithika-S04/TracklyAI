@@ -14,7 +14,7 @@
 						 		AS $BODY$
                                 declare lvar_tenantid varchar[];declare lstr_usersid varchar;
 								BEGIN
-								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:24:57*/
+								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:00:23*/
 							    
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        

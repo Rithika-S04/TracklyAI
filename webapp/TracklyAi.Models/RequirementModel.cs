@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:28
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:01:18
 			public class RequirementModel
 			{
 
@@ -84,7 +84,8 @@ public string? constraintsin{ get; set; }
 public string? assumptions{ get; set; }
 
 [xssFilter]
-public string? attachment{ get; set; }
+										
+               public string? attachment{ get; set; }
 public ICollection <Requirement_referenceslinkModel> referenceslink { get; set; }
 public System.Guid ?createduser	{ get; set; }
 [DataType(DataType.Date)]

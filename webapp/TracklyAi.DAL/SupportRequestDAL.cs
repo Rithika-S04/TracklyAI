@@ -11,7 +11,7 @@ namespace TracklyAi.DAL{
 				using NpgsqlTypes;
 				using System.Text.RegularExpressions;
 
-			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:54
+			    //This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:36
 			    public class SupportRequestDAL
 			    {
 					public virtual string db_connectionstring{get;set;}
@@ -388,7 +388,7 @@ public virtual System.Data.DataTable lookup_SupportRequest_project(String tenant
 									        }
 									        return dataTable;
 							        }
-public virtual System.Data.DataTable lookup_SupportRequest_projectmodule(String tenantid,String project,string searchterm="", int? pagesize=1000, int? pagenumber=0)
+public virtual System.Data.DataTable lookup_SupportRequest_projectmodule(String tenantid)
 							        {
                                             DataSet dataSet = new DataSet();
 									        DataTable dataTable=new DataTable();
@@ -397,13 +397,11 @@ public virtual System.Data.DataTable lookup_SupportRequest_projectmodule(String 
                                         		        using (NpgsqlConnection npsql = new NpgsqlConnection(db_connectionstring))
 					                                    {
 						                                    npsql.Open();
-						                                    using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_SupportRequest_projectmodule\"(@pvar_tenantid,@pvar_project,@pvar_searchterm,@pvar_pagesize,@pvar_pagenumber)", npsql))
+						                                    using (var dbCommand = new NpgsqlCommand("SELECT * FROM \"lookup_SupportRequest_projectmodule\"(@pvar_tenantid)", npsql))
 						                                    {
                                             
-                                                                dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);dbCommand.Parameters.AddWithValue("pvar_project",(object)project??DBNull.Value);  
-																dbCommand.Parameters.AddWithValue("pvar_searchterm", (object)searchterm?? DBNull.Value);
-                dbCommand.Parameters.AddWithValue("pvar_pagesize", (object)pagesize ?? DBNull.Value);
-                dbCommand.Parameters.AddWithValue("pvar_pagenumber", (object)pagenumber ?? DBNull.Value);
+                                                                dbCommand.Parameters.AddWithValue("pvar_tenantid",(object)tenantid??DBNull.Value);  
+																
 																 
                                                                 dbCommand.CommandType = CommandType.Text;
 							                                    using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(dbCommand))

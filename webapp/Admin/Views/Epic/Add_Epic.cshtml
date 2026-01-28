@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 14:55:06 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:01:08 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -1444,8 +1444,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strepicowner== optionDataInner.usersid)
+					if(strepicowner== optionDataInner.usersid){
 					$(ddltarget_epicowner).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_epicowner).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
 

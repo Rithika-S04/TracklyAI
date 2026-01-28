@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:46:26 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:59:10 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -1064,8 +1064,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strprojectowner== optionDataInner.usersid)
+					if(strprojectowner== optionDataInner.usersid){
 					$(ddltarget_projectowner).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_projectowner).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
 
@@ -1311,8 +1313,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strdb== optionDataInner.DatabaseDetailsid)
+					if(strdb== optionDataInner.DatabaseDetailsid){
 					$(ddltarget_db).append('<option selected value="' + optionDataInner.DatabaseDetailsid + '">' + optionDataInner.environment+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_db).append('<option  value="' + optionDataInner.DatabaseDetailsid+ '">' + optionDataInner.environment+ '</option>')
 

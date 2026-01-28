@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:10:21
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:01:38
 				
                 
                 
@@ -94,8 +94,9 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
 								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
 								else
-								return "Session Expired";
+								return "Session Expired";                    
 					
+                   
 					
 			 	    
 					 if (ModelState.IsValid)
@@ -115,6 +116,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 							 {
 								 model.ProjectTeamid =Guid.NewGuid(); 
                                  
+                                  
 								 
                                  strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/ProjectTeam/Add_Project_Team", model);
                                     

@@ -1,5 +1,5 @@
 
-			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:25:03 -->
+			<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:00:30 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -1345,8 +1345,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strassignedto== optionDataInner.username+ ' ' + optionDataInner.userrole)
+					if(strassignedto== optionDataInner.username+ ' ' + optionDataInner.userrole){
 					$(ddltarget_assignedto).append('<option selected value="' + optionDataInner.username+ ' ' + optionDataInner.userrole + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_assignedto).append('<option  value="' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
 

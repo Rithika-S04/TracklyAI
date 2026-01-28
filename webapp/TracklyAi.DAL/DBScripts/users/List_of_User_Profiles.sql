@@ -14,7 +14,7 @@
               declare lvar_tenantid varchar[];declare lstr_usersid varchar;
               
 			  BEGIN
-			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:44:56*/
+			  /*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:57:38*/
 			  		
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
                 if(pvar_tenantid='' or pvar_tenantid='00000000-0000-0000-0000-000000000000')	

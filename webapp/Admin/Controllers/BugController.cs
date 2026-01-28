@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 08:56:37
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:54
 				
                 
                 
@@ -102,14 +102,13 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
 								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
 								else
-								return "Session Expired";
+								return "Session Expired";                    
 					ModelState.Remove("issuescreenshort");
 ModelState.Remove("results");
 
+                   
 					
-			 	    model.issuescreenshort = collection["issuescreenshort_existing"];
-model.results = collection["results_existing"];
-
+			 	    
 					 if (ModelState.IsValid)
 					 {
 							 BugModelValidator validator = new BugModelValidator();
@@ -126,8 +125,10 @@ model.results = collection["results_existing"];
 							 else
 							 {
 								 model.Bugid =Guid.NewGuid(); 
-                                 
-								 var files = Request.Form.Files;
+                                 model.issuescreenshort = collection["issuescreenshort_existing"];
+model.results = collection["results_existing"];
+
+                                  var files = Request.Form.Files;
 foreach (var file in files) 
 {
 var filename = ContentDispositionHeaderValue
@@ -154,6 +155,7 @@ model.results +=  uploadFileName ;
 }
 }
 
+								 
                                  strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/Bug/Add_Issues", model);
                                     
 								 
@@ -261,7 +263,9 @@ model.results +=  uploadFileName ;
                             model.issuescreenshort = collection["issuescreenshort_existing"];
 model.results = collection["results_existing"];
 
-                            
+                            ModelState.Remove("issuescreenshort");
+ModelState.Remove("results");
+
 							if (ModelState.IsValid)
 							{
 									BugModelValidator validator = new BugModelValidator();

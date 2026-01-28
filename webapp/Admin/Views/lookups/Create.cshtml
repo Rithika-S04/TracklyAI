@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:33:47 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:57:20 -->
 			@using Microsoft.AspNetCore.Http
 @model TracklyAi.Models.lookupsModel
 @{
@@ -57,7 +57,7 @@ Info :  @ViewData["message"]
 			<div>
 				<label>Lookup Values</label>
 				<div class="form-group" > 
-					@Html.TextBoxFor(m => m.fielddesc, new {@type="text",@maxlength="1084", @placeholder="Type to Add More Items..." , @class = "required" })
+					@Html.TextBoxFor(m => m.fielddesc, new {@type="text",@maxlength="1084",@placeholder="Type to Add More Items..." ,  @class = "required" })
 					<i class="form-group__bar" ></i>
 					
 					<label id="fielddesc-error" class="help-block" style="display: block" for="fielddesc"></label>
@@ -134,10 +134,7 @@ title: 'Validation !',
 text: "Please fill Empty Fields",
 type: 'error',
 buttonsStyling: false,
-confirmButtonClass: 'btn btn-primary',
-allowOutsideClick: false,
-allowEscapeKey: false,
-allowEnterKey: false
+confirmButtonClass: 'btn btn-primary'
  })
 }
 })

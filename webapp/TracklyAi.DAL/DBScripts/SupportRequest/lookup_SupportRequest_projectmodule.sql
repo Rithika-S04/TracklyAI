@@ -2,11 +2,8 @@
 								CREATE OR REPLACE FUNCTION  "lookup_SupportRequest_projectmodule"
 								(
                                 pvar_tenantid Varchar=null
-,pvar_project Varchar(50)=null
 
-                                ,pvar_searchterm character varying='',
-		pvar_pagesize integer=50,
-	pvar_pagenumber integer=0
+                                
                                 )
 								RETURNS TABLE("Modulesid" Varchar
 ,modulename Varchar
@@ -15,7 +12,7 @@
 						 		AS $BODY$
                                 declare lvar_tenantid varchar[];declare lstr_usersid varchar;
 								BEGIN
-								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:53*/
+								/*This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:34*/
 							    
                 SELECT  SPLIT_PART(pvar_tenantid, '|', 1),SPLIT_PART(pvar_tenantid, '|', 2) into lstr_usersid,pvar_tenantid;
 		        
@@ -35,23 +32,15 @@
 
 
 
-
-                                	if(pvar_searchterm is not null and LENGTH(CAST(pvar_searchterm as Varchar)) > 0)
-	then
-		pvar_searchterm := '%' || pvar_searchterm || '%';
-	else
-		pvar_searchterm := null;
-	end if;
+                                
                                 RETURN QUERY        
 								SELECT  
 								CAST(Modules.Modulesid AS Varchar) as Modulesid,CAST(Modules.modulename AS Varchar) as modulename,CAST(Modules.description AS Varchar) as description
 								FROM Modules
 								 WHERE COALESCE(cast(Modules.tenantid as varchar),'') = Any(lvar_tenantid) AND Modules.isdeleted=false
-AND (pvar_project IS NOT NULL AND CAST( Modules.project AS Varchar) = pvar_project)
- AND  ((pvar_searchterm is null)  or Modules.modulename::varchar ilike pvar_searchterm or  CAST(Modules.Modulesid AS Varchar) ilike pvar_searchterm)
+
  ORDER BY Modules.modulename ASC
-                                 limit pvar_pagesize
-offset pvar_pagenumber * pvar_pagesize;
+                                ;
 								
 											
 								END

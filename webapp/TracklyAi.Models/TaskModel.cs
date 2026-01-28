@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 11:35:06
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:21
 			public class TaskModel
 			{
 
@@ -30,7 +30,8 @@ public string? taskname{ get; set; }
 public string? taskdescription{ get; set; }
 
 [xssFilter]
-public string? attachment{ get; set; }
+										
+               public string? attachment{ get; set; }
 
 public Guid? owner	{ get; set; }
 
@@ -194,7 +195,7 @@ public string? issuetitle{ get; set; }
 
 public string? issuedescription{ get; set; }
 
-
+[xssFilter]
 public string? issuescreenshort{ get; set; }
 
 
@@ -255,7 +256,7 @@ public Guid? project	{ get; set; }
 
 public string? supportdescription{ get; set; }
 
-
+[xssFilter]
 public string? attachement{ get; set; }
 
 

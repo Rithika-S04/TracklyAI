@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:47:45 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:00:36 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -971,8 +971,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strmeetingtype== optionDataInner.MeetingTypeid)
+					if(strmeetingtype== optionDataInner.MeetingTypeid){
 					$(ddltarget_meetingtype).append('<option selected value="' + optionDataInner.MeetingTypeid + '">' + optionDataInner.meetingtype+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_meetingtype).append('<option  value="' + optionDataInner.MeetingTypeid+ '">' + optionDataInner.meetingtype+ '</option>')
 
@@ -1204,8 +1206,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strclient== optionDataInner.ClientInfoid)
+					if(strclient== optionDataInner.ClientInfoid){
 					$(ddltarget_client).append('<option selected value="' + optionDataInner.ClientInfoid + '">' + optionDataInner.clientname+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_client).append('<option  value="' + optionDataInner.ClientInfoid+ '">' + optionDataInner.clientname+ '</option>')
 
@@ -1449,8 +1453,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strvirtualplatform== optionDataInner.MeetingPlatformid)
+					if(strvirtualplatform== optionDataInner.MeetingPlatformid){
 					$(ddltarget_virtualplatform).append('<option selected value="' + optionDataInner.MeetingPlatformid + '">' + optionDataInner.platformname+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_virtualplatform).append('<option  value="' + optionDataInner.MeetingPlatformid+ '">' + optionDataInner.platformname+ '</option>')
 

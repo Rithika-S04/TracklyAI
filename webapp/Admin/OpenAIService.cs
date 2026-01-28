@@ -41,13 +41,13 @@ public class OpenAIService
 				{
 			  new {
               role="system",
-              content = "You are a strict binary classifier. You must always respond with only the word 'yes' or 'no', nothing else."
+              content = "You are an assistant that answers questions about images."
               },
               new{
 				  role = "user",
 				  content = new object[]
 				  {
-					  new { type = "text", text = "Is there a human in this image? Respond with only 'yes' or 'no'." },
+					  new { type = "text", text = "Is there a human in this image? Answer yes or no." },
 					  new {
 						  type = "image_url",
 						  image_url = new {

@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/09/2026 07:59:29
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:01:20
 				
                 
                 
@@ -102,14 +102,14 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
 								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
 								else
-								return "Session Expired";
+								return "Session Expired";                    
 					ModelState.Remove("attachment");
 
+                   
 					model.linkedrequirement = collection["linkedrequirement"];
 model.stakeholder = collection["stakeholder"];
 
-			 	    model.attachment = collection["attachment_existing"];
-
+			 	    
 					 if (ModelState.IsValid)
 					 {
 							 RequirementModelValidator validator = new RequirementModelValidator();
@@ -126,8 +126,9 @@ model.stakeholder = collection["stakeholder"];
 							 else
 							 {
 								 model.Requirementid =Guid.NewGuid(); 
-                                 
-								 var files = Request.Form.Files;
+                                 model.attachment = collection["attachment_existing"];
+
+                                  var files = Request.Form.Files;
 foreach (var file in files) 
 {
 var filename = ContentDispositionHeaderValue
@@ -149,6 +150,7 @@ model.attachment +=  uploadFileName ;
 }
 }
 
+								 
                                  strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/Requirement/Add_Requirement", model);
                                     
 								 
@@ -257,7 +259,8 @@ model.stakeholder = collection["stakeholder"];
 
                             model.attachment = collection["attachment_existing"];
 
-                            
+                            ModelState.Remove("attachment");
+
 							if (ModelState.IsValid)
 							{
 									RequirementModelValidator validator = new RequirementModelValidator();

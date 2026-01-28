@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:36 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:18 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -1006,8 +1006,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strpreparedby== optionDataInner.usersid)
+					if(strpreparedby== optionDataInner.usersid){
 					$(ddltarget_preparedby).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_preparedby).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
 
@@ -1105,8 +1107,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strreviewedby== optionDataInner.usersid)
+					if(strreviewedby== optionDataInner.usersid){
 					$(ddltarget_reviewedby).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_reviewedby).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
 

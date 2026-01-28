@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:47:32
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 05:00:21
 				
                 
                 
@@ -110,12 +110,12 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
 								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
 								else
-								return "Session Expired";
+								return "Session Expired";                    
 					ModelState.Remove("attachment");
 
+                   
 					
-			 	    model.attachment = collection["attachment_existing"];
-
+			 	    
 					 if (ModelState.IsValid)
 					 {
 							 TaskBreakdownModelValidator validator = new TaskBreakdownModelValidator();
@@ -132,8 +132,9 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 							 else
 							 {
 								 model.TaskBreakdownid =Guid.NewGuid(); 
-                                 
-								 var files = Request.Form.Files;
+                                 model.attachment = collection["attachment_existing"];
+
+                                  var files = Request.Form.Files;
 foreach (var file in files) 
 {
 var filename = ContentDispositionHeaderValue
@@ -155,6 +156,7 @@ model.attachment +=  uploadFileName ;
 }
 }
 
+								 
                                  strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/TaskBreakdown/Add_Task_Breakdown", model);
                                     
 								 
@@ -267,7 +269,8 @@ model.attachment +=  uploadFileName ;
 							
                             model.attachment = collection["attachment_existing"];
 
-                            
+                            ModelState.Remove("attachment");
+
 							if (ModelState.IsValid)
 							{
 									TaskBreakdownModelValidator validator = new TaskBreakdownModelValidator();

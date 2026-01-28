@@ -25,7 +25,7 @@ namespace TracklyAiWebApi.Controllers
                 using Newtonsoft.Json;
                 using System.Threading.Tasks;
 				[Route("api/[controller]/[action]")]
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:54
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:36
 				public class SupportRequestController : BaseController
 				{
 				    public SupportRequestController(IHttpContextAccessor httpContextAccessor,IOptions<ConnectionSettings> connectionSettings, ILoggerFactory loggerFactory, IConfiguration configuration,IWebHostEnvironment hostingEnvironment)
@@ -394,25 +394,14 @@ namespace TracklyAiWebApi.Controllers
 							}
 [HttpGet()]
 							[ActionName("lookup_SupportRequest_projectmodule")]
-							public virtual System.Data.DataTable lookup_SupportRequest_projectmodule(String tenantid,String project,string searchterm="",string pagesize="50", string pagenumber="1",string loginUserID="")
+							public virtual System.Data.DataTable lookup_SupportRequest_projectmodule(String tenantid,string loginUserID="")
 							{
 									DataTable dtSupportRequest = new DataTable();
 									try
 									{   
                                         tenantid=pvar_tenantid;
-                                        int? pageSize = null;
-            if (!string.IsNullOrEmpty(pagesize))
-            {
-                pageSize = int.Parse(pagesize);
-            }
-
-            int? pageNumber = null;
-            if (!string.IsNullOrEmpty(pagenumber))
-            {
-                pageNumber = int.Parse(pagenumber);
-                pageNumber--;//0 based index for page numbers
-            }
-										dtSupportRequest = objSupportRequestDAL.lookup_SupportRequest_projectmodule(tenantid,project,searchterm,pageSize, pageNumber);
+                                        
+										dtSupportRequest = objSupportRequestDAL.lookup_SupportRequest_projectmodule(tenantid);
 									}
 									catch (Exception ex)
 									{

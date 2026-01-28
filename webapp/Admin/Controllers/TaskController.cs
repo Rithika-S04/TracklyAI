@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 11:35:08
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:23
 				
                 
                 
@@ -118,15 +118,15 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
 								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
 								else
-								return "Session Expired";
+								return "Session Expired";                    
 					ModelState.Remove("attachment");
 
+                   
 					model.notifyuser = collection["notifyuser"];
 model.linkedtask = collection["linkedtask"];
 model.dependenttask = collection["dependenttask"];
 
-			 	    model.attachment = collection["attachment_existing"];
-
+			 	    
 					 if (ModelState.IsValid)
 					 {
 							 TaskModelValidator validator = new TaskModelValidator();
@@ -143,8 +143,9 @@ model.dependenttask = collection["dependenttask"];
 							 else
 							 {
 								 model.Taskid =Guid.NewGuid(); 
-                                 
-								 var files = Request.Form.Files;
+                                 model.attachment = collection["attachment_existing"];
+
+                                  var files = Request.Form.Files;
 foreach (var file in files) 
 {
 var filename = ContentDispositionHeaderValue
@@ -178,6 +179,7 @@ var dependent_model = (from x in model.supportdetails.OfType<Task_supportdetails
 }
 }
 
+								 
                                  strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/Task/Add_Task", model);
                                     
 								 
@@ -287,7 +289,8 @@ model.dependenttask = collection["dependenttask"];
 
                             model.attachment = collection["attachment_existing"];
 
-                            
+                            ModelState.Remove("attachment");
+
 							if (ModelState.IsValid)
 							{
 									TaskModelValidator validator = new TaskModelValidator();

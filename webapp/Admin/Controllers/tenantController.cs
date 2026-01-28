@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:03
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:57:47
 				
                 
                 
@@ -97,12 +97,12 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					ModelState.Remove("createduser");
                     ModelState.Remove("craftmyapp_actionmethodname");
                     model.craftmyapp_actionmethodname="Create_tenant";
-					
+					                    
 					ModelState.Remove("organizationlogo");
 
+                   
 					
-			 	    model.organizationlogo = collection["organizationlogo_existing"];
-
+			 	    
 					 if (ModelState.IsValid)
 					 {
 							 tenantModelValidator validator = new tenantModelValidator();
@@ -119,8 +119,9 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 							 else
 							 {
 								 model.tenantid =Guid.NewGuid(); 
-                                 
-								 var files = Request.Form.Files;
+                                 model.organizationlogo = collection["organizationlogo_existing"];
+
+                                  var files = Request.Form.Files;
 foreach (var file in files) 
 {
 var filename = ContentDispositionHeaderValue
@@ -142,6 +143,7 @@ model.organizationlogo +=  uploadFileName ;
 }
 }
 
+								 
                                  strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/tenant/Create_tenant", model);
                                     
 								 
@@ -261,7 +263,8 @@ model.organizationlogo +=  uploadFileName ;
 							
                             model.organizationlogo = collection["organizationlogo_existing"];
 
-                            
+                            ModelState.Remove("organizationlogo");
+
 							if (ModelState.IsValid)
 							{
 									tenantModelValidator validator = new tenantModelValidator();

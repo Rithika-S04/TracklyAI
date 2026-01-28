@@ -5,7 +5,7 @@ namespace TracklyAi.Models{
 			using System.Collections.Generic;
 			using FluentValidation;
 			using System.Linq;
-			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:54
+			//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:35
 			public class SupportRequestModel
 			{
 
@@ -36,7 +36,8 @@ public string? supporttitle{ get; set; }
 public string? supportdescription{ get; set; }
 
 [xssFilter]
-public string? attachement{ get; set; }
+										
+               public string? attachement{ get; set; }
 
 [xssFilter]
 public string? severity{ get; set; }

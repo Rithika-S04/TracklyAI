@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
                 
                 
                 
-				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:55
+				//This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:37
 				
                 
                 
@@ -94,12 +94,12 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 					if(HttpContext.Session.GetString("TracklyAiloginUserID") != null)
 								model.createduser =new Guid(HttpContext.Session.GetString("TracklyAiloginUserID"));
 								else
-								return "Session Expired";
+								return "Session Expired";                    
 					ModelState.Remove("attachement");
 
+                   
 					
-			 	    model.attachement = collection["attachement_existing"];
-
+			 	    
 					 if (ModelState.IsValid)
 					 {
 							 SupportRequestModelValidator validator = new SupportRequestModelValidator();
@@ -116,8 +116,9 @@ using Microsoft.AspNetCore.Authentication;using System.IdentityModel.Tokens.Jwt;
 							 else
 							 {
 								 model.SupportRequestid =Guid.NewGuid(); 
-                                 
-								 var files = Request.Form.Files;
+                                 model.attachement = collection["attachement_existing"];
+
+                                  var files = Request.Form.Files;
 foreach (var file in files) 
 {
 var filename = ContentDispositionHeaderValue
@@ -139,6 +140,7 @@ model.attachement +=  uploadFileName ;
 }
 }
 
+								 
                                  strReturnMessage = await ApiClient.Post_ApiValuesGetString(getHttpClient(),"api/SupportRequest/Add_SupportRequest", model);
                                     
 								 
@@ -245,7 +247,8 @@ model.attachement +=  uploadFileName ;
 							
                             model.attachement = collection["attachement_existing"];
 
-                            
+                            ModelState.Remove("attachement");
+
 							if (ModelState.IsValid)
 							{
 									SupportRequestModelValidator validator = new SupportRequestModelValidator();
@@ -390,13 +393,6 @@ public virtual async Task<IActionResult> Remove_SupportRequest(string SupportReq
 											 
 											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Project/get_all_Project?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
 											}
-											 
-											[HttpGet()]
-											public virtual async Task<string> get_all_Modules(string tenantid,string searchterm, string pagesize="1000", string pagenumber="1")
-											{
-											 
-											return await ApiClient.Get_ApiValues(getHttpClient(), "api/Modules/get_all_Modules?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-											}
 											
 
 				
@@ -412,11 +408,11 @@ public virtual async Task<IActionResult> Remove_SupportRequest(string SupportReq
                         return await ApiClient.Get_ApiValues(getHttpClient(), "api/SupportRequest/lookup_SupportRequest_project?tenantid="+tenantid+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
                     }
 [HttpGet()]
-                    public virtual async Task<string> lookup_SupportRequest_projectmodule(String tenantid,String project,string searchterm, int? pagesize, int? pagenumber)
-                    {
-                        
-                        return await ApiClient.Get_ApiValues(getHttpClient(), "api/SupportRequest/lookup_SupportRequest_projectmodule?tenantid="+tenantid+"&project="+project+"&searchterm="+searchterm+"&pagesize="+pagesize+"&pagenumber="+pagenumber+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
-                    }
+			    public virtual async Task<string> lookup_SupportRequest_projectmodule(String tenantid)
+			    {
+                    
+				    return await ApiClient.Get_ApiValues(getHttpClient(), "api/SupportRequest/lookup_SupportRequest_projectmodule?tenantid="+tenantid+"&loginUserID="+HttpContext.Session.GetString("TracklyAiloginUserID"));
+			    }
 
 
 

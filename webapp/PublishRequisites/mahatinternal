@@ -49,16 +49,32 @@ location /SchedulingEngine/Admin/{
 									proxy_set_header Host $http_host;
 									proxy_cache_bypass $http_upgrade;                                    
 									}
-location /ReaCon/ReaConWebApi/{
-									proxy_pass "http://localhost:20142/";
+location /HRManagementSystem/HRManagementSystemWebApi/{
+									proxy_pass "http://localhost:20178/";
 									proxy_http_version 1.1;
 									proxy_set_header Upgrade $http_upgrade;
 									proxy_set_header Connection keep-alive;
 									proxy_set_header Host $http_host;
 									proxy_cache_bypass $http_upgrade;                                    
 									}
-location /ReaCon/Admin/{
-									proxy_pass "https://localhost:20140/";
+location /HRManagementSystem/Admin/{
+									proxy_pass "http://localhost:20176/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
+location /Taxcentive/TaxcentiveWebApi/{
+									proxy_pass "http://localhost:20182/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
+location /Taxcentive/Admin/{
+									proxy_pass "http://localhost:20180/";
 									proxy_http_version 1.1;
 									proxy_set_header Upgrade $http_upgrade;
 									proxy_set_header Connection keep-alive;

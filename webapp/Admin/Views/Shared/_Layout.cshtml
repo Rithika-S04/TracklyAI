@@ -1,5 +1,5 @@
 
-<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/08/2026 16:45:01-->
+<!--This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:57:44-->
 @using Microsoft.AspNetCore.Http
 @using Microsoft.Extensions.Configuration
 @inject IConfiguration Configuration
@@ -567,7 +567,7 @@ var typeaheadpagesize = @Configuration.GetSection("settings")["typeaheadpagesize
                                         $('#btnFilter').parent().parent().toggle("slow");
                                         });
 
-                                       
+                                     
 
                                             get_app_menu()
                                             $('#formId').validate({
@@ -665,6 +665,71 @@ allowEnterKey: false
                                             } 
                                             })
                                         });
+  var brandIcons = [];
+ var brandIconsLoaded = false;
+
+ (function loadBrandIcons() {
+     $.ajax({
+        url: '@Url.Content("~/css/fontawesome/css/brands.min.css")',
+         dataType: 'text',
+         async: false, 
+         success: function(css) {
+             var matches = css.match(/\.fa-[\w-]+/g);
+             if (matches) {
+                 var uniqueIcons = {};
+                 matches.forEach(function(match) {
+                     // Remove the .fa- prefix to get just the icon name
+                     var iconName = match.replace('.fa-', '');
+                     // Skip common non-icon classes
+                     if (iconName !== 'brands' && iconName !== 'fab' && !uniqueIcons[iconName]) {
+                         uniqueIcons[iconName] = true;
+                         brandIcons.push(iconName);
+                     }
+                 });
+                 brandIconsLoaded = true;
+                 console.log('FontAwesome: Loaded ' + brandIcons.length + ' brand icons');
+             }
+         },
+         error: function() {
+             console.warn('FontAwesome: Could not load brands.min.css, brand icons may not display correctly');
+             // brandIcons remains empty - all icons will use fas (solid) prefix
+         }
+     });
+ })();
+
+ function fixIconClass(iconClass) {
+     if (!iconClass) return 'fas fa-circle';
+     
+     // Extract the icon name from the class (handles messy classes like "fa fa-git-alt fa-solid fa-git-alt")
+     var iconNameMatch = iconClass.match(/fa-([\w-]+)/);
+     if (!iconNameMatch) return iconClass;
+     
+     var iconName = iconNameMatch[1];
+     
+     // Skip common prefixes that aren't icon names
+     if (iconName === 'solid' || iconName === 'regular' || iconName === 'brands' || 
+         iconName === 'light' || iconName === 'duotone' || iconName === 'thin') {
+         // Try to find the actual icon name
+         var allMatches = iconClass.match(/fa-([\w-]+)/g);
+         if (allMatches) {
+             for (var i = 0; i < allMatches.length; i++) {
+                 var name = allMatches[i].replace('fa-', '');
+                 if (name !== 'solid' && name !== 'regular' && name !== 'brands' && 
+                     name !== 'light' && name !== 'duotone' && name !== 'thin') {
+                     iconName = name;
+                     break;
+                 }
+             }
+         }
+     }
+     
+     // Check if it's a brand icon
+     if (brandIcons.indexOf(iconName) !== -1) {
+         return 'fab fa-' + iconName;
+     }
+     
+     return 'fas fa-' + iconName;
+ }
 
  function get_app_menu(){
           
@@ -713,7 +778,7 @@ allowEnterKey: false
 					 var groupID = result[menu].replace(/[^A-Z0-9]/ig, "_");
 				
 						var groupOfMenu='<li class="liGroupTop dropdown '+groupID+'">'+
-						 '<a class="dropdowns" href="" data-toggle="dropdown"><i  class="'+result_icon[menu]+'"></i> '+ result[menu] +'</a>'+
+						 '<a class="dropdowns" href="" data-toggle="dropdown"><i  class="'+fixIconClass(result_icon[menu])+'"></i> '+ result[menu] +'</a>'+
 							'<div class="dropdown-menu">';
 
 						  var groupOfMenu_side='<li class="nav-item has-submenu '+groupID+'_">'+
@@ -1410,72 +1475,75 @@ $(window).load(function () {
         });
     }
 </script>
-<script>
-	$('#profilepicture').on('change', function () {
-        $("#btnSubmit").prop('disabled', true)
-		var file = this.files[0];
-		if (!file) return;
+  <script>
+        $(document).ready(function() {
+            var currentPath = window.location.pathname.toLowerCase();
+            if (currentPath.includes('/users/')) {
 
-		var formData = new FormData();
-		formData.append("image", file);
-		var formData = new FormData();
-		var fileInput = document.getElementById('profilepicture');
+                $('#profilepicture').on('change', function () {
+                    $("#btnSubmit").prop('disabled', true)
+                    var file = this.files[0];
+                    if (!file) return;
 
-		if (fileInput.files.length === 0) {
-			alert("Please select an image first.");
-			return;
-		}
+                    var formData = new FormData();
+                    formData.append("image", file);
+                    var formData = new FormData();
+                    var fileInput = document.getElementById('profilepicture');
 
-		formData.append("imageFile", fileInput.files[0]);
+                    if (fileInput.files.length === 0) {
+                        alert("Please select an image first.");
+                        return;
+                    }
 
-		$.ajax({
-			url :'@Url.Action("AnalyzeLocalImageForHuman", "OpenAI")' ,// Update this to match your actual route
-			type: 'POST',
-			data: formData,
-			contentType: false,
-			processData: false,
-			success: function (result) {
-				if (result === "true") {
-                    $("#btnSubmit").prop('disabled', false)
-					// Human detected — Accept image
-					// You may show a message if needed
-				} else {
-					// No human detected — Show swal and clear image
-					swal({
-						title: "No human detected",
-						text: "Please upload an image with a visible human.",
-						type: "warning",
-						allowOutsideClick: false,
-						buttons: {
-							confirm: {
-								text: "OK",
-								value: true,
-								visible: true,
-								className: "",
-								closeModal: true
-							}
-						}
-					}).then(function () {
-						// Clear file input
-						  $("#btnSubmit").prop('disabled', true)						
-                          profilepictureselectedFiles = [];
-                          profilepictureexistingFiles = [];
-                          $("#profilepicture").val("");
-                          $("#profilepicture_existing").val("");
-                          $("#profilepicturefilesTab").empty();
-                          $(".profilepicturefilebtn").html("");
-                          renderFileListofprofilepicture();
-                          renderExistingFileListOfprofilepicture();
-                          updateFileCountofprofilepicture();
-					});
-				}
-			},
-			error: function () {
-				swal("Error", "Failed to analyze the image. Please try again.", "error");
-			}
-		});
-	});
-</script>
+                    formData.append("imageFile", fileInput.files[0]);
+
+                    $.ajax({
+                        url :'@Url.Action("AnalyzeLocalImageForHuman", "OpenAI")' ,
+                        type: 'POST',
+                        data: formData,
+                        contentType: false,
+                        processData: false,
+                        success: function (result) {
+                            if (result === "true") {
+                                $("#btnSubmit").prop('disabled', false)
+                            } else {
+                                swal({
+                                    title: "No human detected",
+                                    text: "Please upload an image with a visible human.",
+                                    type: "warning",
+                                    allowOutsideClick: false,
+                                    buttons: {
+                                        confirm: {
+                                            text: "OK",
+                                            value: true,
+                                            visible: true,
+                                            className: "",
+                                            closeModal: true
+                                        }
+                                    }
+                                }).then(function () {
+                                    $("#btnSubmit").prop('disabled', true)
+                                    profilepictureselectedFiles = [];
+                                    profilepictureexistingFiles = [];
+                                    $("#profilepicture").val("");
+                                    $("#profilepicture_existing").val("");
+                                    $("#profilepicturefilesTab").empty();
+                                    $(".profilepicturefilebtn").html("");
+                                    renderFileListofprofilepicture();
+                                    renderExistingFileListOfprofilepicture();
+                                    updateFileCountofprofilepicture();
+                                    $("#btnSubmit").prop('disabled', false)
+                                });
+                            }
+                        },
+                        error: function () {
+                            swal("Error", "Failed to analyze the image. Please try again.", "error");
+                        }
+                    });
+                });
+            }
+        });
+    </script>
  <script>
         $(document).ready(function () {
             $.fn.dataTable.ext.type.detect.unshift(function (data) {

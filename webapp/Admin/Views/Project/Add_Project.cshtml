@@ -1,5 +1,5 @@
 
-			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/15/2026 23:23:15 -->
+			<!-- This code generated from tDev Powered by Mahat, Build Number :#2024-01-001(Updated on 06-01-2024 12:57PM) on 01/28/2026 04:58:10 -->
 			@using Microsoft.AspNetCore.Http
 			@inject IHttpContextAccessor HttpContextAccessor
 			@using Microsoft.Extensions.Configuration
@@ -955,8 +955,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strprojectowner== optionDataInner.ProjectTeamid)
+					if(strprojectowner== optionDataInner.ProjectTeamid){
 					$(ddltarget_projectowner).append('<option selected value="' + optionDataInner.ProjectTeamid + '">' + optionDataInner.teamname+ ' ' + optionDataInner.project+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_projectowner).append('<option  value="' + optionDataInner.ProjectTeamid+ '">' + optionDataInner.teamname+ ' ' + optionDataInner.project+ '</option>')
 
@@ -1054,8 +1056,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strteammembername== optionDataInner.usersid)
+					if(strteammembername== optionDataInner.usersid){
 					$(ddltarget_teammembername).append('<option selected value="' + optionDataInner.usersid + '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_teammembername).append('<option  value="' + optionDataInner.usersid+ '">' + optionDataInner.username+ ' ' + optionDataInner.userrole+ '</option>')
 
@@ -1153,8 +1157,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strprojecttype== optionDataInner.ProjectTypeid)
+					if(strprojecttype== optionDataInner.ProjectTypeid){
 					$(ddltarget_projecttype).append('<option selected value="' + optionDataInner.ProjectTypeid + '">' + optionDataInner.projecttype+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_projecttype).append('<option  value="' + optionDataInner.ProjectTypeid+ '">' + optionDataInner.projecttype+ '</option>')
 
@@ -1252,8 +1258,10 @@ success: function(data) {
 
 		$.each(data, function(index, optionDataInner) {
 
-					if(strprojectcategory== optionDataInner.ProjectCategoryid)
+					if(strprojectcategory== optionDataInner.ProjectCategoryid){
 					$(ddltarget_projectcategory).append('<option selected value="' + optionDataInner.ProjectCategoryid + '">' + optionDataInner.projectcategory+ '</option>')
+					 
+                   }
 					else
 					$(ddltarget_projectcategory).append('<option  value="' + optionDataInner.ProjectCategoryid+ '">' + optionDataInner.projectcategory+ '</option>')
 

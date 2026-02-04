@@ -81,6 +81,54 @@ location /Taxcentive/Admin/{
 									proxy_set_header Host $http_host;
 									proxy_cache_bypass $http_upgrade;                                    
 									}
+location /ServiceConnect/ServiceConnectWebApi/{
+									proxy_pass "http://localhost:20222/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
+location /ServiceConnect/Admin/{
+									proxy_pass "https://localhost:20220/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
+location /HealthMarketIE/HealthMarketIEWebApi/{
+									proxy_pass "http://localhost:20230/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
+location /HealthMarketIE/Admin/{
+									proxy_pass "http://localhost:20228/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
+location /Testclonefi/TestclonefiWebApi/{
+									proxy_pass "http://localhost:20254/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
+location /Testclonefi/Admin/{
+									proxy_pass "https://localhost:20251/";
+									proxy_http_version 1.1;
+									proxy_set_header Upgrade $http_upgrade;
+									proxy_set_header Connection keep-alive;
+									proxy_set_header Host $http_host;
+									proxy_cache_bypass $http_upgrade;                                    
+									}
 
 
 					listen 443 ssl; # managed by Certbot
